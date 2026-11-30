@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Sm/6qXlBljrSHs5kmGP+1nYRh4IVJFgf9yMFXOwlJg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fdDnd4B19hh0yx7DJj8/LKh+yQOUKamEr1B5ZEE5woc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -828,6 +828,13 @@ html { scroll-padding-bottom: 96px; }
 .field .fld-lab, .field .fld-h3, .field .kicker { color: #E6D6B6; }
 .seg button.on, .seg button[aria-checked="true"], .seg button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
 .prep-hero .prep-prog { color: var(--ink2); } .prep-bar { background: var(--line); } .prep-bar i { background: var(--seal); }
+
+/* ───────── bienvenida: aclaración y casilla discretas, sin recuadros ───────── */
+.wl-panel .aviso { background: none; border: 0; box-shadow: none; padding: 4px 0 0; margin-top: 6px; }
+.wl-panel .aviso-res { font-size: .8125rem; line-height: 1.5; color: var(--wl-panel-ink2); margin: 0 0 2px; }
+.wl-panel .aviso .linkbtn { font-size: .8125rem; min-height: 40px; }
+.wl-panel .wl-ck { margin-top: 6px; font-size: .875rem; color: var(--wl-panel-ink2); }
+.wl-panel .pform .btn.big { margin-top: 10px; }
 
 </style></head><body>
 <div id="app"></div>
@@ -2002,12 +2009,13 @@ function renderPrep() {
    Mensaje tipográfico, descargo con divulgación progresiva y aceptación obligatoria.
    ===================================================================== */
 const AVISO = {
-  version: '1.0',
-  resumen: 'Guía orientativa no oficial. Debe contrastarse con la información emitida por las autoridades del posgrado y las dependencias correspondientes.',
+  version: '2.0',
+  resumen: 'Guía independiente, informativa y no oficial. Los requisitos, fechas y aranceles pueden cambiar: contrástalos con las dependencias competentes.',
   completo: [
-    'Esta aplicación constituye una iniciativa personal, independiente y de carácter exclusivamente orientativo. Su autor no mantiene vínculo laboral con la Universidad de Los Andes ni actúa en representación de esta institución.',
-    'La información presentada no constituye una comunicación oficial y deberá ser contrastada con los requisitos, instrucciones y disposiciones vigentes emitidos por las autoridades del posgrado y las dependencias universitarias correspondientes.',
-    'Es responsabilidad de cada usuario verificar la vigencia, exactitud y aplicabilidad de la información antes de realizar cualquier trámite. El autor no asume responsabilidad por errores, omisiones, cambios institucionales o consecuencias derivadas del uso de esta guía sin la debida verificación.'
+    'Esta aplicación es una iniciativa personal e independiente, de carácter informativo y no oficial. Su autor no tiene vínculo laboral con la Universidad de Los Andes ni la representa.',
+    'Los requisitos, fechas, aranceles y procedimientos pueden cambiar sin previo aviso. Corresponde a cada graduando contrastar la información con las dependencias competentes antes de realizar cada trámite.',
+    'La aplicación no garantiza resultados administrativos ni sustituye las instrucciones oficiales. El autor no se responsabiliza por errores, omisiones o cambios institucionales ocurridos sin esa verificación.',
+    'Tus datos se guardan solo en este dispositivo. Al aceptar, aquí se registran la fecha y la versión de estas condiciones.'
   ]
 };
 const reducedMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -2076,21 +2084,13 @@ function renderWelcome(ret) {
       <p class="wl-3 rv" style="--d:1.15s">Estás a un paso de culminar una etapa importante.</p>
       <p class="wl-4 rv" style="--d:1.4s"><span>Ser ulandino trasciende fronteras.</span></p>
       <p class="wl-inc rv" style="--d:1.7s">Y si llegaste de lejos y en Venezuela creciste, aprendiste o construiste tu vida, esta ruta también es tuya.</p>
-      <button class="wl-cue rv" style="--d:1.9s" data-act="wl-down" aria-label="${ret ? 'Retomar mi recorrido' : 'Antes de empezar: ir al descargo de responsabilidad'}"><span>${ret ? 'Retomar mi recorrido' : 'Antes de empezar'}</span><span class="wl-cue-i" aria-hidden="true">${ic('chev', 18)}</span></button>
+      <button class="wl-cue rv" style="--d:1.9s" data-act="wl-down" aria-label="${ret ? 'Retomar mi recorrido' : 'Ir al formulario'}"><span>${ret ? 'Retomar mi recorrido' : 'Cuéntame de ti'}</span><span class="wl-cue-i" aria-hidden="true">${ic('chev', 18)}</span></button>
     </div>
   </section>
   <section class="wl-panel" id="wl-panel" aria-labelledby="wl-p-h">
     <svg class="wl-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w1" d="M0,70 C240,20 420,100 720,60 S1200,10 1440,56 L1440,120 L0,120 Z"/><path class="w2" d="M0,86 C260,48 480,104 760,76 S1220,38 1440,78 L1440,120 L0,120 Z"/><path class="w3" d="M0,102 C300,82 520,112 800,96 S1240,80 1440,100 L1440,120 L0,120 Z"/></svg>
     <div class="wl-panel-in">
-    ${ret ? retPanel() : `    <h2 id="wl-p-h" class="wl-ph">Antes de empezar</h2>
-    <div class="aviso">
-      <p class="aviso-res">${esc(AVISO.resumen)}</p>
-      <button class="linkbtn" id="av-toggle" data-act="aviso-toggle" aria-expanded="false" aria-controls="aviso-full">Leer descargo de responsabilidad completo</button>
-      <div class="aviso-full" id="aviso-full" role="region" aria-label="Descargo de responsabilidad completo" inert><div class="aviso-inner">${avisoParas()}</div></div>
-    </div>
-    <label class="ck wl-ck" for="wl-ok"><input type="checkbox" id="wl-ok"><span>He leído y comprendido el aviso de responsabilidad</span></label>
-    <button class="btn wl-go" id="wl-go" data-act="accept" disabled aria-describedby="wl-hint">Estoy de acuerdo y deseo continuar</button>
-    <p class="wl-hint" id="wl-hint">Sin tu aceptación no es posible continuar.</p>`}
+    ${ret ? retPanel() : (Object.keys(DB.profiles).length ? reconsentPanel() : welcomePanel())}
     ${endNote()}
   </div></section>
   </main>`;
@@ -2100,6 +2100,21 @@ function renderWelcome(ret) {
 }
 
 /* regreso al inicio: se ve la bienvenida completa, sin tocar el progreso */
+/* aviso breve + condiciones ampliables + casilla de aceptación: justo antes de la acción principal */
+function consentBlock() {
+  return `<div class="aviso"><p class="aviso-res">${esc(AVISO.resumen)}</p>
+      <button type="button" class="linkbtn" id="av-toggle" data-act="aviso-toggle" aria-expanded="false" aria-controls="aviso-full">Leer condiciones completas</button>
+      <div class="aviso-full" id="aviso-full" role="region" aria-label="Condiciones de uso completas" inert><div class="aviso-inner">${avisoParas()}</div></div></div>
+    <label class="ck wl-ck" for="wl-ok"><input type="checkbox" id="wl-ok"><span>He leído y acepto las condiciones de uso</span></label>`;
+}
+function welcomePanel() {
+  return `<h2 id="wl-p-h" class="wl-ph">Cuéntame de ti</h2>${profileForm(blankProfile(), 'welcome')}`;
+}
+function reconsentPanel() {
+  const id = DB.active || Object.keys(DB.profiles)[0]; const q = DB.profiles[id]; const nm = q ? fullName(q) : '';
+  return `<h2 id="wl-p-h" class="wl-ph">${nm ? 'Hola, ' + esc(nm) : 'Antes de continuar'}</h2><p class="wl-ret">Actualizamos las condiciones de uso. Tu avance está guardado.</p>
+    ${consentBlock()}<button class="btn pri big wl-go" id="wl-go" data-act="accept" disabled>Continuar ${ic('arrow', 18)}</button>`;
+}
 function retPanel() {
   const c = C;
   return `<h2 id="wl-p-h" class="wl-ph">Hola, ${esc(fullName(P))}</h2>
@@ -2804,7 +2819,7 @@ function sheetTema() {
 function profileForm(p, mode) {
   const ext = p.nat === 'ext';
   return `<form class="pform" id="pform" data-mode="${mode}" novalidate>
-    <div class="fld"><span class="lbl">Tratamiento</span><div class="seg two" role="radiogroup" aria-label="Tratamiento">${[['', 'Ninguno'], ['Dr.', 'Dr.'], ['Dra.', 'Dra.']].map(t => `<label class="rad"><input type="radio" name="title" value="${t[0]}" ${p.title === t[0] ? 'checked' : ''}><span>${t[1]}</span></label>`).join('')}</div></div>
+    ${mode === 'welcome' ? '' : `<div class="fld"><span class="lbl">Tratamiento</span><div class="seg two" role="radiogroup" aria-label="Tratamiento">${[['', 'Ninguno'], ['Dr.', 'Dr.'], ['Dra.', 'Dra.']].map(t => `<label class="rad"><input type="radio" name="title" value="${t[0]}" ${p.title === t[0] ? 'checked' : ''}><span>${t[1]}</span></label>`).join('')}</div></div>`}
     <div class="grid2"><div class="fld"><label class="lbl" for="pf-first">Nombre</label><input class="inp" id="pf-first" name="first" autocomplete="given-name" required value="${esc(p.first)}" placeholder="Ej.: Jorge…"></div>
     <div class="fld"><label class="lbl" for="pf-last">Apellido</label><input class="inp" id="pf-last" name="last" autocomplete="family-name" required value="${esc(p.last)}" placeholder="Ej.: Arrieta…"></div></div>
     <div class="fld"><label class="lbl" for="pf-spec">Especialidad médica</label><input class="inp" id="pf-spec" name="specialty" list="specs" required value="${esc(p.specialty)}" placeholder="Ej.: Radiología y Diagnóstico por Imágenes…">
@@ -2819,7 +2834,7 @@ function profileForm(p, mode) {
       <div class="fld"><label class="lbl" for="pf-eo">Estado del Colegio de Médicos</label><input class="inp" id="pf-eo" name="estadoOtro" value="${esc(p.estadoOtro)}" placeholder="Ej.: Mérida…"></div>
       <p class="muted small">El formato solo cubre tres sedes. Para otra sede, algunos requisitos quedan por confirmar.</p></div>
     <p class="err" id="pf-err" role="alert" hidden></p>
-    <button class="btn pri big" type="submit">${mode === 'edit' ? 'Guardar cambios' : 'Crear mi ruta'} ${ic('arrow', 18)}</button></form>`;
+    ${mode === 'welcome' ? consentBlock() : ''}<button class="btn pri big" type="submit" ${mode === 'welcome' ? 'id="wl-go" disabled' : ''}>${mode === 'edit' ? 'Guardar cambios' : mode === 'welcome' ? 'Comenzar mi ruta' : 'Crear mi ruta'} ${ic('arrow', 18)}</button></form>`;
 }
 
 /* ───────── impresión ───────── */
@@ -2928,6 +2943,7 @@ function readProfileForm(form) {
 function submitProfile(form) {
   const v = readProfileForm(form); const err = $('#pf-err');
   const miss = [];
+  if (form.dataset.mode === 'welcome') { const ck = $('#wl-ok'); if (!ck || !ck.checked) { err.hidden = false; err.textContent = 'Para continuar, acepta las condiciones de uso.'; return; } }
   if (!v.first) miss.push('el nombre'); if (!v.last) miss.push('el apellido'); if (!v.specialty) miss.push('la especialidad');
   if (v.nat === 'ext' && !v.country) miss.push('el país de nacionalidad');
   if (!v.hosp) miss.push('el hospital');
@@ -2935,7 +2951,7 @@ function submitProfile(form) {
   if (miss.length) { err.hidden = false; err.textContent = 'Falta ' + miss.join(', ') + '.'; const first = !v.first ? '#pf-first' : !v.last ? '#pf-last' : !v.specialty ? '#pf-spec' : (v.nat === 'ext' && !v.country) ? '#pf-country' : !v.hosp ? '#pf-hosp' : '#pf-ho'; const fe = $(first); if (fe) fe.focus(); return; }
   if (v.nat !== 'ext') { v.country = ''; v.migra = 'si'; }
   if (form.dataset.mode === 'edit') { Object.assign(P, v); saveDB(); closeSheet(); render({ keepScroll: true }); toast('Perfil actualizado'); }
-  else { const p = blankProfile(v); DB.profiles[p.id] = p; setActive(p.id); ui.tab = 'ahora'; ui.enter = true; ui.prevPct = 0; ui.prep = 'first'; render(); window.scrollTo(0, 0); }
+  else { if (form.dataset.mode === 'welcome') DB.consent = { accepted: true, at: new Date().toISOString(), v: AVISO.version }; const p = blankProfile(v); DB.profiles[p.id] = p; setActive(p.id); ui.tab = 'ahora'; ui.enter = true; ui.prevPct = 0; ui.prep = 'first'; render(); window.scrollTo(0, 0); }
 }
 
 document.addEventListener('click', async e => {
@@ -3011,16 +3027,16 @@ document.addEventListener('click', async e => {
 document.addEventListener('change', async e => {
   const el = e.target;
   if (el.id === 'wl-ok') { const g = $('#wl-go'); if (g) g.disabled = !el.checked; const h = $('#wl-hint'); if (h) h.textContent = el.checked ? 'Todo listo: puedes continuar.' : 'Sin tu aceptación no es posible continuar.'; return; }
-  if (!consentOK()) return;
-  if (el.dataset.act === 'pack-i') { if (el.checked) P.packed[el.dataset.id] = true; else delete P.packed[el.dataset.id]; saveDB(); return; }
-  if (el.dataset.act === 'conf-done') { P.conf[el.dataset.id] = Object.assign(P.conf[el.dataset.id] || {}, { done: el.checked }); saveDB(); render({ keepScroll: true }); return; }
-  if (el.dataset.act === 'photo' && el.files && el.files[0]) { try { const d = await resizeImage(el.files[0]); await idb.put(P.id + ':' + el.dataset.id, d); hydratePhotos(); toast('Foto guardada en este dispositivo'); } catch (e2) { toast('No se pudo leer la imagen'); } return; }
-  if (el.dataset.act === 'import-file' && el.files && el.files[0]) { const r = new FileReader(); r.onload = () => importData(String(r.result)); r.readAsText(el.files[0]); return; }
   if (el.form && el.form.id === 'pform') {
     const form = el.form; if (el.name === 'nat') { $('#ext-box').hidden = el.value !== 'ext'; }
     if (el.name === 'hosp') { $('#otra-box').hidden = el.value !== 'otra'; }
     return;
   }
+  if (!consentOK()) return;
+  if (el.dataset.act === 'pack-i') { if (el.checked) P.packed[el.dataset.id] = true; else delete P.packed[el.dataset.id]; saveDB(); return; }
+  if (el.dataset.act === 'conf-done') { P.conf[el.dataset.id] = Object.assign(P.conf[el.dataset.id] || {}, { done: el.checked }); saveDB(); render({ keepScroll: true }); return; }
+  if (el.dataset.act === 'photo' && el.files && el.files[0]) { try { const d = await resizeImage(el.files[0]); await idb.put(P.id + ':' + el.dataset.id, d); hydratePhotos(); toast('Foto guardada en este dispositivo'); } catch (e2) { toast('No se pudo leer la imagen'); } return; }
+  if (el.dataset.act === 'import-file' && el.files && el.files[0]) { const r = new FileReader(); r.onload = () => importData(String(r.result)); r.readAsText(el.files[0]); return; }
   if (el.dataset.bind) bindChange(e);
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.pl || !P || !consentOK()) return; P.pl = P.pl || {}; P.pl[el.dataset.pl] = el.value; saveDB(); });
