@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X+WezdaHNlIFasoYpBctefLW8LAd5luwS7+PVpjN+ko='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kjRfH9K0jL5Hsshn6oPv1tFzbN1NtTHA7R3M7sRMkpM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -739,6 +739,29 @@ html { scroll-padding-bottom: 96px; }
 
 .btn.danger { border-color: var(--warn); color: var(--warn); margin-top: 4px; } .btn.danger:hover { background: var(--warnsoft); }
 
+/* ───────── lenguaje de movimiento: una sola familia de tiempos y curvas ───────── */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --d1: .14s; --d2: .26s; --d3: .5s; interpolate-size: allow-keywords; }
+
+/* ───────── un instante de logro: solo al marcar, solo en lo tocado ───────── */
+@keyframes pop { 0% { transform: scale(.82); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes settle { from { background-color: var(--warnsoft); } to { background-color: transparent; } }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(227, 182, 79, .55); } 100% { box-shadow: 0 0 0 12px rgba(227, 182, 79, 0); } }
+.pulse .acbtn-c, .pulse .chk-in, .pulse.chk .chk-in { animation: pop var(--d3) var(--ease) both, halo .8s var(--ease) both; }
+.acbtn.pulse, .seg button.pulse { animation: settle 1.1s var(--ease) both; }
+.prow:has(.chk.pulse), .it:has(.chk.pulse) { animation: settle 1.2s var(--ease) both; border-radius: 10px; }
+.pctbtn.bump .pring { animation: pop .6s var(--ease) both; }
+.acbtn, .chk-in, .seg button, .btn { transition-timing-function: var(--ease); }
+
+/* ───────── plegables que respiran (mejora progresiva) ───────── */
+@supports (interpolate-size: allow-keywords) {
+  details.grp::details-content, details.psec::details-content, details.plform::details-content { block-size: 0; overflow: clip; transition: block-size var(--d2) var(--ease), content-visibility var(--d2) var(--ease) allow-discrete; }
+  details.grp[open]::details-content, details.psec[open]::details-content, details.plform[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse .acbtn-c, .pulse .chk-in, .acbtn.pulse, .prow:has(.chk.pulse), .it:has(.chk.pulse), .pctbtn.bump .pring { animation: none; }
+  details.grp::details-content, details.psec::details-content, details.plform::details-content { transition: none; }
+}
+
 </style></head><body>
 <div id="app"></div>
 <div id="sheet-root"></div>
@@ -1023,8 +1046,6 @@ const OFFICES = {
     ['Responsable', null, 'pend'], ['Piso y oficina', null, 'pend'], ['Horario', null, 'pend'], ['Contacto', null, 'pend']
   ] },
   control: { n: 'Control de Estudios de la División de Estudios de Postgrado', cl: 'hosp', f: [
-    ['Responsable', 'Ingeniera Luz M. Uzcátegui M.', 'doc'],
-    ['Cargo', 'Coordinadora de Control de Estudios', 'doc'],
     ['Dirección', 'Edificio Administrativo del Instituto Autónomo Hospital Universitario de Los Andes, segundo piso, avenida 16 de Septiembre, sector Campo de Oro', 'proy'],
     ['Observación', 'Esta ubicación aparece en instructivos públicos de ingreso al postgrado. Falta confirmar que sigue vigente para el cierre de expedientes.', 'pend'],
     ['Horario', null, 'pend'], ['Contacto', null, 'pend']
@@ -2576,6 +2597,22 @@ function chromeHTML(c) {
   <main id="view" class="view ${ui.enter ? 'enter' : ''}" tabindex="-1"></main>
   <nav class="tabs" aria-label="Secciones">${nav}</nav>`;
 }
+/* ───────── retroalimentación calmada: solo lo que acaba de cambiar se nota, y solo al avanzar ───────── */
+const PULSE_ACTS = ['toggle', 'acta', 'tegc', 'nota-res', 'nota-ent', 'plan-prep', 'plan-ent', 'prep', 'vchk', 'vres', 'teg-extra', 'pack'];
+function buzz(p) { try { if (navigator.vibrate && !reducedMotion() && window.matchMedia('(pointer: coarse)').matches) navigator.vibrate(p); } catch (e) { } }
+function pulseLast() {
+  const k = ui.pulse; ui.pulse = null; if (!k || reducedMotion()) return;
+  const i = k.indexOf('|'); const el = document.querySelector('[data-act="' + k.slice(0, i) + '"][data-id="' + k.slice(i + 1) + '"]');
+  if (el && (el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true')) { el.classList.add('pulse'); buzz(10); setTimeout(() => el.classList.remove('pulse'), 900); }
+}
+function pctFeel() {
+  const from = ui.prevPct, to = C.pct; const first = !ui.pctReady; ui.pctReady = true;
+  if (first || from === to || reducedMotion()) return;
+  if (to > from) $$('.pctbtn').forEach(b => { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); });
+  const els = $$('.pctbtn .pnum'); const t0 = performance.now(), dur = 560;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); const val = Math.round(from + (to - from) * e); els.forEach(el => { el.textContent = val + (el.dataset.sp ? ' %' : '%'); }); if (k < 1) requestAnimationFrame(step); };
+  els.forEach(el => { el.dataset.sp = / %/.test(el.textContent) ? '1' : ''; }); requestAnimationFrame(step);
+}
 function animateRings() {
   $$('.rg-a').forEach(a => requestAnimationFrame(() => requestAnimationFrame(() => { a.style.strokeDashoffset = a.dataset.to; })));
 }
@@ -2589,10 +2626,10 @@ function render(opts) {
   root.className = 'shell';
   root.innerHTML = chromeHTML(C);
   $('#view').innerHTML = (ui.stop ? viewParada() : ({ ahora: viewAhora, recorrido: viewRecorrido, docs: viewDocs, lugares: viewLugares }[ui.tab] || viewAhora)(C)) + endNote();
-  animateRings(); if (ui.stop) initComunidad(); ui.prevPct = C.pct; ui.enter = false;
+  animateRings(); if (ui.stop) initComunidad(); pctFeel(); ui.prevPct = C.pct; ui.enter = false;
   if (opts.keepScroll) window.scrollTo(0, sc);
   document.body.dataset.tab = ui.tab;
-  buildPrint(); renderSheet(true); renderStamp(); tuneInputs();
+  buildPrint(); renderSheet(true); renderStamp(); tuneInputs(); pulseLast();
 }
 function tuneInputs() {
   $$('input.inp:not([autocomplete]), textarea.inp:not([autocomplete])').forEach(e => { e.setAttribute('autocomplete', 'off'); if (e.type === 'date') e.setAttribute('spellcheck', 'false'); });
@@ -2604,7 +2641,7 @@ function renderStamp() {
   el.innerHTML = `<div class="sc-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M13 23.5l6.5 6.5L31.5 16"/></svg></div>
     <div class="sc-b"><p class="sc-k">Etapa ${n} completada · ${c.pct} % de tu ruta</p><p class="sc-t">${last ? '¡Has completado las seis etapas!' : '¿Estás listo para continuar con la siguiente etapa?'}</p>${!last && dest ? `<p class="sc-n">Siguiente: ${esc(dest)}</p>` : ''}
       <div class="sc-btns">${last ? '' : `<button class="btn pri" data-act="sc-go" data-id="${n}">Continuar</button>`}<button class="btn" data-act="sc-review" data-id="${n}">Revisar esta etapa</button></div></div>`;
-  document.body.appendChild(el); setTimeout(() => { if (el.isConnected) el.remove(); }, 30000);
+  document.body.appendChild(el); buzz([14, 60, 14]); setTimeout(() => { if (el.isConnected) el.remove(); }, 30000);
 }
 function renderOnboarding() {
   const root = $('#app'); const p = blankProfile(); const hasOthers = Object.keys(DB.profiles).length > 0;
@@ -2837,6 +2874,7 @@ function submitProfile(form) {
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
+  if (PULSE_ACTS.indexOf(act) >= 0) ui.pulse = act + '|' + id;
   if (!consentOK() && ['accept', 'aviso-toggle', 'wl-down'].indexOf(act) < 0) return;
   if (el.tagName === 'INPUT' && (el.type === 'file' || el.type === 'checkbox')) return;
   switch (act) {
