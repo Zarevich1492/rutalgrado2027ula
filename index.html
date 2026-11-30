@@ -612,6 +612,41 @@ html { scroll-padding-bottom: 96px; }
 @container cm (min-width: 620px) { .cm-top { display: contents; } .cm-art { float: right; width: 220px; height: 220px; margin: -16px -10px 10px 26px; shape-outside: circle(50%); } }
 @media (prefers-reduced-motion: reduce) { .cm-orbit { animation: none !important; } .cm-uses, .cm-uses li { transition: none !important; } }
 
+/* ───────── control de actas y del Trabajo Especial de Grado (identidad existente) ───────── */
+.mp.del { background: var(--seal); border: 1.5px solid var(--seal); }
+.mp.inc { background: var(--ink); border: 1.5px solid var(--ink); }
+.mp.res { background: var(--signal); border: 1.5px solid var(--ink); }
+.aclegend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 8px; font-size: .8125rem; color: var(--ink2); }
+.aclegend li { display: inline-flex; align-items: center; gap: 6px; } .aclegend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.aclegend .lg { display: inline-block; width: 10px; height: 10px; border: 0; border-radius: 50%; }
+.aclegend .lg.del { background: var(--seal); } .aclegend .lg.inc { background: var(--ink); } .aclegend .lg.res { background: var(--signal); box-shadow: 0 0 0 1px var(--ink); } .aclegend .lg.none { border: 1.5px dashed var(--line2); }
+.acn { font-variant-numeric: tabular-nums; color: var(--ink); }
+.acrows { list-style: none; margin-top: 6px; }
+.acrow { padding: 12px 0; border-top: 1px solid var(--line); }
+.acrow-t { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; } .acrow-t b { font-weight: 600; font-size: .9375rem; line-height: 1.3; } .acrow-t span { color: var(--ink3); font-size: .8125rem; }
+.acbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.acbtn { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; align-items: center; text-align: left; flex: 1 1 128px; min-height: 54px; padding: 8px 12px 8px 10px; border: 1.5px solid var(--line2); border-radius: 14px; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.acbtn:hover { background: var(--surf2); } .acbtn:active { transform: scale(.98); }
+.acbtn-c { grid-row: 1 / 3; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line2); display: grid; place-items: center; color: transparent; }
+.acbtn-t { font-weight: 600; font-size: .875rem; line-height: 1.2; } .acbtn small { font-size: .75rem; color: var(--ink3); }
+.acbtn.on small { color: var(--ink2); }
+.acbtn.on.entrega { border-color: var(--seal); background: var(--sealsoft); } .acbtn.on.entrega .acbtn-c { background: var(--seal); border-color: var(--seal); color: var(--bg); }
+.acbtn.on.incorpora { border-color: var(--ink); background: var(--surf2); } .acbtn.on.incorpora .acbtn-c { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.acbtn.on.reserva { border-color: var(--signal); background: var(--warnsoft); } .acbtn.on.reserva .acbtn-c { background: var(--signal); border-color: var(--ink); color: var(--onsignal); }
+.acbtn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+.tgc { margin-top: 0; }
+.tg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 0 8px; } .tg-h .led-t { font-weight: 700; font-size: 1.125rem; line-height: 1.25; } .tg-h .led-s { color: var(--ink3); font-size: .875rem; } .tg-h b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tg-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; } .tg-bar i { display: block; height: 100%; background: var(--ink); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.tgc .warnline { margin: 12px 0 2px; }
+.tgc .its { margin-top: 2px; }
+.chk[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+.tgq { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tgq-l { font-weight: 600; line-height: 1.35; }
+.tgseg { margin: 10px 0 8px; } .tgseg > button { min-height: 44px; padding: 0 6px; font-size: .8125rem; line-height: 1.2; }
+.tgnote { color: var(--ink2); font-size: .875rem; line-height: 1.5; margin-top: 4px; } .tgnote .flag { margin-left: 6px; vertical-align: middle; }
+@media (prefers-reduced-motion: reduce) { .tg-bar i, .acbtn { transition: none; } }
+
 </style></head><body>
 <div id="app"></div>
 <div id="sheet-root"></div>
@@ -720,7 +755,7 @@ const ITEMS = [
     d: 'Empaste duro azul marino con letras doradas, con una acta veredicto original encuadernada dentro. La universidad exige una sola versión; si tu postgrado pide más, cumple con ese requisito.',
     needs: ['s1_actas'], w: ['Antes de empastar: el título definitivo debe coincidir con el de las actas veredicto.'], c: ['teg-extra'], r: ['fc1', 'if1'] },
   { id: 's1_teg_extra', v: 'empaste', k: 'obtener', t: 'Ejemplar adicional exigido por mi postgrado', q: '1 ejemplar', f: 'o', ap: 'tegExtra',
-    d: 'Solo si tu postgrado lo exige. El formato no dice dónde se entrega.', c: ['teg-extra'], r: ['fc1', 'if1'] },
+    d: 'Solo si tu postgrado lo exige (lo indicas en el control del Trabajo Especial de Grado). El formato no dice dónde se entrega.', c: ['teg-extra'], r: ['fc1', 'if1'] },
 
   /* ───────── ETAPA 2 · Control de Estudios ───────── */
   { id: 's2_notas', v: 'control', k: 'llevar', t: 'Juegos de notas definitivas originales para revisión y validación', q: 'todos tus juegos', f: 'o', ap: 'all',
@@ -1054,6 +1089,40 @@ const CONFIRMS = [
 /* Sugerencias para el módulo preliminar (mencionadas por graduandos; no oficiales) */
 const INTERNAS_SUGERIDAS = ['Archivo de Historias Clínicas', 'Lavandería'];
 
+/* ───────── control de actas veredicto y del Trabajo Especial de Grado ─────────
+   Las marcas individuales son la fuente de verdad de requisitos que ya existen:
+   no se suman como requisitos nuevos, así ningún documento se cuenta dos veces. */
+const ACTAS = [
+  { k: 'j1', g: 'jur', l: 'Jurado 1', kind: 'entrega' }, { k: 'j2', g: 'jur', l: 'Jurado 2', kind: 'entrega' }, { k: 'j3', g: 'jur', l: 'Jurado 3', kind: 'entrega' },
+  { k: 'cgep', g: 'cgep', l: 'Coordinación General', kind: 'entrega' },
+  { k: 'div', g: 'div', l: 'División', kind: 'entrega' },
+  { k: 'sec', g: 'sec', l: 'Secretaría', kind: 'entrega' },
+  { k: 'teg', g: 'teg', l: 'En el trabajo empastado', kind: 'incorpora' },
+  { k: 'dec', g: 'dec', l: 'Decanato', kind: 'reserva' },
+  { k: 'p1', g: 'per', l: 'Acta 1', kind: 'reserva' }, { k: 'p2', g: 'per', l: 'Acta 2', kind: 'reserva' }
+];
+const ACTA_GROUPS = [
+  { g: 'jur', n: 3, t: 'Jurados principales', s: 'Una para cada jurado' },
+  { g: 'cgep', n: 1, t: 'Coordinación General de Estudios de Postgrado', s: 'Se entrega en la Coordinación' },
+  { g: 'div', n: 1, t: 'División de Estudios de Postgrado', s: 'Se entrega en Control de Estudios' },
+  { g: 'sec', n: 1, t: 'Secretaría del respectivo postgrado', s: 'Se queda en el archivo del postgrado' },
+  { g: 'teg', n: 1, t: 'Dentro del Trabajo Especial de Grado empastado', s: 'Se incorpora al ejemplar empastado' },
+  { g: 'dec', n: 1, t: 'Decanato de Medicina', s: 'Reservada: se entrega suelta junto al pergamino' },
+  { g: 'per', n: 2, t: 'Archivo personal del graduando', s: 'Reservadas: te quedan a ti' }
+];
+const ACTA_LABEL = { entrega: 'Entregada', incorpora: 'Incorporada', reserva: 'Reservada' };
+const TEGC = [
+  { k: 'tesis', l: 'Versión definitiva de la tesis', d: 'Revisada y sin cambios pendientes.' },
+  { k: 'empaste', l: 'Empaste duro azul marino', d: 'Un ejemplar impreso con empaste duro.' },
+  { k: 'letras', l: 'Letras doradas', d: 'Título y datos en letras doradas.' },
+  { k: 'acta', l: 'Acta veredicto original incorporada', d: 'Es la misma acta «dentro del Trabajo Especial de Grado» del control de actas.' }
+];
+/* src: a = actas, t = Trabajo Especial de Grado */
+const DERIVED = {
+  s1_act_jur: { src: 'a', keys: ['j1', 'j2', 'j3'] }, s1_act_arch: { src: 'a', keys: ['sec'] }, s2_acta: { src: 'a', keys: ['div'] }, c_acta: { src: 'a', keys: ['cgep'] },
+  s1_teg: { src: 't', keys: ['tesis', 'empaste', 'letras', 'acta'] }
+};
+
 /* =====================================================================
    MI RUTA HACIA EL GRADO · lógica y vistas
    Sin dependencias externas. Los datos del usuario viven solo en su dispositivo.
@@ -1152,7 +1221,7 @@ const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).sli
 function blankProfile(f) {
   return Object.assign({
     id: uid(), created: new Date().toISOString(), title: '', first: '', last: '', specialty: '', nat: 'ven', country: '',
-    migra: 'si', hosp: '', hospOther: '', estadoOtro: '', tegExtra: false,
+    migra: 'si', hosp: '', hospOther: '', estadoOtro: '', tegExtra: 'pend', actas: {}, tegc: {}, v3: true,
     done: {}, packed: {}, notes: {}, conf: {}, custom: [], office: {}, casa: { name: '', contact: '' }, dates: {}
   }, f || {});
 }
@@ -1170,7 +1239,7 @@ function ap(k, p) {
     case 'ext_ok': return p.nat === 'ext' ? (p.migra === 'no' ? 'maybe' : true) : false;
     case 'ext_nodocs': return p.nat === 'ext' && p.migra === 'no';
     case 'sub': return h.sub === true ? true : (h.sub === null ? 'maybe' : false);
-    case 'tegExtra': return !!p.tegExtra;
+    case 'tegExtra': return (p.tegExtra === 'si' || p.tegExtra === true) ? true : (p.tegExtra === 'no' ? false : 'maybe');
   }
   return true;
 }
@@ -1197,14 +1266,18 @@ function relevantConf(c, p) {
   return refs.length === 0 || refs.some(i => status(i, p) !== 'off');
 }
 
+const pctF = (prog, total, complete) => total === 0 ? 0 : (complete ? 100 : Math.min(99, Math.round(100 * prog / total)));
 function calc(p) {
   const on = [], maybe = [], off = [];
   ITEMS.forEach(it => { const s = status(it, p); (s === 'on' ? on : s === 'maybe' ? maybe : off).push(it); });
+  /* cada requisito cuenta una sola vez; los que tienen varias verificaciones aportan en proporción a lo verificado */
+  const frac = i => p.done[i.id] ? 1 : (DERIVED[i.id] ? subsOn(i.id, p) / DERIVED[i.id].keys.length : 0);
   const done = on.filter(i => p.done[i.id]).length;
+  const prog = on.reduce((a, i) => a + frac(i), 0);
   const stages = {};
   for (let n = 1; n <= 6; n++) {
-    const its = on.filter(i => stageOf(i) === n); const d = its.filter(i => p.done[i.id]).length;
-    stages[n] = { n, total: its.length, done: d, pct: pctOf(d, its.length), items: its, sealed: its.length > 0 && d === its.length };
+    const its = on.filter(i => stageOf(i) === n); const d = its.filter(i => p.done[i.id]).length; const sp = its.reduce((a, i) => a + frac(i), 0);
+    stages[n] = { n, total: its.length, done: d, prog: sp, pct: pctF(sp, its.length, d === its.length && its.length > 0), items: its, sealed: its.length > 0 && d === its.length };
   }
   const next = on.find(i => !p.done[i.id] && blockers(i, p).length === 0) || null;
   const ready = on.filter(i => !p.done[i.id] && blockers(i, p).length === 0);
@@ -1213,9 +1286,9 @@ function calc(p) {
   const confs = CONFIRMS.filter(c => relevantConf(c, p));
   const openConf = confs.filter(c => !(p.conf[c.id] && p.conf[c.id].done));
   const openBlk = openConf.filter(c => c.blk);
-  const pct = pctOf(done, on.length);
+  const pct = pctF(prog, on.length, done === on.length && on.length > 0);
   let closed = pct === 100 && openBlk.length === 0 && customOpen === 0;
-  return { on, maybe, off, done, total: on.length, pct, stages, next, ready, curStage, customOpen, confs, openConf, openBlk, closed };
+  return { on, maybe, off, done, prog, total: on.length, pct, stages, next, ready, curStage, customOpen, confs, openConf, openBlk, closed };
 }
 
 function visitInfo(vid, p, c) {
@@ -1304,6 +1377,101 @@ function mapButtons(q) {
 const srcTag = s => ({ doc: ['Documentado', 'tg-doc'], proy: ['Referencia del proyecto · por confirmar', 'tg-proy'], inv: ['Investigación complementaria · no oficial', 'tg-inv'], pend: ['Pendiente de confirmación', 'tg-pend'], usr: ['Anotado por ti', 'tg-usr'] }[s] || ['', '']);
 const tagHTML = s => { const t = srcTag(s); return `<span class="tag ${t[1]}">${esc(t[0])}</span>`; };
 
+
+/* =====================================================================
+   ACTAS VEREDICTO Y TRABAJO ESPECIAL DE GRADO · control individual
+   ===================================================================== */
+function subOn(p, src, k) {
+  if (src === 'a' || k === 'acta') return !!(p.actas && p.actas[k === 'acta' ? 'teg' : k]);
+  return !!(p.tegc && p.tegc[k]);
+}
+function subsOn(id, p) { const d = DERIVED[id]; return d ? d.keys.filter(k => subOn(p, d.src, k)).length : 0; }
+function setSub(p, src, k, on) {
+  const now = new Date().toISOString();
+  if (src === 'a' || k === 'acta') { const kk = k === 'acta' ? 'teg' : k; p.actas = p.actas || {}; if (on) p.actas[kk] = { t: now }; else delete p.actas[kk]; }
+  else { p.tegc = p.tegc || {}; if (on) p.tegc[k] = { t: now }; else delete p.tegc[k]; }
+}
+function setDerivedAll(p, id, on) { const d = DERIVED[id]; d.keys.forEach(k => setSub(p, d.src, k, on)); }
+/* el requisito se completa solo cuando todas sus verificaciones están marcadas */
+function syncDerived(p) {
+  Object.keys(DERIVED).forEach(id => {
+    const all = subsOn(id, p) === DERIVED[id].keys.length;
+    if (all && !p.done[id]) p.done[id] = { t: new Date().toISOString() };
+    if (!all && p.done[id]) delete p.done[id];
+  });
+}
+/* perfiles guardados antes de este control: se conservan sus avances */
+function migrateProfile(p) {
+  ['done', 'packed', 'notes', 'conf', 'office', 'casa', 'dates'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
+  if (!Array.isArray(p.custom)) p.custom = [];
+  p.actas = p.actas && typeof p.actas === 'object' ? p.actas : {}; p.tegc = p.tegc && typeof p.tegc === 'object' ? p.tegc : {};
+  if (typeof p.tegExtra === 'boolean') p.tegExtra = p.tegExtra ? 'si' : 'pend';
+  if (['si', 'no', 'pend'].indexOf(p.tegExtra) < 0) p.tegExtra = 'pend';
+  if (!p.v3) {
+    Object.keys(DERIVED).forEach(id => { if (p.done[id]) { const d = DERIVED[id]; d.keys.forEach(k => { if (!subOn(p, d.src, k)) setSub(p, d.src, k, true); }); } });
+    p.v3 = true;
+  }
+  syncDerived(p);
+}
+function actaStats(p) {
+  const a = p.actas || {}; let delivered = 0, incorp = 0, reserved = 0;
+  ACTAS.forEach(x => { if (a[x.k]) { if (x.kind === 'entrega') delivered++; else if (x.kind === 'incorpora') incorp++; else reserved++; } });
+  return { delivered, incorp, reserved, managed: delivered + incorp + reserved, total: ACTAS.length };
+}
+function stampFrom(before) { const nw = sealedSet(calc(P)).filter(n => before.indexOf(n) < 0); if (nw.length) ui.stamp = nw[0]; }
+function toggleActa(k) {
+  const has = !!(P.actas && P.actas[k]);
+  if (!has && !P.done.s1_actas) { toast('Primero marca que ya recibiste las diez actas.'); return; }
+  const before = sealedSet(calc(P));
+  setSub(P, 'a', k, !has); syncDerived(P); if (!has) stampFrom(before); saveDB();
+}
+function toggleTegc(k) {
+  if (k === 'acta') { toggleActa('teg'); return; }
+  const before = sealedSet(calc(P)); const has = !!(P.tegc && P.tegc[k]);
+  setSub(P, 't', k, !has); syncDerived(P); if (!has) stampFrom(before); saveDB();
+}
+function setTegExtra(v) { if (['si', 'no', 'pend'].indexOf(v) < 0) return; P.tegExtra = v; saveDB(); }
+
+/* ───────── interfaz ───────── */
+function acBtn(x) {
+  const on = !!(P.actas && P.actas[x.k]); const locked = !P.done.s1_actas && !on;
+  return `<button class="acbtn ${on ? 'on ' + x.kind : ''}" data-act="acta" data-id="${x.k}" aria-pressed="${on}" ${locked ? 'aria-disabled="true"' : ''} aria-label="${esc(x.l)}: ${on ? ACTA_LABEL[x.kind] + '. Pulsa para corregir' : 'marcar como ' + ACTA_LABEL[x.kind].toLowerCase()}">
+    <span class="acbtn-c">${on ? ic('check', 16) : ''}</span><span class="acbtn-t">${esc(x.l)}</span><small>${on ? ACTA_LABEL[x.kind] : 'Pendiente'}</small></button>`;
+}
+function actasControl() {
+  const st = actaStats(P); const isOpen = !!ui.openLed.actas; const got = !!P.done.s1_actas;
+  const cells = ACTAS.map(x => { const on = !!(P.actas && P.actas[x.k]); return `<i class="mp ${on ? (x.kind === 'entrega' ? 'del' : x.kind === 'incorpora' ? 'inc' : 'res') : 'none'}"></i>`; }).join('');
+  const rows = ACTA_GROUPS.map(g => {
+    const its = ACTAS.filter(x => x.g === g.g);
+    return `<li class="acrow"><div class="acrow-t"><b>${g.n} · ${esc(g.t)}</b><span>${esc(g.s)}</span></div><div class="acbtns">${its.map(acBtn).join('')}</div></li>`;
+  }).join('');
+  const recv = `<li class="acrow acrecv"><div class="acrow-t"><b>Recibidas de la secretaría</b><span>Marca primero que ya tienes las diez originales</span></div><div class="acbtns"><button class="acbtn ${got ? 'on entrega' : ''}" data-act="toggle" data-id="s1_actas" aria-pressed="${got}"><span class="acbtn-c">${got ? ic('check', 16) : ''}</span><span class="acbtn-t">Las diez en mi mano</span><small>${got ? 'Recibidas' : 'Pendiente'}</small></button></div></li>`;
+  return `<section class="led acs" id="ctl-actas"><button class="led-b" data-act="toggle-led" data-id="actas" aria-expanded="${isOpen}">
+    <span class="led-m"><span class="led-t">Diez actas veredicto originales</span><span class="led-s" role="status" aria-live="polite"><b class="acn">${st.managed}</b> de ${st.total} gestionadas</span></span><span class="gate-c ${isOpen ? 'open' : ''}">${ic('chev', 18)}</span></button>
+    <div class="led-mini" aria-hidden="true">${cells}</div>
+    <ul class="aclegend" aria-label="Desglose de las actas gestionadas"><li><i class="lg del"></i><b>${st.delivered}</b> entregadas</li><li><i class="lg inc"></i><b>${st.incorp}</b> incorporada</li><li><i class="lg res"></i><b>${st.reserved}</b> reservadas</li><li><i class="lg none"></i><b>${st.total - st.managed}</b> por gestionar</li></ul>
+    <ul class="acrows" ${isOpen ? '' : 'hidden'}>${recv}${rows}</ul></section>`;
+}
+function tegRow(c) {
+  const on = subOn(P, 't', c.k); const locked = c.k === 'acta' && !P.done.s1_actas && !on;
+  return `<li class="it ${on ? 'done' : ''}"><button class="chk ${on ? 'on' : ''}" data-act="tegc" data-id="${c.k}" aria-pressed="${on}" ${locked ? 'aria-disabled="true"' : ''} aria-label="${on ? 'Corregir: desmarcar' : 'Marcar'}: ${esc(c.l)}"><span class="chk-in">${ic('check', 18)}</span></button>
+    <div class="it-b"><div class="it-t">${esc(c.l)}</div><p class="it-q">${esc(c.d)}${locked ? ' · Primero marca que recibiste las diez actas.' : ''}</p></div></li>`;
+}
+function tegControl() {
+  const n = subsOn('s1_teg', P), N = DERIVED.s1_teg.keys.length; const v = P.tegExtra || 'pend';
+  const extra = ITEM.s1_teg_extra; const exOn = !!P.done.s1_teg_extra;
+  const q = { si: 'Sí', no: 'No', pend: 'Pendiente de confirmar' };
+  let ad = '';
+  if (v === 'si') ad = `<ul class="its"><li class="it ${exOn ? 'done' : ''}"><button class="chk ${exOn ? 'on' : ''}" data-act="toggle" data-id="s1_teg_extra" aria-pressed="${exOn}" aria-label="${exOn ? 'Corregir: desmarcar' : 'Marcar'}: ejemplar empastado adicional"><span class="chk-in">${ic('check', 18)}</span></button><div class="it-b"><div class="it-t">Ejemplar empastado adicional listo</div><p class="it-q">Cuenta en tu avance. El formato no dice a quién se entrega: confírmalo en la secretaría.</p></div></li></ul>`;
+  else if (v === 'no') ad = '<p class="tgnote">Solo necesitas un ejemplar empastado. El ejemplar adicional no cuenta en tu avance.</p>';
+  else ad = `<p class="tgnote">Mientras lo confirmas, el ejemplar adicional se muestra aparte y no suma a tu avance. ${flagBtn(['teg-extra'])}</p>`;
+  return `<section class="led tgc" id="ctl-teg"><div class="tg-h"><span class="led-t">Trabajo Especial de Grado</span><span class="led-s" role="status" aria-live="polite"><b>${n}</b> de ${N} verificados</span></div>
+    <div class="tg-bar" aria-hidden="true"><i style="width:${Math.round(100 * n / N)}%"></i></div>
+    <p class="warnline">${ic('warn', 14)} Antes de empastar, el título definitivo debe coincidir con el de las actas veredicto.</p>
+    <ul class="its">${TEGC.map(tegRow).join('')}</ul>
+    <div class="tgq"><p class="tgq-l" id="tgq-l">¿Tu postgrado exige un ejemplar empastado adicional?</p>
+      <div class="seg tgseg" role="radiogroup" aria-labelledby="tgq-l">${['si', 'no', 'pend'].map(o => `<button role="radio" aria-checked="${v === o}" class="${v === o ? 'on' : ''}" data-act="teg-extra" data-id="${o}">${q[o]}</button>`).join('')}</div>${ad}</div></section>`;
+}
 
 /* =====================================================================
    PORTADA DE BIENVENIDA · lenguaje editorial sobrio
@@ -1640,7 +1808,7 @@ function itemRow(it, mode) {
     ctl = `<button class="chk ${done ? 'on' : ''} ${ui.just === it.id ? 'just' : ''}" data-act="toggle" data-id="${it.id}" aria-pressed="${done}" ${locked ? 'disabled' : ''} aria-label="${lbl}: ${esc(it.t)}"><span class="chk-in">${ic('check', 18)}</span></button>`;
   }
   const hasForm = /original|copia/i.test(it.q);
-  const bits = [it.q, !hasForm && it.f === 'o' ? 'original' : !hasForm && it.f === 'c' ? 'copia' : '', st === 'maybe' ? 'no suma al avance' : '', done && P.done[it.id].t ? fmtDate(P.done[it.id].t) : ''].filter(Boolean).join(' · ');
+  const bits = [it.q, !hasForm && it.f === 'o' ? 'original' : !hasForm && it.f === 'c' ? 'copia' : '', st === 'maybe' ? 'no suma al avance' : '', done && P.done[it.id].t ? fmtDate(P.done[it.id].t) : '', DERIVED[it.id] && !done ? subsOn(it.id, P) + ' de ' + DERIVED[it.id].keys.length + ' verificadas' : ''].filter(Boolean).join(' · ');
   const lockMsg = locked ? `<p class="lockmsg">${ic('lock', 14)} Primero: ${bl.slice(0, 2).map(id => `<button class="linklike" data-act="open-visit" data-id="${ITEM[id].v}">${esc(ITEM[id].t)}</button>`).join(', ')}</p>` : '';
   const w = !done && it.w && it.w[0] ? `<p class="warnline">${ic('warn', 14)} ${esc(it.w[0])}</p>` : '';
   return `<li class="it ${done ? 'done' : ''} ${locked ? 'locked' : ''}" data-item="${it.id}">${ctl}
@@ -1784,7 +1952,7 @@ function ficha(c) {
   return html;
 }
 function viewDocs(c) {
-  return `<h1 class="pg">Documentos</h1><p class="lead">Qué papel va a cada lugar y cuántos te quedan.</p>${ledgerHTML('actas')}${ledgerHTML('notas')}
+  return `<h1 class="pg">Documentos</h1><p class="lead">Qué papel va a cada lugar y cuántos te quedan.</p>${actasControl()}${tegControl()}${ledgerHTML('notas')}
   <details class="ficha"><summary>Lista de originales y copias por parada</summary>${ficha(c)}</details>`;
 }
 
@@ -1862,8 +2030,8 @@ function sheetVisit(vid) {
   const need = carryIts.filter(i => !P.done[i.id] && !blockers(i, P).length); const packedN = need.filter(i => P.packed[i.id]).length;
   const mode = ui.mode || (need.some(i => !P.packed[i.id]) ? 'prep' : 'reg');
   const ex = EXTRAS[vid] || [];
-  const rows = ['hacer', 'obtener', 'llevar', 'entregar', 'recibir'].map(k => { const its = vi.on.filter(i => i.k === k); return its.length ? `<h3 class="mini">${KIND_H[k]}</h3><ul class="its">${its.map(i => itemRow(i, mode)).join('')}</ul>` : ''; }).join('');
-  const maybeRows = vi.maybe.length ? `<h3 class="mini">Por confirmar · no suma al avance</h3><ul class="its">${vi.maybe.map(i => itemRow(i, 'reg')).join('')}</ul>` : '';
+  const rows = ['hacer', 'obtener', 'llevar', 'entregar', 'recibir'].map(k => { const its = vi.on.filter(i => i.k === k && vid !== 'empaste'); return its.length ? `<h3 class="mini">${KIND_H[k]}</h3><ul class="its">${its.map(i => itemRow(i, mode)).join('')}</ul>` : ''; }).join('');
+  const maybeRows = vi.maybe.length && vid !== 'empaste' ? `<h3 class="mini">Por confirmar · no suma al avance</h3><ul class="its">${vi.maybe.map(i => itemRow(i, 'reg')).join('')}</ul>` : '';
   const exRows = mode === 'prep' && ex.length ? `<h3 class="mini">Para este trámite lleva también</h3><ul class="its">${ex.map(x => `<li class="it ${P.packed[x.id] ? 'done' : ''}"><button class="chk pack ${P.packed[x.id] ? 'on' : ''}" data-act="pack" data-id="${x.id}" aria-pressed="${!!P.packed[x.id]}" aria-label="En mi carpeta: ${esc(x.t)}">${ic('bag', 18)}</button><div class="it-b"><div class="it-t">${esc(x.t)}</div><p class="it-q">${esc(x.q)} · ${x.f === 'o' ? 'original' : 'copia'}</p>${srcLine(x)}</div></li>`).join('')}</ul>` : '';
   const warn = [];
   const today = cgepToday(v); if (v.off === 'cgep') warn.push('Recepción de lunes a jueves, de 8:00 a. m. a 12:30 p. m.' + (today ? ' ' + today : ''));
@@ -1877,7 +2045,7 @@ function sheetVisit(vid) {
     ${warn.map(w => `<p class="warnline">${ic('warn', 14)} ${esc(w)}</p>`).join('')}
     ${carryIts.length ? `<div class="seg" role="tablist" aria-label="Modo"><button role="tab" aria-selected="${mode === 'prep'}" class="${mode === 'prep' ? 'on' : ''}" data-act="mode" data-id="prep">Preparar visita</button><button role="tab" aria-selected="${mode === 'reg'}" class="${mode === 'reg' ? 'on' : ''}" data-act="mode" data-id="reg">Registrar resultado</button></div>` : ''}
     ${mode === 'prep' && need.length ? `<div class="ready" role="status"><div class="ready-bar"><i style="width:${Math.round(100 * packedN / need.length)}%"></i></div><p><b>${packedN} de ${need.length}</b> documentos en tu carpeta${packedN === need.length ? '. Puedes salir.' : '.'}</p></div>` : ''}
-    ${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
+    ${vid === 'empaste' ? tegControl() : ''}${vid === 'secretaria' ? '<button class="btn sm" data-act="go-actas">Controlar las diez actas, una por una</button>' : ''}${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
     <div class="fld"><label class="lbl" for="vd-${vid}">Fecha de mi visita</label><input class="inp" id="vd-${vid}" type="date" data-bind="vdate:${vid}" value="${esc(P.dates[vid] || '')}"></div>` };
 }
 function sheetInterna() {
@@ -2011,6 +2179,7 @@ function sheetMetodo() {
     body: `<p>El porcentaje es <b>requisitos cumplidos ÷ requisitos que te aplican</b>. Cada requisito pesa lo mismo.</p>
     <div class="calc"><div><span>Aplican</span><b>${c.total}</b></div><div><span>Cumplidos</span><b>${c.done}</b></div><div><span>Avance</span><b>${c.pct}%</b></div></div>
     <p class="small">Redondeo al entero más cercano. Nunca muestra 100 % mientras falte un requisito aplicable.</p>
+    <p class="small">Cada documento cuenta una sola vez. Los requisitos con varias verificaciones (las actas de los jurados y los cuatro puntos del Trabajo Especial de Grado) aportan en proporción a lo verificado y se completan al marcar todas. Las actas reservadas (Decanato y archivo personal) no son un paso oficial: se ven en el contador, pero no suman al porcentaje.</p>
     <h3 class="mini">Por etapa</h3><ul class="plain">${[1, 2, 3, 4, 5, 6].map(n => `<li>Etapa ${n}: ${c.stages[n].done} de ${c.stages[n].total} · ${c.stages[n].pct}%</li>`).join('')}</ul>
     <h3 class="mini">Excluidos porque no te aplican (${off.length})</h3>${off.length ? `<ul class="plain small">${off.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="muted small">Ninguno.</p>'}
     <h3 class="mini">Aparte, por confirmar (${c.maybe.length})</h3>${c.maybe.length ? `<ul class="plain small">${c.maybe.map(i => `<li>${esc(i.t)}</li>`).join('')}</ul>` : '<p class="muted small">Ninguno.</p>'}
@@ -2074,7 +2243,6 @@ function profileForm(p, mode) {
     <div id="otra-box" ${p.hosp === 'otra' ? '' : 'hidden'}><div class="fld"><label class="lbl" for="pf-ho">Nombre del hospital</label><input class="inp" id="pf-ho" name="hospOther" value="${esc(p.hospOther)}"></div>
       <div class="fld"><label class="lbl" for="pf-eo">Estado del Colegio de Médicos</label><input class="inp" id="pf-eo" name="estadoOtro" value="${esc(p.estadoOtro)}" placeholder="Ej.: Mérida…"></div>
       <p class="muted small">El formato solo cubre tres sedes. Para otra sede, algunos requisitos quedan por confirmar.</p></div>
-    <label class="ck"><input type="checkbox" name="tegExtra" ${p.tegExtra ? 'checked' : ''}> Mi postgrado exige un ejemplar adicional del Trabajo Especial de Grado</label>
     <p class="err" id="pf-err" role="alert" hidden></p>
     <button class="btn pri big" type="submit">${mode === 'edit' ? 'Guardar cambios' : 'Crear mi ruta'} ${ic('arrow', 18)}</button></form>`;
 }
@@ -2136,9 +2304,10 @@ function resizeImage(file) {
 /* ───────── acciones ───────── */
 function toggleItem(id) {
   const it = ITEM[id]; if (!it) return;
-  const before = sealedSet(calc(P));
-  if (P.done[id]) { delete P.done[id]; ui.just = null; }
-  else { if (blockers(it, P).length) { toast('Antes necesitas completar el paso anterior.'); return; } P.done[id] = { t: new Date().toISOString() }; ui.just = id; setTimeout(() => { ui.just = null; }, 900); }
+  const before = sealedSet(calc(P)); const D = DERIVED[id];
+  if (P.done[id]) { if (D) setDerivedAll(P, id, false); delete P.done[id]; ui.just = null; }
+  else { if (blockers(it, P).length) { toast('Antes necesitas completar el paso anterior.'); return; } if (D) setDerivedAll(P, id, true); P.done[id] = { t: new Date().toISOString() }; ui.just = id; setTimeout(() => { ui.just = null; }, 900); }
+  syncDerived(P);
   const after = sealedSet(calc(P)); const nw = after.filter(n => before.indexOf(n) < 0);
   if (nw.length && P.done[id]) ui.stamp = nw[0];
   saveDB();
@@ -2167,10 +2336,7 @@ function importData(txt) {
     const d = JSON.parse(txt);
     if (!d || d.app !== 'mi-ruta-hacia-el-grado' || !d.profile || typeof d.profile !== 'object') throw new Error('formato');
     const p = Object.assign(blankProfile(), d.profile); p.id = uid();
-    p.done = p.done && typeof p.done === 'object' ? p.done : {};
-    p.custom = Array.isArray(p.custom) ? p.custom : [];
-    ['packed', 'notes', 'conf', 'office', 'dates'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
-    p.casa = p.casa || { name: '', contact: '' };
+    migrateProfile(p); p.casa = p.casa || { name: '', contact: '' };
     DB.profiles[p.id] = p; setActive(p.id); ui.tab = 'ahora'; ui.enter = true; ui.sheet = null; render(); toast('Avance recuperado: ' + fullName(p));
   } catch (e) { if (msg) msg.textContent = 'No se pudo leer el respaldo. Revisa que sea el archivo o el código completo.'; }
 }
@@ -2181,7 +2347,7 @@ async function copyText(t) {
 }
 function readProfileForm(form) {
   const f = new FormData(form); const g = k => (f.get(k) || '').toString().trim();
-  return { title: g('title'), first: g('first'), last: g('last'), specialty: g('specialty'), nat: g('nat') || 'ven', country: g('country'), migra: g('migra') || 'si', hosp: g('hosp'), hospOther: g('hospOther'), estadoOtro: g('estadoOtro'), tegExtra: !!f.get('tegExtra') };
+  return { title: g('title'), first: g('first'), last: g('last'), specialty: g('specialty'), nat: g('nat') || 'ven', country: g('country'), migra: g('migra') || 'si', hosp: g('hosp'), hospOther: g('hospOther'), estadoOtro: g('estadoOtro') };
 }
 function submitProfile(form) {
   const v = readProfileForm(form); const err = $('#pf-err');
@@ -2204,6 +2370,10 @@ document.addEventListener('click', async e => {
   switch (act) {
     case 'tab': ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'accept': acceptNotice(); break;
+    case 'acta': toggleActa(id); render({ keepScroll: true }); break;
+    case 'tegc': toggleTegc(id); render({ keepScroll: true }); break;
+    case 'teg-extra': setTegExtra(id); render({ keepScroll: true }); break;
+    case 'go-actas': ui.sheet = null; ui.tab = 'docs'; ui.openLed.actas = true; ui.enter = true; try { history.replaceState(null, '', '#documentos'); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'copy-pm': await copyPM(id, el); break;
     case 'cm-toggle': toggleUses(); break;
     case 'open-comunidad': openSheet('comunidad', null); break;
@@ -2276,6 +2446,7 @@ const UNHASH = { ahora: 'ahora', recorrido: 'recorrido', documentos: 'docs', lug
 window.addEventListener('hashchange', () => { const t = UNHASH[location.hash.slice(1)]; if (t && P && t !== ui.tab) { ui.tab = t; ui.enter = true; ui.sheet = null; render(); } });
 function boot() {
   loadDB(); themeApply();
+  Object.keys(DB.profiles).forEach(id => migrateProfile(DB.profiles[id])); saveDB();
   if (DB.active && DB.profiles[DB.active]) P = DB.profiles[DB.active]; else { const ids = Object.keys(DB.profiles); if (ids.length) { setActive(ids[0]); } }
   if (P) { P.done = P.done || {}; P.packed = P.packed || {}; P.notes = P.notes || {}; P.conf = P.conf || {}; P.custom = P.custom || []; P.office = P.office || {}; P.casa = P.casa || {}; P.dates = P.dates || {}; }
   { const t = UNHASH[location.hash.slice(1)]; if (t) ui.tab = t; }
