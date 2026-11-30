@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eSiv91aBnB/WpFzuJhlka758yLV3v4XmAEZLvXxXgWE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ju+l2D6HdpXk12SMAEdLyRjKXO21s3MIxAweETxkj40='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -847,6 +847,22 @@ html { scroll-padding-bottom: 96px; }
 .pchip.pend { background: var(--warnsoft); color: var(--warn); }
 .prep-hero .prep-prog { display: block; margin: 16px 0 0; } .prep-hero .prep-prog .prep-bar { margin-top: 10px; }
 
+/* ───────── etapas simplificadas ───────── */
+.dist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; } .dist li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; font-size: .875rem; }
+.dist li i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; color: transparent; } .dist li.on i { background: var(--seal); border-color: var(--seal); color: var(--bg); } .dist small { color: var(--ink3); font-size: .75rem; }
+.distd { padding: 0; } .distd > summary { min-height: 40px; display: flex; align-items: center; color: var(--link); font-size: .875rem; cursor: pointer; }
+.sec4 { margin-top: 6px; } .stepcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 14px; padding: 16px 18px; background: var(--surf); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh-card); text-align: left; color: var(--ink); } .stepcard b { display: block; font-weight: 600; } .stepcard small { color: var(--ink3); }
+.cover { display: block; width: 120px; margin: 4px auto 14px; filter: drop-shadow(0 14px 14px rgba(7, 30, 40, .35)); }
+.spec { list-style: none; margin: 10px 0 8px; padding: 0; display: grid; gap: 8px; } .spec li { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; } .spec i { width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--signal); flex: none; }
+.cdocs { list-style: none; margin: 0; padding: 0; } .cdoc { padding: 14px 0; } .cdoc + .cdoc { border-top: 1px solid var(--line); } .cdoc b { font-weight: 500; display: block; line-height: 1.3; }
+.cst { font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--surf2); color: var(--ink2); white-space: nowrap; } .cst.ok { background: var(--sealsoft); color: var(--seal); } .cst.hand { background: var(--warnsoft); color: var(--warn); }
+.plbtns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; } .plbtns .btn { flex: 1 1 8rem; }
+
+.plbtns .btn, .plform > summary { min-height: 44px; }
+
+.cdoc { display: block; } .cdoc-r { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; } .cdoc .distd { padding: 0 0 4px 56px; }
+.dist li { grid-template-columns: 22px 1fr; row-gap: 0; } .dist li small { grid-column: 2; margin-top: -2px; } .cdoc .distd { padding-left: 52px; }
+
 </style></head><body>
 <div id="app"></div>
 <div id="sheet-root"></div>
@@ -1622,7 +1638,7 @@ function migrateProfile(p) {
   syncDerived(p);
 }
 /* la acta reservada para el Decanato pasa a entregada cuando se consigna junto al pergamino (Etapa 5) */
-function actaOn(p, x) { return !!((p.actas && p.actas[x.k]) || (x.k === 'dec' && p.done.p_dec_ent)); }
+function actaOn(p, x) { return !!((p.actas && p.actas[x.k]) || (x.kind === 'reserva' && p.done.s1_actas) || (x.k === 'dec' && p.done.p_dec_ent)); }
 function actaKind(p, x) { return x.k === 'dec' && p.done.p_dec_ent ? 'entrega' : x.kind; }
 function actaStats(p) {
   const a = p.actas || {}; let delivered = 0, incorp = 0, reserved = 0;
@@ -1843,26 +1859,17 @@ function togglePlanEnt(k) {
 }
 
 /* ───────── interfaz ───────── */
-function planRow(k, n) {
-  const prep = !!(P.planp && P.planp[k]), ent = !!(P.plan && P.plan[k]); const lockE = !prep;
-  return `<li class="plrow"><div class="plrow-t"><b>Ejemplar ${n}</b><button class="btn sm" data-act="plan-dl" data-id="${k}">${ic('down', 16)} Descargar para imprimir</button></div>
-    <div class="acbtns">
-      <button class="acbtn ${prep ? 'on incorpora' : ''}" data-act="plan-prep" data-id="${k}" aria-pressed="${prep}" aria-label="Ejemplar ${n}: ${prep ? 'preparado. Pulsa para corregir' : 'marcar como preparado'}"><span class="acbtn-c">${prep ? ic('check', 16) : ''}</span><span class="acbtn-t">Preparada</span><small>${prep ? 'Impresa y firmada' : 'Impresa y firmada por ti'}</small></button>
-      <button class="acbtn ${ent ? 'on entrega' : ''}" data-act="plan-ent" data-id="${k}" aria-pressed="${ent}" ${lockE ? 'aria-disabled="true"' : ''} aria-label="Ejemplar ${n}: ${ent ? 'entregado. Pulsa para corregir' : 'marcar como entregado'}"><span class="acbtn-c">${ent ? ic('check', 16) : ''}</span><span class="acbtn-t">Entregada</span><small>${ent ? 'En la Biblioteca Central' : 'En la Biblioteca Central'}</small></button>
-    </div></li>`;
-}
 function planillasControl() {
-  const n = subsOn('b3_aut', P), N = DERIVED.b3_aut.keys.length; const open = !!ui.openLed.plan;
+  const open = !!ui.openLed.plan; const done = !!P.done.b3_aut;
   const fld = f => `<div class="fld ${f.short ? 'sh' : ''} ${f.area ? 'wide' : ''}"><label class="lbl" for="pl-${f.k}">${f.l}</label>${f.area
     ? `<textarea class="inp" id="pl-${f.k}" data-pl="${f.k}" rows="3" maxlength="${f.max}">${esc(plVal(f.k))}</textarea>`
     : `<input class="inp" id="pl-${f.k}" data-pl="${f.k}" ${f.type ? `type="${f.type}"` : ''} ${f.mode ? `inputmode="${f.mode}"` : ''} ${f.ac ? `autocomplete="${f.ac}"` : 'autocomplete="off"'} maxlength="${f.max}" value="${esc(plVal(f.k))}">`}</div>`;
-  return `<section class="led tgc" id="ctl-plan"><div class="tg-h"><span class="led-t">Planillas de divulgación</span><span class="led-s" role="status" aria-live="polite"><b>${n}</b> de ${N} entregadas</span></div>
-    <p class="tgnote">Dos ejemplares con la plantilla institucional. Cada uno ocupa una sola hoja.</p>
-    <details class="plform" ${open ? 'open' : ''} data-keep="plan"><summary>Completar mis datos</summary>
+  return `<section class="led tgc" id="ctl-plan"><ul class="its">${simpleCheck('b3_aut', 'Entregué las 2 planillas de divulgación', 'Completadas, impresas y firmadas por ti')}</ul>
+    <details class="plform" ${open ? 'open' : ''} data-keep="plan"><summary>Preparar mis planillas</summary>
       <div class="plgrid">${PL_FIELDS.map(fld).join('')}</div>
       <p class="tgnote">El título admite hasta 200 caracteres para que la planilla quepa en una sola hoja. Lo que dejes vacío queda como línea para escribir a mano. Los datos se guardan solo en este dispositivo.</p>
-      <p class="tgnote">${ic('warn', 14)} La plantilla no marca por ti ninguna autorización ni licencia: la eliges tú al firmar.</p></details>
-    <ul class="plrows">${planRow('e1', 1)}${planRow('e2', 2)}</ul></section>`;
+      <p class="tgnote">${ic('warn', 14)} La plantilla no marca por ti ninguna autorización ni licencia: la eliges tú al firmar.</p>
+      <div class="plbtns"><button class="btn sm" data-act="plan-dl" data-id="e1">${ic('down', 16)} Ejemplar 1</button><button class="btn sm" data-act="plan-dl" data-id="e2">${ic('down', 16)} Ejemplar 2</button></div></details></section>`;
 }
 
 /* =====================================================================
@@ -2025,6 +2032,103 @@ function renderPrep() {
       ${prepSection('late', 'Más adelante', 'Etapas 5 y 6', lateBody, false)}
     </div><div class="prep-go"><button class="btn pri big" data-act="prep-go">${first ? 'Iniciar mi ruta' : 'Volver a mi ruta'} ${ic('arrow', 18)}</button></div>${endNote()}</div></main>`;
   document.body.dataset.tab = 'onb'; if (sr && !ui.sheet) sr.innerHTML = ''; renderSheet(true); tuneInputs();
+}
+
+/* =====================================================================
+   ETAPAS SIMPLIFICADAS · una verificación por requisito, el detalle detrás de un toque
+   La distribución de actas y notas se consulta (cerrada de inicio) y se va
+   registrando sola donde ocurre cada entrega; aquí no se gestiona destino por destino.
+   ===================================================================== */
+function simpleCheck(id, title, sub, extra) {
+  const it = ITEM[id]; const done = !!P.done[id]; const bl = blockers(it, P); const locked = bl.length > 0 && !done;
+  return `<li class="it ${done ? 'done' : ''} ${locked ? 'locked' : ''}" data-item="${id}"><button class="chk ${done ? 'on' : ''} ${ui.just === id ? 'just' : ''}" data-act="toggle" data-id="${id}" aria-pressed="${done}" ${locked ? 'disabled' : ''} aria-label="${done ? 'Corregir: desmarcar' : 'Marcar'}: ${esc(title)}"><span class="chk-in">${ic('check', 18)}</span></button>
+    <div class="it-b"><div class="it-t">${esc(title)}</div>${sub ? `<p class="it-q">${esc(sub)}</p>` : ''}${extra || ''}</div></li>`;
+}
+function distList(rows) {
+  return `<ul class="dist">${rows.map(r => `<li class="${r[2] ? 'on' : ''}"><i aria-hidden="true">${r[2] ? ic('check', 12) : ''}</i><span>${esc(r[0])}</span><small>${esc(r[1])}</small></li>`).join('')}</ul>`;
+}
+function distDetails(label, rows, key) { return `<details class="more distd" ${key ? `data-keep="d_${key}" ${ui.openLed['d_' + key] ? 'open' : ''}` : ''}><summary>${label}</summary>${distList(rows)}</details>`; }
+const actasRows = () => [
+  ['3 para los jurados principales', P.done.s1_act_jur ? 'Entregadas' : 'Una a cada jurado', !!P.done.s1_act_jur],
+  ['1 para la Secretaría del postgrado', P.done.s1_act_arch ? 'Entregada' : 'Se queda en su archivo', !!P.done.s1_act_arch],
+  ['1 para Control de Estudios', P.done.s2_acta ? 'Entregada' : 'Etapa 2', !!P.done.s2_acta],
+  ['1 para la Coordinación General', P.done.c_acta ? 'Entregada' : 'Etapa 4', !!P.done.c_acta],
+  ['1 dentro de tu tesis empastada', P.actas && P.actas.teg ? 'Incorporada' : 'Al empastar', !!(P.actas && P.actas.teg)],
+  ['1 para el Decanato de Medicina', P.done.p_dec_ent ? 'Entregada' : 'Reservada para el pergamino', !!P.done.p_dec_ent],
+  ['2 para tu archivo personal', 'Son tuyas', !!P.done.s1_actas]
+];
+const notasRows = () => [
+  ['1 para Control de Estudios', P.done.s2_notas ? 'Entregado' : 'Etapa 2', !!P.done.s2_notas],
+  ['1 para la Coordinación General', P.done.c_notas ? 'Entregado' : 'Etapa 4', !!P.done.c_notas],
+  ['1 para el archivo del postgrado', P.done.s1_not_arch ? 'Entregado' : 'Tras la validación', !!P.done.s1_not_arch],
+  ['1 para el hospital donde cursaste', P.done.n_hosp ? 'Entregado' : 'Fecha por confirmar', !!P.done.n_hosp],
+  ['1 para el Colegio de Médicos', P.done.n_col ? 'Entregado' : 'Fecha por confirmar', !!P.done.n_col],
+  ['1 para ti', 'Es tuyo', !!P.done.s1_notas]
+];
+
+/* ───────── Secretaría: cuatro verificaciones y, al recibir las actas, sus dos entregas propias ───────── */
+function secGroups() {
+  const got = !!P.done.s1_actas;
+  const recv = [
+    simpleCheck('s1_actas', 'Recibí las 10 actas veredicto originales', '', distDetails('Ver distribución', actasRows(), 'actas')),
+    simpleCheck('s1_notas', 'Recibí los 6 ejemplares de notas definitivas', '', distDetails('Ver distribución', notasRows(), 'notas')),
+    simpleCheck('s1_solv_asist', 'Recibí la solvencia asistencial', '', P.done.s1_solv_asist ? '' : `<details class="more distd" data-keep="solv" ${ui.openLed.solv ? 'open' : ''}><summary>Qué debe decir</summary><p class="it-d">Fecha de inicio y de culminación de tu carga asistencial, hasta el 27 de noviembre de 2026, y emitida con fecha 27/11/2026.</p></details>`),
+    simpleCheck('s1_constancia', 'Recibí la constancia de culminación de estudios', '')
+  ].join('');
+  const entregas = got ? `<div class="next open"><h3 class="mini">Y en esta misma etapa</h3><ul class="its">${simpleCheck('s1_act_jur', 'Entregué un acta a cada jurado', '')}${simpleCheck('s1_act_arch', 'Dejé un acta en el archivo del postgrado', '')}</ul></div>` : '';
+  return `<ul class="its sec4">${recv}</ul>${entregas}
+    <button class="stepcard" data-act="open-visit" data-id="empaste"><span><b>Preparar mi tesis empastada</b><small>${tegDone() ? 'Lista' : 'Por tu cuenta'}</small></span>${ic('chev', 16)}</button>`;
+}
+
+/* ───────── tesis: una sola verificación; las características se ven, no se marcan ───────── */
+const tegDone = () => TEG_PREP.every(k => subOn(P, 't', k)) && subOn(P, 't', 'acta');
+function toggleThesis() {
+  const before = sealedSet(calc(P));
+  if (tegDone()) { TEG_PREP.concat(['acta']).forEach(k => setSub(P, 't', k, false)); }
+  else {
+    if (!P.done.s1_actas) { toast('Primero recibe las actas: la tesis lleva una acta original dentro.'); return; }
+    TEG_PREP.concat(['acta']).forEach(k => setSub(P, 't', k, true));
+  }
+  syncDerived(P); stampFrom(before); saveDB();
+}
+const COVER = `<svg class="cover" viewBox="0 0 132 176" role="img" aria-label="Empaste duro azul marino con letras doradas"><rect x="6" y="4" width="120" height="168" rx="6" fill="#0E2A4A"/><rect x="6" y="4" width="12" height="168" rx="4" fill="#0A1E36"/><rect x="30" y="40" width="80" height="3" rx="1.5" fill="#D8C6A1"/><rect x="36" y="54" width="68" height="3" rx="1.5" fill="#D8C6A1"/><rect x="44" y="68" width="52" height="3" rx="1.5" fill="#D8C6A1"/><rect x="48" y="128" width="44" height="3" rx="1.5" fill="#D8C6A1" opacity=".7"/></svg>`;
+function thesisFlow() {
+  const on = tegDone(); const v = P.tegExtra || 'pend'; const q = { si: 'Sí', no: 'No', pend: 'No sé' };
+  const exOn = !!P.done.s1_teg_extra;
+  return `${COVER}<ul class="its">${`<li class="it ${on ? 'done' : ''}"><button class="chk ${on ? 'on' : ''}" data-act="thesis" aria-pressed="${on}" aria-label="${on ? 'Corregir: desmarcar' : 'Marcar'}: mi tesis está lista"><span class="chk-in">${ic('check', 18)}</span></button><div class="it-b"><div class="it-t">Mi tesis está lista</div></div></li>`}</ul>
+    <ul class="spec"><li><i></i>Versión definitiva</li><li><i></i>Empaste duro azul marino</li><li><i></i>Letras doradas</li><li><i></i>Acta veredicto original incorporada</li></ul>
+    <p class="warnline">${ic('warn', 14)} Antes de empastar, el título definitivo debe coincidir con el de las actas veredicto.</p>
+    <details class="more distd" data-keep="teg" ${ui.openLed.teg ? 'open' : ''}><summary>¿Tu postgrado exige otro ejemplar?</summary><div class="seg tgseg" role="radiogroup" aria-label="Ejemplar adicional">${['si', 'no', 'pend'].map(o => `<button role="radio" aria-checked="${v === o}" class="${v === o ? 'on' : ''}" data-act="teg-extra" data-id="${o}">${q[o]}</button>`).join('')}</div>
+      ${v === 'si' ? `<ul class="its">${simpleCheck('s1_teg_extra', 'Ejemplar adicional listo', '')}</ul>` : v === 'pend' ? `<p class="tgnote">No suma a tu avance mientras no lo confirmes. ${flagBtn(['teg-extra'])}</p>` : ''}</details>`;
+}
+
+/* ───────── Biblioteca Central: planillas en una sola verificación, con generador a un toque ───────── */
+function planillasBlock() { return planillasControl(); }
+
+/* ───────── Mi carpeta: dónde está cada documento, sin tableros ───────── */
+function carpetaState(ids, partial) {
+  const got = ids.every(i => P.done[i]); return got ? 'Completo' : (partial && partial()) ? 'En tu mano' : 'Por recibir';
+}
+function carpetaHTML() {
+  const doc = (q, t, st, extra) => `<li class="cdoc"><div class="cdoc-r"><span class="qty">${q}</span><b>${esc(t)}</b><span class="cst ${st === 'Entregado' || st === 'Completo' ? 'ok' : st === 'En tu mano' ? 'hand' : ''}">${st}</span></div>${extra || ''}</li>`;
+  const actasSt = P.done.s1_actas ? (ACTAS.filter(x => x.kind !== 'reserva').every(x => actaOn(P, x)) ? 'Completo' : 'En tu mano') : 'Por recibir';
+  const notasSt = P.done.s1_notas ? (['s2_notas', 'c_notas'].every(i => P.done[i]) ? 'Completo' : 'En tu mano') : 'Por recibir';
+  const plSt = P.done.b3_aut ? 'Entregado' : (P.planp && P.planp.e1 && P.planp.e2) ? 'En tu mano' : 'Por preparar';
+  const tegSt = P.done.b3_teg ? 'Entregado' : tegDone() ? 'En tu mano' : 'Por preparar';
+  const cdSt = P.done.b3_cd ? 'Entregado' : P.packed.b3_cd ? 'En tu mano' : 'Por preparar';
+  return `<h1 class="pg">Mi carpeta</h1><p class="lead">Dónde está cada documento.</p>
+    <div class="card"><ul class="cdocs">
+      ${doc(10, 'Actas veredicto originales', actasSt, distDetails('Ver distribución', actasRows(), 'actas'))}
+      ${doc(6, 'Notas definitivas originales', notasSt, distDetails('Ver distribución', notasRows(), 'notas'))}
+      ${doc(1, 'Solvencia asistencial', P.done.s2_solv ? 'Entregado' : P.done.s1_solv_asist ? 'En tu mano' : 'Por recibir')}
+      ${doc(1, 'Constancia de culminación de estudios', P.done.s2_const ? 'Entregado' : P.done.s1_constancia ? 'En tu mano' : 'Por recibir')}
+      ${doc(1, 'Tesis empastada', tegSt)}
+      ${doc(1, 'Disco compacto', cdSt)}
+      ${doc(2, 'Planillas de divulgación', plSt)}
+      ${doc(1, 'Solicitud de otorgamiento de grado', P.done.c_solic ? 'Entregado' : P.done.r2_solic ? 'En tu mano' : 'Por recibir')}
+      ${doc(1, 'Solvencia administrativa', P.done.c_solv_adm ? 'Entregado' : P.done.r2_solv_adm ? 'En tu mano' : 'Por recibir')}
+    </ul></div>
+    <div class="stack"><button class="btn" data-act="open-sheet" data-id="prep">${ic('docs', 18)} Antes de salir</button></div>`;
 }
 
 /* =====================================================================
@@ -2533,8 +2637,7 @@ function ficha(c) {
   return html;
 }
 function viewDocs(c) {
-  return `<h1 class="pg">Documentos</h1><p class="lead">Qué papel va a cada lugar y cuántos te quedan.</p>${actasControl()}${notasControl()}${tegControl()}<button class="btn sm plink" data-act="open-visit" data-id="bib_cen">${ic('doc', 16)} Preparar las planillas de divulgación</button>
-  <details class="ficha"><summary>Lista de originales y copias por parada</summary>${ficha(c)}</details>`;
+  return carpetaHTML();
 }
 
 /* ───────── LUGARES ───────── */
@@ -2614,7 +2717,7 @@ function sheetVisit(vid) {
   const ex = EXTRAS[vid] || [];
   ui.nextId = ((vi.on.find(i => !P.done[i.id] && !blockers(i, P).length)) || {}).id || null;
   const rows = vid === 'empaste' || sec ? '' : ['hacer', 'obtener', 'llevar', 'entregar', 'recibir'].map(k => {
-    const its = vi.on.filter(i => i.k === k); if (!its.length) return '';
+    const its = vi.on.filter(i => i.k === k && !(vid === 'bib_cen' && i.id === 'b3_aut')); if (!its.length) return '';
     const dn = its.filter(i => P.done[i.id]).length; const key = vid + ':' + k; const ov = ui.grpOpen[key]; const open = ov && ov.d === dn ? ov.o : dn < its.length;
     return `<details class="grp" data-grp="${key}" data-dn="${dn}" ${open ? 'open' : ''}><summary><span class="mini">${KIND_H[k]}</span><span class="grp-n ${dn === its.length ? 'ok' : ''}">${dn === its.length ? ic('check', 14) + ' ' : ''}${dn} de ${its.length}</span></summary><ul class="its">${its.map(i => itemRow(i, mode)).join('')}</ul></details>`;
   }).join('');
@@ -2632,11 +2735,8 @@ function sheetVisit(vid) {
     ${warn.map(w => `<p class="warnline">${ic('warn', 14)} ${esc(w)}</p>`).join('')}
     ${carryIts.length && !sec ? `<div class="seg" role="tablist" aria-label="Modo"><button role="tab" aria-selected="${mode === 'prep'}" class="${mode === 'prep' ? 'on' : ''}" data-act="mode" data-id="prep">Preparar visita</button><button role="tab" aria-selected="${mode === 'reg'}" class="${mode === 'reg' ? 'on' : ''}" data-act="mode" data-id="reg">Registrar resultado</button></div>` : ''}
     ${mode === 'prep' && need.length ? `<div class="ready" role="status"><div class="ready-bar"><i style="width:${Math.round(100 * packedN / need.length)}%"></i></div><p><b>${packedN} de ${need.length}</b> documentos en tu carpeta${packedN === need.length ? '. Puedes salir.' : '.'}</p></div>` : ''}
-    ${vid === 'empaste' ? tegControl() : ''}${vid === 'bib_cen' ? planillasControl() : ''}${sec ? secGroups() : ''}${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
-    <div class="fld"><label class="lbl" for="vd-${vid}">Fecha de mi visita</label><input class="inp" id="vd-${vid}" type="date" data-bind="vdate:${vid}" value="${esc(P.dates[vid] || '')}"></div>` };
-}
-function secGroups() {
-  return `${actasControl()}${notasControl()}<section class="led rg"><h3 class="mini">Solvencia asistencial y constancia</h3>${recvGroup('s1_solv_asist')}${recvGroup('s1_constancia')}</section>`;
+    ${vid === 'empaste' ? thesisFlow() : ''}${vid === 'bib_cen' ? planillasBlock() : ''}${sec ? secGroups() : ''}${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
+    <details class="more distd" data-keep="vd_${vid}" ${ui.openLed['vd_' + vid] || P.dates[vid] ? 'open' : ''}><summary>${P.dates[vid] ? 'Fecha de mi visita' : 'Añadir fecha de mi visita (opcional)'}</summary><label class="lbl" for="vd-${vid}">Fecha de mi visita</label><input class="inp" id="vd-${vid}" type="date" data-bind="vdate:${vid}" value="${esc(P.dates[vid] || '')}"></details>` };
 }
 function nextIntoView() { const n = document.querySelector('.sheet .it.nextup'); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 function sheetInterna() {
@@ -2988,6 +3088,7 @@ document.addEventListener('click', async e => {
     case 'tab': ui.stop = false; ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'accept': acceptNotice(); break;
     case 'plan-dl': planDownload(id); break;
+    case 'thesis': toggleThesis(); render({ keepScroll: true }); nextIntoView(); break;
     case 'plan-prep': togglePlanPrep(id); render({ keepScroll: true }); break;
     case 'plan-ent': togglePlanEnt(id); render({ keepScroll: true }); break;
     case 'acta': toggleActa(id); render({ keepScroll: true }); break;
@@ -3064,7 +3165,7 @@ document.addEventListener('change', async e => {
   if (el.dataset.bind) bindChange(e);
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.pl || !P || !consentOK()) return; P.pl = P.pl || {}; P.pl[el.dataset.pl] = el.value; saveDB(); });
-document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.keep === 'plan') ui.openLed.plan = el.open; if (el.dataset.psec) ui.psec[el.dataset.psec] = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
+document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.keep) ui.openLed[el.dataset.keep] = el.open; if (el.dataset.psec) ui.psec[el.dataset.psec] = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
 document.addEventListener('submit', e => { if (e.target.id === 'pform') { e.preventDefault(); submitProfile(e.target); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (ui.sheet) { closeSheet(); return; } }
