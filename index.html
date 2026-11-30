@@ -19,36 +19,36 @@
    Un solo campo de color (azul marino con amarillo señal) para la siguiente acción;
    todo lo demás es papel y tinta. El color se gasta en un único lugar por pantalla. */
 :root {
-  --bg: #F1F3F8; --surf: #FFFFFF; --surf2: #E8ECF4;
-  --ink: #0C1530; --ink2: #424C68; --ink3: #586280;
-  --line: rgba(12, 21, 48, .13); --line2: rgba(12, 21, 48, .3);
-  --field: #0E2A6B; --onfield: #FFFFFF; --onfield2: #C9D4F2;
-  --signal: #FFC72C; --onsignal: #1A1300;
-  --link: #1A3DA8; --ok: #0D7A4E; --seal: #B92E1B; --sealsoft: rgba(185, 46, 27, .1); --warn: #7A5200; --warnsoft: rgba(255, 199, 44, .22);
-  --paper: #FFFFFF; --paperline: #7C86A3;
-  --btn: #0C1530; --onbtn: #FFFFFF;
-  --shadow: 0 20px 60px rgba(12, 21, 48, .22);
+  --bg: #F6F2E9; --surf: #FFFDF8; --surf2: #EDE7D8;
+  --ink: #0B1B44; --ink2: #3E4968; --ink3: #566083;
+  --line: rgba(11, 27, 68, .14); --line2: rgba(11, 27, 68, .32);
+  --field: #0A1A3F; --onfield: #FFFFFF; --onfield2: #CBD5F0;
+  --signal: #E3B64F; --onsignal: #1A1300;
+  --link: #1D4ED8; --ok: #0D7A4E; --seal: #1D4ED8; --sealsoft: rgba(29, 78, 216, .1); --warn: #7A5200; --warnsoft: rgba(227, 182, 79, .24);
+  --paper: #FFFDF8; --paperline: #7C86A3;
+  --btn: #0B1B44; --onbtn: #FFFFFF;
+  --shadow: 0 20px 60px rgba(11, 27, 68, .2);
   --f: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --sigw: 22px; color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #090F22; --surf: #111A36; --surf2: #18244A;
+    --bg: #08112B; --surf: #101B3D; --surf2: #17274F;
     --ink: #EFF2FB; --ink2: #BAC3DC; --ink3: #98A3C2;
     --line: rgba(239, 242, 251, .14); --line2: rgba(239, 242, 251, .32);
-    --field: #17348A; --onfield: #FFFFFF; --onfield2: #D2DBF6;
-    --link: #93B3FF; --ok: #72D8A8; --seal: #FF8D78; --sealsoft: rgba(255, 141, 120, .16); --warn: #FFD769; --warnsoft: rgba(255, 199, 44, .14);
+    --field: #14307A; --onfield: #FFFFFF; --onfield2: #D2DBF6;
+    --link: #93B3FF; --ok: #72D8A8; --seal: #8FB0FF; --sealsoft: rgba(143, 176, 255, .16); --warn: #FFD769; --warnsoft: rgba(227, 182, 79, .16);
     --paper: #E9EDF8; --paperline: #8A94B4;
     --btn: #EFF2FB; --onbtn: #0C1530;
     --shadow: 0 20px 60px rgba(0, 0, 0, .55); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #090F22; --surf: #111A36; --surf2: #18244A;
+  --bg: #08112B; --surf: #101B3D; --surf2: #17274F;
   --ink: #EFF2FB; --ink2: #BAC3DC; --ink3: #98A3C2;
   --line: rgba(239, 242, 251, .14); --line2: rgba(239, 242, 251, .32);
-  --field: #17348A; --onfield: #FFFFFF; --onfield2: #D2DBF6;
-  --link: #93B3FF; --ok: #72D8A8; --seal: #FF8D78; --sealsoft: rgba(255, 141, 120, .16); --warn: #FFD769; --warnsoft: rgba(255, 199, 44, .14);
+  --field: #14307A; --onfield: #FFFFFF; --onfield2: #D2DBF6;
+  --link: #93B3FF; --ok: #72D8A8; --seal: #8FB0FF; --sealsoft: rgba(143, 176, 255, .16); --warn: #FFD769; --warnsoft: rgba(227, 182, 79, .16);
   --paper: #E9EDF8; --paperline: #8A94B4;
   --btn: #EFF2FB; --onbtn: #0C1530;
   --shadow: 0 20px 60px rgba(0, 0, 0, .55); color-scheme: dark;
@@ -662,6 +662,58 @@ html { scroll-padding-bottom: 96px; }
 .plform > summary { list-style: none; justify-content: space-between; } .plform > summary::-webkit-details-marker { display: none; }
 .plform > summary::after { content: '+'; font-size: 1.375rem; font-weight: 400; color: var(--ink3); line-height: 1; } .plform[open] > summary::after { content: '\2212'; }
 
+/* ───────── avance secuencial: grupos, siguiente acción, notas ───────── */
+.grp { margin-top: 6px; } .grp > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; } .grp > summary::-webkit-details-marker { display: none; }
+.grp > summary .mini { margin: 0; } .grp-n { color: var(--ink3); font-size: .8125rem; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; } .grp-n.ok { color: var(--seal); font-weight: 600; }
+.grp > summary::after { content: '+'; font-size: 1.25rem; color: var(--ink3); margin-left: 6px; } .grp[open] > summary::after { content: '\2212'; }
+.grp > summary .grp-n { margin-left: auto; }
+.it.nextup { box-shadow: inset 3px 0 0 var(--signal); border-radius: 4px; padding-left: 8px; animation: nextin .5s ease both; }
+.nexttag { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--signal); color: var(--onsignal); font-size: .6875rem; font-weight: 700; letter-spacing: .02em; }
+@keyframes nextin { from { background: var(--warnsoft); } to { background: transparent; } }
+.acnote { list-style: none; display: flex; gap: 8px; align-items: flex-start; font-size: .8125rem; color: var(--ink2); padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.rg { margin-top: 14px; } .rgrp { padding: 4px 0 10px; border-top: 1px solid var(--line); } .rgrp .vchk { margin: 0 0 8px 8px; } .resbtn { width: 100%; flex: none; margin-top: 4px; }
+#stamp-ov { animation-duration: 4.3s; } #stamp-ov .stamp-go { pointer-events: auto; position: absolute; bottom: 16%; }
+@media (prefers-reduced-motion: reduce) { .it.nextup { animation: none; } }
+.acrecvl { list-style: none; margin-top: 4px; } .acrecvl .acrow { border-top: 0; padding-top: 6px; }
+
+/* ───────── firma de autoría: un sello discreto, tipográfico ───────── */
+.en-sig { display: grid; justify-items: center; gap: 3px; margin: 18px auto 0; padding-top: 14px; position: relative; max-width: 22rem; }
+.en-sig::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 1px; transform: translateX(-50%); background: var(--fb-gold, #D1AF5F); opacity: .8; }
+.en-mk { position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; transform: translateX(-50%) rotate(45deg); background: var(--bg); border: 1px solid var(--fb-gold, #D1AF5F); }
+.wl-panel .en-mk { background: var(--wl-panel-bg, var(--bg)); }
+.en-n { font: 600 .75rem/1.2 var(--f); letter-spacing: .34em; padding-left: .34em; color: var(--ink); }
+.en-r { font: 500 .6875rem/1.4 var(--f); letter-spacing: .05em; color: var(--ink3); text-wrap: balance; }
+.en-m { font: italic 400 .75rem/1.3 var(--f-d, Georgia, serif); color: var(--ink3); letter-spacing: .02em; }
+.wl-panel .en-n { color: var(--wl-panel-ink); } .wl-panel .en-r, .wl-panel .en-m { color: var(--wl-panel-ink2); }
+
+/* ───────── regreso a la bienvenida ───────── */
+.wl-ret { font: 500 1.0625rem/1.5 var(--f); color: var(--wl-panel-ink, var(--ink)); margin: 6px 0 18px; } .wl-ret b { font-variant-numeric: tabular-nums; }
+.wl-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 14px; justify-content: center; text-align: center; }
+.wl-alt .linkbtn { min-height: 44px; }
+
+/* ───────── parada de aporte voluntario ───────── */
+.parada { display: grid; gap: 14px; }
+.parada-k { font: 600 .75rem/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin: 6px 0 0; }
+.parada-go { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 6px 0 4px; }
+.parada-go .btn { width: min(100%, 22rem); }
+.parada-li { list-style: none; }
+.stopcard { display: grid; grid-template-columns: 40px 1fr 16px; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 4px 0 12px; padding: 12px 16px; text-align: left; color: var(--ink); background: var(--surf); border: 1.5px dashed var(--signal); border-radius: 18px; cursor: pointer; transition: background .2s, transform .15s; }
+.stopcard:hover { background: var(--surf2); } .stopcard:active { transform: scale(.99); }
+.stopcard .sc-i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--warnsoft); color: var(--warn); }
+.stopcard .sc-m { display: grid; gap: 1px; } .stopcard b { font-size: .9375rem; } .stopcard small { color: var(--ink3); font-size: .8125rem; }
+
+/* ───────── tarjeta de confirmación de etapa: acompaña, no interrumpe ───────── */
+#stage-card { position: fixed; z-index: 130; left: 50%; bottom: calc(var(--tabsh, 0px) + 12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(calc(100% - 24px), 28rem); display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 16px 16px; background: var(--surf); color: var(--ink); border: 1px solid var(--line2); border-radius: 20px; box-shadow: var(--shadow); animation: scin .5s cubic-bezier(.2, .9, .3, 1) both; }
+@media (min-width: 900px) { #stage-card { bottom: 24px; } }
+@keyframes scin { from { opacity: 0; transform: translate(-50%, 18px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.sc-ring { width: 44px; height: 44px; } .sc-ring svg { width: 44px; height: 44px; fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sc-ring circle { stroke-dasharray: 120; stroke-dashoffset: 120; animation: scdraw .7s .1s ease forwards; } .sc-ring path { stroke: var(--ink); stroke-dasharray: 30; stroke-dashoffset: 30; animation: scdraw .45s .55s ease forwards; }
+@keyframes scdraw { to { stroke-dashoffset: 0; } }
+.sc-b { min-width: 0; } .sc-k { font: 600 .75rem/1.3 var(--f); letter-spacing: .04em; color: var(--ink3); margin: 0 0 2px; } .sc-t { font-weight: 700; font-size: 1rem; line-height: 1.3; margin: 0; } .sc-n { color: var(--ink2); font-size: .875rem; margin: 4px 0 0; }
+.sc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .sc-btns .btn { min-height: 44px; flex: 1 1 8rem; }
+@media (prefers-reduced-motion: reduce) { #stage-card { animation: none; } .sc-ring circle, .sc-ring path { animation: none; stroke-dashoffset: 0; } }
+.sheet .homebtn, .sheet .homebtn span { color: var(--onbtn); }
+
 </style></head><body>
 <div id="app"></div>
 <div id="sheet-root"></div>
@@ -763,8 +815,8 @@ const ITEMS = [
     d: 'Los jurados principales los asignó el Consejo de la Facultad de Medicina.', needs: ['s1_actas'], r: ['fc1', 'if1'] },
   { id: 's1_act_arch', v: 'secretaria', k: 'entregar', t: 'Una acta veredicto para el archivo del postgrado', q: '1 original', f: 'o', ap: 'all',
     d: 'Se queda en la secretaría de tu postgrado.', needs: ['s1_actas'], r: ['fc1', 'if1'] },
-  { id: 's1_not_arch', v: 'secretaria', k: 'entregar', t: 'Un ejemplar de notas para el archivo del postgrado', q: '1 original', f: 'o', ap: 'all',
-    d: 'Queda en el archivo de tu postgrado.', needs: ['s1_notas'], c: ['notas-destinos'], r: ['fc1', 'if1'] },
+  { id: 's1_not_arch', v: 'secretaria', k: 'entregar', t: 'Un ejemplar de notas para el archivo del postgrado', q: '1 original', f: 'o', ap: 'all', pend: true,
+    d: 'Queda en el archivo de tu postgrado. Se entrega después de la validación en Control de Estudios; los documentos no dicen cuándo.', needs: ['r2_notas'], c: ['notas-destinos'], r: ['fc1', 'if1'] },
 
   { id: 's1_teg', v: 'empaste', k: 'obtener', t: 'Trabajo Especial de Grado empastado', q: '1 ejemplar', f: 'o', ap: 'all',
     d: 'Empaste duro azul marino con letras doradas, con una acta veredicto original encuadernada dentro. La universidad exige una sola versión; si tu postgrado pide más, cumple con ese requisito.',
@@ -889,9 +941,9 @@ const ITEMS = [
 
   /* ───────── Entregas sin fecha fijada (no suman al porcentaje) ───────── */
   { id: 'n_hosp', v: 'sede', k: 'entregar', t: 'Un ejemplar de notas para el hospital donde hiciste el postgrado', q: '1 original', f: 'o', ap: 'all', pend: true,
-    d: 'El reparto lo incluye, pero los documentos no dicen cuándo ni a qué oficina se entrega.', needs: ['s1_notas'], c: ['notas-destinos'], r: ['fc1', 'if1'] },
+    d: 'El reparto lo incluye, pero los documentos no dicen cuándo ni a qué oficina se entrega. Solo después de la validación en Control de Estudios.', needs: ['r2_notas'], c: ['notas-destinos'], r: ['fc1', 'if1'] },
   { id: 'n_col', v: 'colegio', k: 'entregar', t: 'Un ejemplar de notas para el Colegio de Médicos de tu estado', q: '1 original', f: 'o', ap: 'all', pend: true,
-    d: 'Mérida, Táchira o Trujillo, según tu hospital. Los documentos no dicen cuándo ni dónde.', needs: ['s1_notas'], c: ['notas-destinos', 'colegio-ubic'], r: ['fc1', 'if1'] }
+    d: 'Mérida, Táchira o Trujillo, según tu hospital. Los documentos no dicen cuándo ni dónde. Solo después de la validación en Control de Estudios.', needs: ['r2_notas'], c: ['notas-destinos', 'colegio-ubic'], r: ['fc1', 'if1'] }
 ];
 
 /* ───────── Reparto visual (pestaña Documentos) ───────── */
@@ -1134,6 +1186,7 @@ const TEGC = [
 ];
 /* src: a = actas, t = Trabajo Especial de Grado */
 const DERIVED = {
+  s2_notas: { src: 'n', keys: ['ctl'], lbl: 'entregadas' }, c_notas: { src: 'n', keys: ['cgep'], lbl: 'entregadas' }, s1_not_arch: { src: 'n', keys: ['sec'], lbl: 'entregadas' }, n_hosp: { src: 'n', keys: ['hosp'], lbl: 'entregadas' }, n_col: { src: 'n', keys: ['col'], lbl: 'entregadas' },
   b3_aut: { src: 'l', keys: ['e1', 'e2'], lbl: 'entregadas' },
   s1_act_jur: { src: 'a', keys: ['j1', 'j2', 'j3'] }, s1_act_arch: { src: 'a', keys: ['sec'] }, s2_acta: { src: 'a', keys: ['div'] }, c_acta: { src: 'a', keys: ['cgep'] },
   s1_teg: { src: 't', keys: ['tesis', 'empaste', 'letras', 'acta'] }
@@ -1238,7 +1291,7 @@ const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).sli
 function blankProfile(f) {
   return Object.assign({
     id: uid(), created: new Date().toISOString(), title: '', first: '', last: '', specialty: '', nat: 'ven', country: '',
-    migra: 'si', hosp: '', hospOther: '', estadoOtro: '', tegExtra: 'pend', actas: {}, tegc: {}, plan: {}, planp: {}, pl: {}, v3: true, v4: true,
+    migra: 'si', hosp: '', hospOther: '', estadoOtro: '', tegExtra: 'pend', actas: {}, tegc: {}, plan: {}, planp: {}, pl: {}, nt: {}, res: {}, vchk: {}, v3: true, v4: true, v5: true,
     done: {}, packed: {}, notes: {}, conf: {}, custom: [], office: {}, casa: { name: '', contact: '' }, dates: {}
   }, f || {});
 }
@@ -1399,6 +1452,7 @@ const tagHTML = s => { const t = srcTag(s); return `<span class="tag ${t[1]}">${
    ACTAS VEREDICTO Y TRABAJO ESPECIAL DE GRADO · control individual
    ===================================================================== */
 function subOn(p, src, k) {
+  if (src === 'n') return !!(p.nt && p.nt[k] === 'ent');
   if (src === 'l') return !!(p.plan && p.plan[k]);
   if (src === 'a' || k === 'acta') return !!(p.actas && p.actas[k === 'acta' ? 'teg' : k]);
   return !!(p.tegc && p.tegc[k]);
@@ -1406,6 +1460,7 @@ function subOn(p, src, k) {
 function subsOn(id, p) { const d = DERIVED[id]; return d ? d.keys.filter(k => subOn(p, d.src, k)).length : 0; }
 function setSub(p, src, k, on) {
   const now = new Date().toISOString();
+  if (src === 'n') { p.nt = p.nt || {}; if (on) p.nt[k] = 'ent'; else delete p.nt[k]; return; }
   if (src === 'l') { p.plan = p.plan || {}; p.planp = p.planp || {}; if (on) { p.plan[k] = { t: now }; if (!p.planp[k]) p.planp[k] = { t: now }; } else delete p.plan[k]; return; }
   if (src === 'a' || k === 'acta') { const kk = k === 'acta' ? 'teg' : k; p.actas = p.actas || {}; if (on) p.actas[kk] = { t: now }; else delete p.actas[kk]; }
   else { p.tegc = p.tegc || {}; if (on) p.tegc[k] = { t: now }; else delete p.tegc[k]; }
@@ -1423,7 +1478,7 @@ function syncDerived(p) {
 function migrateProfile(p) {
   ['done', 'packed', 'notes', 'conf', 'office', 'casa', 'dates'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
   if (!Array.isArray(p.custom)) p.custom = [];
-  ['plan', 'planp', 'pl'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
+  ['plan', 'planp', 'pl', 'nt', 'res', 'vchk'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
   p.actas = p.actas && typeof p.actas === 'object' ? p.actas : {}; p.tegc = p.tegc && typeof p.tegc === 'object' ? p.tegc : {};
   if (typeof p.tegExtra === 'boolean') p.tegExtra = p.tegExtra ? 'si' : 'pend';
   if (['si', 'no', 'pend'].indexOf(p.tegExtra) < 0) p.tegExtra = 'pend';
@@ -1432,6 +1487,7 @@ function migrateProfile(p) {
     p.v3 = true;
   }
   if (!p.v4) { if (p.done.b3_aut) ['e1', 'e2'].forEach(k => setSub(p, 'l', k, true)); p.v4 = true; }
+  if (!p.v5) { [['s1_not_arch', 'sec'], ['s2_notas', 'ctl'], ['c_notas', 'cgep'], ['n_hosp', 'hosp'], ['n_col', 'col']].forEach(x => { if (p.done[x[0]]) setSub(p, 'n', x[1], true); }); p.v5 = true; }
   syncDerived(p);
 }
 /* la acta reservada para el Decanato pasa a entregada cuando se consigna junto al pergamino (Etapa 5) */
@@ -1475,7 +1531,7 @@ function actasControl() {
     <span class="led-m"><span class="led-t">Diez actas veredicto originales</span><span class="led-s" role="status" aria-live="polite"><b class="acn">${st.managed}</b> de ${st.total} gestionadas</span></span><span class="gate-c ${isOpen ? 'open' : ''}">${ic('chev', 18)}</span></button>
     <div class="led-mini" aria-hidden="true">${cells}</div>
     <ul class="aclegend" aria-label="Desglose de las actas gestionadas"><li><i class="lg del"></i><b>${st.delivered}</b> entregadas</li><li><i class="lg inc"></i><b>${st.incorp}</b> incorporada</li><li><i class="lg res"></i><b>${st.reserved}</b> reservadas</li><li><i class="lg none"></i><b>${st.total - st.managed}</b> por gestionar</li></ul>
-    <ul class="acrows" ${isOpen ? '' : 'hidden'}>${recv}${rows}</ul></section>`;
+    <ul class="acrecvl">${recv}</ul><ul class="acrows" ${isOpen ? '' : 'hidden'}>${rows}</ul></section>`;
 }
 function tegRow(c) {
   const on = subOn(P, 't', c.k); const locked = c.k === 'acta' && !P.done.s1_actas && !on;
@@ -1610,6 +1666,79 @@ function planillasControl() {
 }
 
 /* =====================================================================
+   NOTAS DEFINITIVAS ORIGINALES · seis ejemplares, un control por destino
+   Todos los juegos pasan primero por Control de Estudios (revisión y
+   validación): ninguna entrega posterior se habilita antes de esa etapa.
+   Estados: pendiente → reservada → entregada (el graduando solo se conserva el suyo).
+   ===================================================================== */
+const NOTAS = [
+  { k: 'ctl', l: 'Control de Estudios', s: 'División de Estudios de Postgrado · Etapa 2', first: true },
+  { k: 'cgep', l: 'Coordinación General', s: 'Coordinación General de Estudios de Postgrado · Etapa 4' },
+  { k: 'sec', l: 'Archivo del postgrado', s: 'Secretaría del respectivo postgrado' },
+  { k: 'hosp', l: 'Hospital donde cursaste', s: 'Fecha y oficina por confirmar' },
+  { k: 'col', l: 'Colegio de Médicos', s: 'Fecha y oficina por confirmar' },
+  { k: 'per', l: 'Archivo personal', s: 'Te lo quedas tú', keep: true }
+];
+const nstate = (p, k) => (p.nt && p.nt[k]) || '';
+function notaStats(p) {
+  let ent = 0, res = 0, kept = 0;
+  NOTAS.forEach(x => { const s = nstate(p, x.k); if (!s) return; if (x.keep) kept++; else if (s === 'ent') ent++; else res++; });
+  return { ent, res, kept, managed: ent + res + kept, total: NOTAS.length };
+}
+const notaCanDeliver = (p, x) => x.first ? !!p.done.s1_notas : !!p.done.r2_notas;
+function toggleNotaRes(k) {
+  const x = NOTAS.find(n => n.k === k); const s = nstate(P, k); P.nt = P.nt || {};
+  if (!s && !P.done.s1_notas) { toast('Primero marca que ya recibiste los seis ejemplares.'); return; }
+  const before = sealedSet(calc(P));
+  if (!s) P.nt[k] = 'res'; else if (s === 'ent' && !x.keep) P.nt[k] = 'res'; else delete P.nt[k];
+  syncDerived(P); stampFrom(before); saveDB();
+}
+function toggleNotaEnt(k) {
+  const x = NOTAS.find(n => n.k === k); const s = nstate(P, k); P.nt = P.nt || {};
+  if (s === 'ent') { P.nt[k] = 'res'; syncDerived(P); saveDB(); return; }
+  if (!s) { toast('Primero reserva ese ejemplar.'); return; }
+  if (!notaCanDeliver(P, x)) { toast(x.first ? 'Primero marca que ya recibiste los seis ejemplares.' : 'Primero Control de Estudios debe revisar y validar los juegos (Etapa 2).'); return; }
+  const before = sealedSet(calc(P)); P.nt[k] = 'ent'; syncDerived(P); stampFrom(before); saveDB();
+}
+function notaRow(x) {
+  const s = nstate(P, x.k); const can = notaCanDeliver(P, x);
+  const rb = `<button class="acbtn ${s ? 'on ' + (x.keep ? 'reserva' : 'incorpora') : ''}" data-act="nota-res" data-id="${x.k}" aria-pressed="${!!s}" ${!s && !P.done.s1_notas ? 'aria-disabled="true"' : ''} aria-label="${esc(x.l)}: ${x.keep ? (s ? 'conservado. Pulsa para corregir' : 'marcar como conservado') : (s ? 'reservado. Pulsa para corregir' : 'marcar como reservado')}"><span class="acbtn-c">${s ? ic('check', 16) : ''}</span><span class="acbtn-t">${x.keep ? 'Conservado' : 'Reservado'}</span><small>${s ? (x.keep ? 'Para ti' : 'Separado') : 'Pendiente'}</small></button>`;
+  const eb = x.keep ? '' : `<button class="acbtn ${s === 'ent' ? 'on entrega' : ''}" data-act="nota-ent" data-id="${x.k}" aria-pressed="${s === 'ent'}" ${s !== 'ent' && (!s || !can) ? 'aria-disabled="true"' : ''} aria-label="${esc(x.l)}: ${s === 'ent' ? 'entregado. Pulsa para corregir' : 'marcar como entregado'}"><span class="acbtn-c">${s === 'ent' ? ic('check', 16) : ''}</span><span class="acbtn-t">Entregado</span><small>${s === 'ent' ? 'Hecho' : (s && !can ? 'Tras la validación' : 'Pendiente')}</small></button>`;
+  return `<li class="acrow"><div class="acrow-t"><b>1 · ${esc(x.l)}</b><span>${esc(x.s)}</span></div><div class="acbtns">${rb}${eb}</div></li>`;
+}
+function notasControl() {
+  const st = notaStats(P); const open = !!ui.openLed.notas; const got = !!P.done.s1_notas;
+  const cells = NOTAS.map(x => { const s = nstate(P, x.k); return `<i class="mp ${s ? (x.keep ? 'res' : s === 'ent' ? 'del' : 'inc') : 'none'}"></i>`; }).join('');
+  const recv = `<li class="acrow acrecv"><div class="acrow-t"><b>Recibidos de la secretaría</b><span>Marca primero que ya tienes los seis originales</span></div><div class="acbtns"><button class="acbtn ${got ? 'on entrega' : ''}" data-act="toggle" data-id="s1_notas" aria-pressed="${got}"><span class="acbtn-c">${got ? ic('check', 16) : ''}</span><span class="acbtn-t">Los seis en mi mano</span><small>${got ? 'Recibidos' : 'Pendiente'}</small></button></div></li>`;
+  const seq = P.done.r2_notas ? '' : `<li class="acnote">${ic('lock', 14)} Todos los juegos pasan primero por Control de Estudios para su revisión y validación. Las demás entregas se habilitan después.</li>`;
+  return `<section class="led acs" id="ctl-notas"><button class="led-b" data-act="toggle-led" data-id="notas" aria-expanded="${open}">
+    <span class="led-m"><span class="led-t">Seis ejemplares de notas definitivas</span><span class="led-s" role="status" aria-live="polite"><b class="acn">${st.managed}</b> de ${st.total} gestionados</span></span><span class="gate-c ${open ? 'open' : ''}">${ic('chev', 18)}</span></button>
+    <div class="led-mini" aria-hidden="true">${cells}</div>
+    <ul class="aclegend" aria-label="Desglose de las notas gestionadas"><li><i class="lg del"></i><b>${st.ent}</b> entregados</li><li><i class="lg inc"></i><b>${st.res}</b> reservados</li><li><i class="lg res"></i><b>${st.kept}</b> conservado</li><li><i class="lg none"></i><b>${st.total - st.managed}</b> por gestionar</li></ul>
+    <ul class="acrecvl">${recv}</ul><ul class="acrows" ${open ? '' : 'hidden'}>${seq}${NOTAS.map(notaRow).join('')}</ul></section>`;
+}
+
+/* ───────── solvencia asistencial y constancia: recibir, comprobar y reservar ───────── */
+const VCHK = [
+  { k: 'sv_ini', l: 'Indica la fecha de inicio de la carga asistencial' },
+  { k: 'sv_fin', l: 'Indica la fecha de culminación (27 de noviembre de 2026)' },
+  { k: 'sv_emi', l: 'Está emitida con fecha 27/11/2026' }
+];
+const RES_TO = { s2_solv: 's1_solv_asist', s2_const: 's1_constancia' };
+function toggleVchk(k) { P.vchk = P.vchk || {}; if (P.vchk[k]) delete P.vchk[k]; else P.vchk[k] = true; saveDB(); }
+function toggleVres(id) {
+  P.res = P.res || {};
+  if (!P.res[id] && !P.done[id]) { toast('Primero marca que ya la recibiste.'); return; }
+  if (P.res[id]) delete P.res[id]; else P.res[id] = true; saveDB();
+}
+function recvGroup(id) {
+  const it = ITEM[id]; const got = !!P.done[id]; const r = !!(P.res && P.res[id]);
+  const checks = id === 's1_solv_asist' && got ? `<ul class="its vchk">${VCHK.map(c => { const on = !!(P.vchk && P.vchk[c.k]); return `<li class="it ${on ? 'done' : ''}"><button class="chk ${on ? 'on' : ''}" data-act="vchk" data-id="${c.k}" aria-pressed="${on}" aria-label="${on ? 'Corregir: desmarcar' : 'Comprobar'}: ${esc(c.l)}"><span class="chk-in">${ic('check', 18)}</span></button><div class="it-b"><div class="it-t">${esc(c.l)}</div></div></li>`; }).join('')}</ul>` : '';
+  const res = got ? `<button class="acbtn resbtn ${r ? 'on reserva' : ''}" data-act="vres" data-id="${id}" aria-pressed="${r}"><span class="acbtn-c">${r ? ic('check', 16) : ''}</span><span class="acbtn-t">${r ? 'Reservada para Control de Estudios' : 'Reservar para Control de Estudios'}</span><small>${r ? 'Lista para la Etapa 2' : 'Se entrega en la Etapa 2'}</small></button>` : '';
+  return `<div class="rgrp"><ul class="its">${itemRow(it, 'reg')}</ul>${checks}${res}</div>`;
+}
+
+/* =====================================================================
    PORTADA DE BIENVENIDA · lenguaje editorial sobrio
    Curvas de nivel, crestas en capas y una sola línea dorada hacia la cumbre.
    Mensaje tipográfico, descargo con divulgación progresiva y aceptación obligatoria.
@@ -1674,7 +1803,7 @@ function sceneSVG(still) {
 
 /* ───────── pantalla ───────── */
 let wlCleanup = null;
-function renderWelcome() {
+function renderWelcome(ret) {
   const root = $('#app'); const still = reducedMotion();
   if (wlCleanup) { wlCleanup(); wlCleanup = null; }
   root.className = 'welcome-root';
@@ -1689,13 +1818,13 @@ function renderWelcome() {
       <p class="wl-3 rv" style="--d:1.15s">Estás a un paso de culminar una etapa importante.</p>
       <p class="wl-4 rv" style="--d:1.4s"><span>Ser ulandino trasciende fronteras.</span></p>
       <p class="wl-inc rv" style="--d:1.7s">Y si llegaste de lejos y en Venezuela creciste, aprendiste o construiste tu vida, esta ruta también es tuya.</p>
-      <button class="wl-cue rv" style="--d:1.9s" data-act="wl-down" aria-label="Antes de empezar: ir al descargo de responsabilidad"><span>Antes de empezar</span><span class="wl-cue-i" aria-hidden="true">${ic('chev', 18)}</span></button>
+      <button class="wl-cue rv" style="--d:1.9s" data-act="wl-down" aria-label="${ret ? 'Retomar mi recorrido' : 'Antes de empezar: ir al descargo de responsabilidad'}"><span>${ret ? 'Retomar mi recorrido' : 'Antes de empezar'}</span><span class="wl-cue-i" aria-hidden="true">${ic('chev', 18)}</span></button>
     </div>
   </section>
   <section class="wl-panel" id="wl-panel" aria-labelledby="wl-p-h">
     <svg class="wl-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w1" d="M0,70 C240,20 420,100 720,60 S1200,10 1440,56 L1440,120 L0,120 Z"/><path class="w2" d="M0,86 C260,48 480,104 760,76 S1220,38 1440,78 L1440,120 L0,120 Z"/><path class="w3" d="M0,102 C300,82 520,112 800,96 S1240,80 1440,100 L1440,120 L0,120 Z"/></svg>
     <div class="wl-panel-in">
-    <h2 id="wl-p-h" class="wl-ph">Antes de empezar</h2>
+    ${ret ? retPanel() : `    <h2 id="wl-p-h" class="wl-ph">Antes de empezar</h2>
     <div class="aviso">
       <p class="aviso-res">${esc(AVISO.resumen)}</p>
       <button class="linkbtn" id="av-toggle" data-act="aviso-toggle" aria-expanded="false" aria-controls="aviso-full">Leer descargo de responsabilidad completo</button>
@@ -1703,7 +1832,7 @@ function renderWelcome() {
     </div>
     <label class="ck wl-ck" for="wl-ok"><input type="checkbox" id="wl-ok"><span>He leído y comprendido el aviso de responsabilidad</span></label>
     <button class="btn wl-go" id="wl-go" data-act="accept" disabled aria-describedby="wl-hint">Estoy de acuerdo y deseo continuar</button>
-    <p class="wl-hint" id="wl-hint">Sin tu aceptación no es posible continuar.</p>
+    <p class="wl-hint" id="wl-hint">Sin tu aceptación no es posible continuar.</p>`}
     ${endNote()}
   </div></section>
   </main>`;
@@ -1712,6 +1841,15 @@ function renderWelcome() {
   initWelcomeMotion(still);
 }
 
+/* regreso al inicio: se ve la bienvenida completa, sin tocar el progreso */
+function retPanel() {
+  const c = C;
+  return `<h2 id="wl-p-h" class="wl-ph">Hola, ${esc(fullName(P))}</h2>
+    <p class="wl-ret" role="status">Tu ruta está guardada: <b>${c.pct} %</b> de avance · ${c.done} de ${c.total} requisitos.</p>
+    <button class="btn wl-go" id="wl-resume" data-act="resume">Continuar mi recorrido</button>
+    <p class="wl-hint">Volver al inicio no borra nada: retomas exactamente donde estabas.</p>
+    <div class="wl-alt"><button class="linkbtn" data-act="wl-profiles">Cambiar de perfil</button><span aria-hidden="true">·</span><span class="wl-hint">Borrar datos es otra acción, aparte: está en «Mis perfiles».</span></div>`;
+}
 function initWelcomeMotion(still) {
   const scene = $('.wl-scene'); if (!scene) return;
   const path = $('#wl-route'), g = $('#wl-stops');
@@ -1761,7 +1899,7 @@ function scrollToAviso() {
   const b = $('#av-toggle'); if (b) b.focus({ preventScroll: true });
 }
 function endNote() {
-  return '<footer class="endnote" translate="no"><p class="en-t">Ulandino de corazón, ulandino siempre.</p><p class="en-c">Realizado por <b>Zarevich1492</b> · Powered by <b>Claude</b></p></footer>';
+  return '<footer class="endnote" translate="no"><p class="en-t">Ulandino de corazón, ulandino siempre.</p><div class="en-sig" role="group" aria-label="Firma de autoría"><span class="en-mk" aria-hidden="true"><i></i></span><b class="en-n">ZAREVICH1492</b><span class="en-r">Digital Product Design · UX/UI · Creative Development</span><span class="en-m">Designed on Mac · 2026</span></div></footer>';
 }
 
 /* =====================================================================
@@ -1861,7 +1999,7 @@ async function copyPM(k, btn) {
    ===================================================================== */
 
 /* ───────── estado de interfaz ───────── */
-const ui = { tab: 'ahora', sheet: null, mode: null, just: null, enter: true, prevPct: 0, openStage: null, openLed: {}, stamp: null, _ret: null };
+const ui = { tab: 'ahora', sheet: null, mode: null, just: null, enter: true, prevPct: 0, openStage: null, openLed: {}, grpOpen: {}, nextId: null, welcome: false, stop: false, back: null, stamp: null, _ret: null };
 function themeApply() {
   const r = document.documentElement;
   if (DB.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', DB.theme);
@@ -1944,11 +2082,12 @@ function itemRow(it, mode) {
     ctl = `<button class="chk ${done ? 'on' : ''} ${ui.just === it.id ? 'just' : ''}" data-act="toggle" data-id="${it.id}" aria-pressed="${done}" ${locked ? 'disabled' : ''} aria-label="${lbl}: ${esc(it.t)}"><span class="chk-in">${ic('check', 18)}</span></button>`;
   }
   const hasForm = /original|copia/i.test(it.q);
-  const bits = [it.q, !hasForm && it.f === 'o' ? 'original' : !hasForm && it.f === 'c' ? 'copia' : '', st === 'maybe' ? 'no suma al avance' : '', done && P.done[it.id].t ? fmtDate(P.done[it.id].t) : '', DERIVED[it.id] && !done ? subsOn(it.id, P) + ' de ' + DERIVED[it.id].keys.length + ' ' + (DERIVED[it.id].lbl || 'verificadas') : ''].filter(Boolean).join(' · ');
+  const bits = [it.q, !hasForm && it.f === 'o' ? 'original' : !hasForm && it.f === 'c' ? 'copia' : '', st === 'maybe' ? 'no suma al avance' : '', done && P.done[it.id].t ? fmtDate(P.done[it.id].t) : '', DERIVED[it.id] && !done ? subsOn(it.id, P) + ' de ' + DERIVED[it.id].keys.length + ' ' + (DERIVED[it.id].lbl || 'verificadas') : '', !done && RES_TO[it.id] && P.res && P.res[RES_TO[it.id]] ? 'reservada desde la Etapa 1' : '', !done && it.id === 'p_dec_ent' ? (P.actas && P.actas.dec ? 'acta reservada: lista' : 'falta reservar el acta en la Etapa 1') : ''].filter(Boolean).join(' · ');
   const lockMsg = locked ? `<p class="lockmsg">${ic('lock', 14)} Primero: ${bl.slice(0, 2).map(id => `<button class="linklike" data-act="open-visit" data-id="${ITEM[id].v}">${esc(ITEM[id].t)}</button>`).join(', ')}</p>` : '';
   const w = !done && it.w && it.w[0] ? `<p class="warnline">${ic('warn', 14)} ${esc(it.w[0])}</p>` : '';
-  return `<li class="it ${done ? 'done' : ''} ${locked ? 'locked' : ''}" data-item="${it.id}">${ctl}
-    <div class="it-b"><div class="it-t">${esc(it.t)}</div><p class="it-q">${esc(bits)}</p>${w}${lockMsg}
+  const isNext = !done && it.id === ui.nextId;
+  return `<li class="it ${done ? 'done' : ''} ${locked ? 'locked' : ''} ${isNext ? 'nextup' : ''}" data-item="${it.id}">${ctl}
+    <div class="it-b"><div class="it-t">${esc(it.t)}${isNext ? ' <span class="nexttag">Siguiente</span>' : ''}</div><p class="it-q">${esc(bits)}</p>${w}${lockMsg}
       <div class="it-x">${flagBtn(it.c)}<details class="more"><summary>Detalles y notas</summary>
         ${it.d ? `<p class="it-d">${esc(it.d)}</p>` : ''}${srcLine(it)}
         <label class="lbl" for="d-${it.id}">Fecha</label><input class="inp" id="d-${it.id}" type="date" data-bind="date:${it.id}" value="${done && P.done[it.id].t ? esc(P.done[it.id].t.slice(0, 10)) : ''}" ${done ? '' : 'disabled'}>
@@ -2003,9 +2142,9 @@ function afterHTML(c) {
 }
 function viewAhora(c) {
   if (!c.next) {
-    return `${stripHTML(c)}${closureBanner(c)}<section class="field"><div class="fld-top"><span class="picto">${ic('medal', 30)}</span><span class="fld-lab">Ahora</span></div><h2 class="fld-t">${c.pct === 100 ? 'No te queda ninguna acción documentada.' : 'No hay acciones disponibles.'}</h2><p class="fld-p">${c.pct === 100 ? 'Revisa los puntos por confirmar.' : 'Faltan requisitos que dependen de otros trámites.'}</p></section>${afterHTML(c)}${comunidadHTML()}`;
+    return `${stripHTML(c)}${closureBanner(c)}<section class="field"><div class="fld-top"><span class="picto">${ic('medal', 30)}</span><span class="fld-lab">Ahora</span></div><h2 class="fld-t">${c.pct === 100 ? 'No te queda ninguna acción documentada.' : 'No hay acciones disponibles.'}</h2><p class="fld-p">${c.pct === 100 ? 'Revisa los puntos por confirmar.' : 'Faltan requisitos que dependen de otros trámites.'}</p></section>${afterHTML(c)}`;
   }
-  return `<h1 class="sr">Mi ruta hacia el grado: lo que sigue</h1>${stripHTML(c)}${closureBanner(c)}${nextField(c)}${afterHTML(c)}${comunidadHTML()}`;
+  return `<h1 class="sr">Mi ruta hacia el grado: lo que sigue</h1>${stripHTML(c)}${closureBanner(c)}${nextField(c)}${afterHTML(c)}`;
 }
 
 /* ───────── RECORRIDO ───────── */
@@ -2019,6 +2158,15 @@ function stopRow(v, c) {
   const icon = vi.state === 'done' ? ic('check', 14) : vi.state === 'wait' ? ic('lock', 12) : '';
   return `<li class="srow st-${vi.state}"><button class="srow-b" data-act="open-visit" data-id="${v.id}" aria-label="${esc(v.t)}. ${vi.state === 'done' ? 'Completa' : vi.state === 'active' ? 'Siguiente parada' : vi.state === 'wait' ? 'En espera' : ''}"><span class="node" aria-hidden="true">${icon}</span><span class="srow-m"><span class="srow-t">${esc(v.t)}</span><span class="srow-s">${esc(sub)}</span></span>${vi.total && v.id !== 'interna' ? `<span class="srow-p">${vi.done}/${vi.total}</span>` : ''}</button></li>`;
 }
+/* parada de aporte voluntario: no es una etapa, no suma al avance y no bloquea nada */
+function paradaCard() {
+  return `<li class="parada-li"><button class="stopcard" data-act="open-comunidad"><span class="sc-i">${ic('heart', 20)}</span><span class="sc-m"><b>Parada · Construyendo comunidad</b><small>Que el conocimiento siga circulando. Opcional.</small></span>${ic('chev', 16)}</button></li>`;
+}
+function viewParada() {
+  const s3 = C.stages[3] && C.stages[3].sealed;
+  return `<h1 class="sr">Parada: Construyendo comunidad</h1><div class="parada"><p class="parada-k">${s3 ? 'Etapa 3 completada · una pausa antes de la Etapa 4' : 'Una pausa en tu recorrido'}</p>${comunidadHTML()}
+    <div class="parada-go"><button class="btn pri big" data-act="com-next">Continuar la ruta ${ic('arrow', 18)}</button><p class="muted small">Puedes continuar con o sin aporte. Esta parada no es una etapa ni cuenta en tu avance.</p></div></div>`;
+}
 function viewRecorrido(c) {
   const open = ui.openStage == null ? (c.curStage || 1) : ui.openStage;
   const h = hitos(P, c); const got = h.filter(x => x.ok).length;
@@ -2031,7 +2179,7 @@ function viewRecorrido(c) {
     if (ready.length > 1) notes.push('Puedes hacer estas paradas en cualquier orden.');
     return `<li class="gate ${s.sealed ? 'sealed' : ''} ${cur ? 'cur' : ''}"><button class="gate-b" data-act="toggle-stage" data-id="${n}" aria-expanded="${isOpen}" aria-controls="g${n}">
       <span class="gnum">${s.sealed ? ic('check', 18) : n}</span><span class="gate-m"><span class="gate-t">${esc(STAGES[n].name)}</span><span class="gate-s">${stagePhrase(c, n)}</span></span><span class="gate-p">${s.pct} %</span><span class="gate-c ${isOpen ? 'open' : ''}">${ic('chev', 18)}</span></button>
-      <div class="gate-body" id="g${n}" ${isOpen ? '' : 'hidden'}><p class="gate-sub">${esc(STAGES[n].sub)}</p>${notes.map(t => `<p class="gate-note">${t}</p>`).join('')}<ul class="stops">${stops}</ul></div></li>`;
+      <div class="gate-body" id="g${n}" ${isOpen ? '' : 'hidden'}><p class="gate-sub">${esc(STAGES[n].sub)}</p>${notes.map(t => `<p class="gate-note">${t}</p>`).join('')}<ul class="stops">${stops}</ul></div></li>${n === 3 ? paradaCard() : ''}`;
   }).join('');
   const floats = VISITS.filter(v => v.float).map(v => visitInfo(v.id, P, c)).filter(x => !x.hidden);
   return `<h1 class="pg">Recorrido</h1><p class="lead">Seis etapas, en este orden. Toca una para ver sus paradas.</p>
@@ -2088,7 +2236,7 @@ function ficha(c) {
   return html;
 }
 function viewDocs(c) {
-  return `<h1 class="pg">Documentos</h1><p class="lead">Qué papel va a cada lugar y cuántos te quedan.</p>${actasControl()}${tegControl()}<button class="btn sm plink" data-act="open-visit" data-id="bib_cen">${ic('doc', 16)} Preparar las planillas de divulgación</button>${ledgerHTML('notas')}
+  return `<h1 class="pg">Documentos</h1><p class="lead">Qué papel va a cada lugar y cuántos te quedan.</p>${actasControl()}${notasControl()}${tegControl()}<button class="btn sm plink" data-act="open-visit" data-id="bib_cen">${ic('doc', 16)} Preparar las planillas de divulgación</button>
   <details class="ficha"><summary>Lista de originales y copias por parada</summary>${ficha(c)}</details>`;
 }
 
@@ -2164,26 +2312,36 @@ function sheetVisit(vid) {
   const pl = placeOf(v); const who = whoOf(v), hrs = hoursOf(v);
   const carryIts = vi.on.filter(i => i.k === 'llevar' || i.k === 'entregar');
   const need = carryIts.filter(i => !P.done[i.id] && !blockers(i, P).length); const packedN = need.filter(i => P.packed[i.id]).length;
-  const mode = ui.mode || (need.some(i => !P.packed[i.id]) ? 'prep' : 'reg');
+  const sec = vid === 'secretaria'; /* el residente ya conoce esta dependencia: sin preparar visita ni cómo llegar */
+  const mode = sec ? 'reg' : (ui.mode || (need.some(i => !P.packed[i.id]) ? 'prep' : 'reg'));
   const ex = EXTRAS[vid] || [];
-  const rows = ['hacer', 'obtener', 'llevar', 'entregar', 'recibir'].map(k => { const its = vi.on.filter(i => i.k === k && vid !== 'empaste'); return its.length ? `<h3 class="mini">${KIND_H[k]}</h3><ul class="its">${its.map(i => itemRow(i, mode)).join('')}</ul>` : ''; }).join('');
-  const maybeRows = vi.maybe.length && vid !== 'empaste' ? `<h3 class="mini">Por confirmar · no suma al avance</h3><ul class="its">${vi.maybe.map(i => itemRow(i, 'reg')).join('')}</ul>` : '';
+  ui.nextId = ((vi.on.find(i => !P.done[i.id] && !blockers(i, P).length)) || {}).id || null;
+  const rows = vid === 'empaste' || sec ? '' : ['hacer', 'obtener', 'llevar', 'entregar', 'recibir'].map(k => {
+    const its = vi.on.filter(i => i.k === k); if (!its.length) return '';
+    const dn = its.filter(i => P.done[i.id]).length; const key = vid + ':' + k; const ov = ui.grpOpen[key]; const open = ov && ov.d === dn ? ov.o : dn < its.length;
+    return `<details class="grp" data-grp="${key}" data-dn="${dn}" ${open ? 'open' : ''}><summary><span class="mini">${KIND_H[k]}</span><span class="grp-n ${dn === its.length ? 'ok' : ''}">${dn === its.length ? ic('check', 14) + ' ' : ''}${dn} de ${its.length}</span></summary><ul class="its">${its.map(i => itemRow(i, mode)).join('')}</ul></details>`;
+  }).join('');
+  const maybeRows = vi.maybe.length && vid !== 'empaste' && !sec ? `<h3 class="mini">Por confirmar · no suma al avance</h3><ul class="its">${vi.maybe.map(i => itemRow(i, 'reg')).join('')}</ul>` : '';
   const exRows = mode === 'prep' && ex.length ? `<h3 class="mini">Para este trámite lleva también</h3><ul class="its">${ex.map(x => `<li class="it ${P.packed[x.id] ? 'done' : ''}"><button class="chk pack ${P.packed[x.id] ? 'on' : ''}" data-act="pack" data-id="${x.id}" aria-pressed="${!!P.packed[x.id]}" aria-label="En mi carpeta: ${esc(x.t)}">${ic('bag', 18)}</button><div class="it-b"><div class="it-t">${esc(x.t)}</div><p class="it-q">${esc(x.q)} · ${x.f === 'o' ? 'original' : 'copia'}</p>${srcLine(x)}</div></li>`).join('')}</ul>` : '';
   const warn = [];
   const today = cgepToday(v); if (v.off === 'cgep') warn.push('Recepción de lunes a jueves, de 8:00 a. m. a 12:30 p. m.' + (today ? ' ' + today : ''));
   if (v.s === 3 && vid !== 'bib_sub') warn.push('Las solvencias de bibliotecas se piden en orden estricto: hospital, Facultad de Medicina y Biblioteca Central.');
   if (vid === 'secretaria' && P.custom.some(x => x.status !== 'obtenida')) warn.push('Anotaste solvencias internas del hospital sin completar. Podrían hacer falta antes de la solvencia asistencial (no confirmado).');
   return { title: v.t, sub: 'Etapa ' + v.s + ' · ' + STAGES[v.s].name,
-    body: `${pl.name ? `<p class="vline">${ic('pin', 16)}<span>${esc(pl.name)}</span></p>` : ''}${pl.q ? mapBar(pl.q) : ''}
+    body: `${pl.name && !sec ? `<p class="vline">${ic('pin', 16)}<span>${esc(pl.name)}</span></p>` : ''}${pl.q && !sec ? mapBar(pl.q) : ''}
     ${who ? `<p class="vline">${ic('user', 16)}<span>Con ${esc(who)}</span></p>` : ''}${hrs ? `<p class="vline">${ic('clock', 16)}<span>${esc(hrs)}</span></p>` : ''}
-    ${v.off ? `<button class="textbtn" data-act="open-office" data-id="${v.off}">Ficha de la oficina</button>` : ''}
+    ${v.off && !sec ? `<button class="textbtn" data-act="open-office" data-id="${v.off}">Ficha de la oficina</button>` : ''}
     ${vid === 'casa' ? `<p class="small">Anota tu casa de grado en <button class="linklike" data-act="open-office" data-id="casa">su ficha</button>${P.casa.name ? ': <b>' + esc(P.casa.name) + '</b>' : ''}.</p>` : ''}
     ${warn.map(w => `<p class="warnline">${ic('warn', 14)} ${esc(w)}</p>`).join('')}
-    ${carryIts.length ? `<div class="seg" role="tablist" aria-label="Modo"><button role="tab" aria-selected="${mode === 'prep'}" class="${mode === 'prep' ? 'on' : ''}" data-act="mode" data-id="prep">Preparar visita</button><button role="tab" aria-selected="${mode === 'reg'}" class="${mode === 'reg' ? 'on' : ''}" data-act="mode" data-id="reg">Registrar resultado</button></div>` : ''}
+    ${carryIts.length && !sec ? `<div class="seg" role="tablist" aria-label="Modo"><button role="tab" aria-selected="${mode === 'prep'}" class="${mode === 'prep' ? 'on' : ''}" data-act="mode" data-id="prep">Preparar visita</button><button role="tab" aria-selected="${mode === 'reg'}" class="${mode === 'reg' ? 'on' : ''}" data-act="mode" data-id="reg">Registrar resultado</button></div>` : ''}
     ${mode === 'prep' && need.length ? `<div class="ready" role="status"><div class="ready-bar"><i style="width:${Math.round(100 * packedN / need.length)}%"></i></div><p><b>${packedN} de ${need.length}</b> documentos en tu carpeta${packedN === need.length ? '. Puedes salir.' : '.'}</p></div>` : ''}
-    ${vid === 'empaste' ? tegControl() : ''}${vid === 'bib_cen' ? planillasControl() : ''}${vid === 'secretaria' ? '<button class="btn sm" data-act="go-actas">Controlar las diez actas, una por una</button>' : ''}${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
+    ${vid === 'empaste' ? tegControl() : ''}${vid === 'bib_cen' ? planillasControl() : ''}${sec ? secGroups() : ''}${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
     <div class="fld"><label class="lbl" for="vd-${vid}">Fecha de mi visita</label><input class="inp" id="vd-${vid}" type="date" data-bind="vdate:${vid}" value="${esc(P.dates[vid] || '')}"></div>` };
 }
+function secGroups() {
+  return `${actasControl()}${notasControl()}<section class="led rg"><h3 class="mini">Solvencia asistencial y constancia</h3>${recvGroup('s1_solv_asist')}${recvGroup('s1_constancia')}</section>`;
+}
+function nextIntoView() { const n = document.querySelector('.sheet .it.nextup'); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 function sheetInterna() {
   const cu = P.custom; const sug = INTERNAS_SUGERIDAS.filter(s => !cu.some(x => x.name === s));
   return { title: 'Solvencias internas del hospital', sub: 'Previo · sin confirmar',
@@ -2229,7 +2387,7 @@ function sheetContent() {
 }
 
 /* ───────── marco y render ───────── */
-const TABS = [['ahora', 'home', 'Inicio'], ['recorrido', 'map', 'Recorrido'], ['docs', 'docs', 'Documentos'], ['lugares', 'pin', 'Lugares']];
+const TABS = [['ahora', 'home', 'Ahora'], ['recorrido', 'map', 'Recorrido'], ['docs', 'docs', 'Documentos'], ['lugares', 'pin', 'Lugares']];
 function ringHTML(pct, size) {
   const R = 15, L = 2 * Math.PI * R; const from = L * (1 - ui.prevPct / 100), to = L * (1 - pct / 100);
   return `<svg viewBox="0 0 36 36" width="${size}" height="${size}" aria-hidden="true"><circle cx="18" cy="18" r="${R}" class="rg-t"/><circle cx="18" cy="18" r="${R}" class="rg-a" transform="rotate(-90 18 18)" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${from.toFixed(2)}" data-to="${to.toFixed(2)}"/></svg>`;
@@ -2239,8 +2397,8 @@ function chromeHTML(c) {
   const initials = ((P.first[0] || '') + (P.last[0] || '')).toUpperCase();
   return `<aside class="rail"><div class="rail-b"><p class="brand">Mi ruta hacia el grado</p><p class="rail-n">${esc(fullName(P))}</p><p class="rail-s">${esc(P.specialty)}</p></div>
     <button class="pctbtn big" data-act="open-sheet" data-id="metodo" aria-label="Avance total ${c.pct} por ciento. Ver cómo se calcula"><span class="pring">${ringHTML(c.pct, 56)}</span><span class="pnum">${c.pct} %</span><small>de tu ruta</small></button>
-    <nav class="rail-nav" aria-label="Secciones">${nav}<button class="tab" data-act="open-sheet" data-id="menu">${ic('menu', 22)}<span>Menú</span></button></nav></aside>
-  <header class="top"><button class="homebtn ${ui.tab === 'ahora' && !ui.sheet ? 'here' : ''}" data-act="home" aria-label="Ir al inicio">${ic('home', 20)}<span>Inicio</span></button><div class="top-n"><b>${esc(fullName(P))}</b><small>${esc(P.specialty)}</small></div>
+    <nav class="rail-nav" aria-label="Secciones"><button class="tab" data-act="home">${ic('home', 22)}<span>Inicio</span></button>${nav}<button class="tab" data-act="open-sheet" data-id="menu">${ic('menu', 22)}<span>Menú</span></button></nav></aside>
+  <header class="top"><button class="homebtn" data-act="home" aria-label="Ir al inicio">${ic('home', 20)}<span>Inicio</span></button><div class="top-n"><b>${esc(fullName(P))}</b><small>${esc(P.specialty)}</small></div>
     <button class="pctbtn" data-act="open-sheet" data-id="metodo" aria-label="Avance total ${c.pct} por ciento. Ver cómo se calcula"><span class="pring">${ringHTML(c.pct, 40)}</span><span class="pnum">${c.pct}%</span></button>
     <button class="iconbtn" data-act="open-sheet" data-id="menu" aria-label="Menú">${ic('menu', 22)}</button></header>
   <div class="warnbar" id="storage-warn" ${storageOK ? 'hidden' : ''}>No se puede guardar en este navegador (modo privado o almacenamiento bloqueado). Tu avance se perderá al cerrar. Usa «Respaldo» en el menú.</div>
@@ -2254,11 +2412,12 @@ function render(opts) {
   opts = opts || {}; const root = $('#app');
   if (!consentOK()) { ui.sheet = null; const sr = $('#sheet-root'); if (sr) sr.innerHTML = ''; renderWelcome(); return; }
   if (!P) { renderOnboarding(); return; }
+  if (ui.welcome) { C = calc(P); const sr = $('#sheet-root'); if (sr) sr.innerHTML = ''; renderWelcome(true); return; }
   C = calc(P); const sc = window.scrollY;
   root.className = 'shell';
   root.innerHTML = chromeHTML(C);
-  $('#view').innerHTML = ({ ahora: viewAhora, recorrido: viewRecorrido, docs: viewDocs, lugares: viewLugares }[ui.tab] || viewAhora)(C) + (ui.tab === 'ahora' ? '' : comunidadMini()) + endNote();
-  animateRings(); if (ui.tab === 'ahora') initComunidad(); ui.prevPct = C.pct; ui.enter = false;
+  $('#view').innerHTML = (ui.stop ? viewParada() : ({ ahora: viewAhora, recorrido: viewRecorrido, docs: viewDocs, lugares: viewLugares }[ui.tab] || viewAhora)(C)) + endNote();
+  animateRings(); if (ui.stop) initComunidad(); ui.prevPct = C.pct; ui.enter = false;
   if (opts.keepScroll) window.scrollTo(0, sc);
   document.body.dataset.tab = ui.tab;
   buildPrint(); renderSheet(true); renderStamp(); tuneInputs();
@@ -2267,12 +2426,13 @@ function tuneInputs() {
   $$('input.inp:not([autocomplete]), textarea.inp:not([autocomplete])').forEach(e => { e.setAttribute('autocomplete', 'off'); if (e.type === 'date') e.setAttribute('spellcheck', 'false'); });
 }
 function renderStamp() {
-  const old = $('#stamp-ov'); if (old) old.remove();
-  if (!ui.stamp) return;
-  const n = ui.stamp; ui.stamp = null;
-  const el = document.createElement('div'); el.id = 'stamp-ov'; el.setAttribute('role', 'status');
-  el.innerHTML = `<div class="stamp-big"><span>Etapa ${n}</span><b>Sellada</b></div>`;
-  document.body.appendChild(el); setTimeout(() => el.remove(), 2400);
+  const old = $('#stage-card'); if (!ui.stamp) return; if (old) old.remove();
+  const n = ui.stamp; ui.stamp = null; const c = C; const nx = c.next; const dest = nx && VIS[nx.v] ? VIS[nx.v].t : ''; const last = n >= 6;
+  const el = document.createElement('div'); el.id = 'stage-card'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<div class="sc-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M13 23.5l6.5 6.5L31.5 16"/></svg></div>
+    <div class="sc-b"><p class="sc-k">Etapa ${n} completada · ${c.pct} % de tu ruta</p><p class="sc-t">${last ? '¡Has completado las seis etapas!' : '¿Estás listo para continuar con la siguiente etapa?'}</p>${!last && dest ? `<p class="sc-n">Siguiente: ${esc(dest)}</p>` : ''}
+      <div class="sc-btns">${last ? '' : `<button class="btn pri" data-act="sc-go" data-id="${n}">Continuar</button>`}<button class="btn" data-act="sc-review" data-id="${n}">Revisar esta etapa</button></div></div>`;
+  document.body.appendChild(el); setTimeout(() => { if (el.isConnected) el.remove(); }, 30000);
 }
 function renderOnboarding() {
   const root = $('#app'); const p = blankProfile(); const hasOthers = Object.keys(DB.profiles).length > 0;
@@ -2344,7 +2504,7 @@ function sheetBackup() {
 }
 function sheetAbout() {
   return { title: 'Acerca de esta aplicación',
-    body: `<p class="sigbig">Realizado por <b>Zarevich1492</b> · Powered by <b>Claude</b></p>
+    body: `<p class="sigbig"><b>ZAREVICH1492</b> · Digital Product Design · UX/UI · Creative Development · Designed on Mac · 2026</p>
     <div class="banner warn small">${ic('info', 16)} <span>Esta es una guía independiente. <b>No es una aplicación oficial ni cuenta con el aval de la Universidad de Los Andes.</b> Se basa en el formato cronológico de cierre de expediente 2026 y en un instructivo fotografiado. Confirma siempre con las oficinas.</span></div>
     <h3 class="mini">Qué significan las etiquetas</h3><ul class="plain tagkey"><li>${tagHTML('doc')} Aparece en los documentos del instructivo.</li><li>${tagHTML('proy')} Referencia que te dieron al encargar la guía; falta confirmarla.</li><li>${tagHTML('inv')} Dato de prensa u otra fuente pública; no oficial.</li><li>${tagHTML('pend')} Falta el dato; puedes anotarlo tú.</li><li>${tagHTML('usr')} Lo escribiste tú; no se mezcla con lo verificado.</li></ul>
     <h3 class="mini">Privacidad</h3><p class="small">No hay registro ni servidor. Tu nombre, avance y notas se guardan solo en este dispositivo. Compartir la aplicación no comparte tus datos.</p>
@@ -2392,7 +2552,7 @@ function buildPrint() {
   <p><b>Avance: ${c.pct}%</b> (${c.done} de ${c.total} requisitos) · impreso el ${fmtDate(new Date().toISOString())}</p>
   <table>${st}</table><h3>Pendientes</h3><ul>${pend.map(i => `<li>☐ [${esc(VIS[i.v].short)}] ${esc(i.t)} — ${esc(i.q)}</li>`).join('')}</ul>
   <h3>Puntos por confirmar abiertos</h3><ul>${c.openConf.map(x => `<li>${esc(x.t)} — ${esc(x.ask)}</li>`).join('')}</ul>
-  <p class="pfoot">Guía independiente, sin aval institucional. Realizado por Zarevich1492 · Powered by Claude</p>`;
+  <p class="pfoot">Guía independiente, sin aval institucional. ZAREVICH1492 · Designed on Mac · 2026</p>`;
 }
 
 
@@ -2442,7 +2602,7 @@ function toggleItem(id) {
   const it = ITEM[id]; if (!it) return;
   const before = sealedSet(calc(P)); const D = DERIVED[id];
   if (P.done[id]) { if (D) setDerivedAll(P, id, false); delete P.done[id]; ui.just = null; }
-  else { if (blockers(it, P).length) { toast('Antes necesitas completar el paso anterior.'); return; } if (D) setDerivedAll(P, id, true); P.done[id] = { t: new Date().toISOString() }; ui.just = id; setTimeout(() => { ui.just = null; }, 900); }
+  else { if (blockers(it, P).length) { toast('Antes necesitas completar el paso anterior.'); return; } if (D) setDerivedAll(P, id, true); P.done[id] = { t: new Date().toISOString() }; ui.just = id; if (id === 's1_actas') ui.openLed.actas = true; if (id === 's1_notas') ui.openLed.notas = true; setTimeout(() => { ui.just = null; }, 900); }
   syncDerived(P);
   const after = sealedSet(calc(P)); const nw = after.filter(n => before.indexOf(n) < 0);
   if (nw.length && P.done[id]) ui.stamp = nw[0];
@@ -2504,7 +2664,7 @@ document.addEventListener('click', async e => {
   if (!consentOK() && ['accept', 'aviso-toggle', 'wl-down'].indexOf(act) < 0) return;
   if (el.tagName === 'INPUT' && (el.type === 'file' || el.type === 'checkbox')) return;
   switch (act) {
-    case 'tab': ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
+    case 'tab': ui.stop = false; ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'accept': acceptNotice(); break;
     case 'plan-dl': planDownload(id); break;
     case 'plan-prep': togglePlanPrep(id); render({ keepScroll: true }); break;
@@ -2515,17 +2675,27 @@ document.addEventListener('click', async e => {
     case 'go-actas': ui.sheet = null; ui.tab = 'docs'; ui.openLed.actas = true; ui.enter = true; try { history.replaceState(null, '', '#documentos'); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'copy-pm': await copyPM(id, el); break;
     case 'cm-toggle': toggleUses(); break;
-    case 'open-comunidad': openSheet('comunidad', null); break;
+    case 'open-comunidad': ui.sheet = null; ui.stop = true; ui.tab = 'recorrido'; ui.enter = true; render(); window.scrollTo(0, 0); break;
     case 'aviso-toggle': toggleAviso(); break;
     case 'wl-down': scrollToAviso(); break;
     case 'close': closeSheet(); break;
-    case 'home': ui.sheet = null; ui.tab = 'ahora'; ui.enter = true; try { history.replaceState(null, '', '#ahora'); } catch (e) { } render(); window.scrollTo(0, 0); break;
+    case 'home': ui.back = { tab: ui.tab, sheet: ui.sheet, stop: ui.stop, y: window.scrollY }; ui.sheet = null; ui.welcome = true; render(); window.scrollTo(0, 0); { const h = $('#wl-h'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } break;
+    case 'resume': { const bk = ui.back; ui.welcome = false; ui.enter = true; if (wlCleanup) { wlCleanup(); wlCleanup = null; } if (bk) { ui.tab = bk.tab; ui.stop = !!bk.stop; ui.sheet = bk.sheet; } ui.back = null; render(); window.scrollTo({ top: bk ? bk.y : 0, behavior: 'instant' }); break; }
+    case 'wl-profiles': ui.welcome = false; ui.back = null; render(); openSheet('profiles', null); break;
+    case 'sc-go': { const o = $('#stage-card'); if (o) o.remove(); const n = +id; ui.sheet = null; ui.enter = true; if (n === 3) { ui.stop = true; ui.tab = 'recorrido'; } else { ui.stop = false; ui.tab = 'recorrido'; ui.openStage = n + 1; } try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break; }
+    case 'sc-review': { const o = $('#stage-card'); if (o) o.remove(); ui.sheet = null; ui.stop = false; ui.tab = 'recorrido'; ui.openStage = +id; ui.enter = true; try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break; }
+    case 'com-next': ui.stop = false; ui.tab = 'recorrido'; ui.openStage = C.stages[3] && C.stages[3].sealed ? (C.curStage || 4) : null; ui.enter = true; try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'open-visit': ui.mode = null; if (ui.sheet && ui.sheet.k === 'visit') { ui.sheet = { k: 'visit', id }; renderSheet(false); } else openSheet('visit', id); break;
     case 'open-office': openSheet('office', id); break;
     case 'open-cluster': openSheet('cluster', id); break;
     case 'open-conf': openSheet('confirms', null, { focus: id }); break;
-    case 'open-sheet': if (id === 'print') { window.print(); } else openSheet(id, null); break;
-    case 'toggle': toggleItem(id); render({ keepScroll: true }); break;
+    case 'open-sheet': if (id === 'print') { window.print(); } else if (id === 'comunidad') { ui.sheet = null; ui.stop = true; ui.tab = 'recorrido'; ui.enter = true; render(); window.scrollTo(0, 0); } else openSheet(id, null); break;
+    case 'toggle': toggleItem(id); render({ keepScroll: true }); nextIntoView(); break;
+    case 'nota-res': toggleNotaRes(id); render({ keepScroll: true }); break;
+    case 'nota-ent': toggleNotaEnt(id); render({ keepScroll: true }); nextIntoView(); break;
+    case 'vchk': toggleVchk(id); render({ keepScroll: true }); break;
+    case 'vres': toggleVres(id); render({ keepScroll: true }); break;
+    case 'go-stage': { const o = $('#stage-card'); if (o) o.remove(); ui.sheet = null; ui.stop = false; ui.tab = 'recorrido'; ui.openStage = +id; ui.enter = true; try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break; }
     case 'pack': { if (P.packed[id]) delete P.packed[id]; else P.packed[id] = true; saveDB(); render({ keepScroll: true }); break; }
     case 'mode': ui.mode = id; renderSheet(true); break;
     case 'toggle-stage': { const cur = ui.openStage == null ? (C.curStage || 1) : ui.openStage; ui.openStage = cur === +id ? 0 : +id; render({ keepScroll: true }); break; }
@@ -2570,7 +2740,7 @@ document.addEventListener('change', async e => {
   if (el.dataset.bind) bindChange(e);
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.pl || !P || !consentOK()) return; P.pl = P.pl || {}; P.pl[el.dataset.pl] = el.value; saveDB(); });
-document.addEventListener('toggle', e => { const el = e.target; if (el && el.dataset && el.dataset.keep === 'plan') ui.openLed.plan = el.open; }, true);
+document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.keep === 'plan') ui.openLed.plan = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
 document.addEventListener('submit', e => { if (e.target.id === 'pform') { e.preventDefault(); submitProfile(e.target); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (ui.sheet) { closeSheet(); return; } }
