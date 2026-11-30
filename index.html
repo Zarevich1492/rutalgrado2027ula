@@ -465,7 +465,7 @@ body[data-tab="welcome"] { background: var(--wl-bg); }
 .wl-hero :focus-visible { outline-color: var(--wl-gold); }
 
 /* panel del aviso */
-.wl-panel { position: relative; z-index: 1; flex: 1 0 auto; margin-top: 0; background: var(--wl-panel); color: var(--wl-panel-ink); padding: 14px max(22px, env(safe-area-inset-right, 0px)) calc(150px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); }
+.wl-panel { position: relative; z-index: 1; flex: 1 0 auto; margin-top: 0; background: var(--wl-panel); color: var(--wl-panel-ink); padding: 14px max(22px, env(safe-area-inset-right, 0px)) calc(34px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); }
 .wl-wave { position: absolute; left: 0; right: 0; top: -39px; width: 100%; height: 40px; pointer-events: none; display: block; }
 .wl-wave path { fill: var(--wl-panel); } .wl-wave .w1 { opacity: .2; animation: wv 9s ease-in-out infinite alternate; } .wl-wave .w2 { opacity: .5; animation: wv 12s -3s ease-in-out infinite alternate; }
 @keyframes wv { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
@@ -490,33 +490,21 @@ body[data-tab="welcome"] { background: var(--wl-bg); }
 .wl-panel :focus-visible { outline-color: var(--wl-panel-link); }
 .wl-panel .btn.wl-go:focus-visible { outline-color: var(--wl-panel-ink); }
 
-/* pie permanente: filete dorado que se desvanece, lema en serif cursiva y créditos discretos */
+/* cierre natural del contenido: lema y crédito al final, sin elementos fijos */
 :root { --fb-gold: #A8832F; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fb-gold: #E0C078; } } :root[data-theme="dark"] { --fb-gold: #E0C078; }
-.footbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 36; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; padding: 10px max(20px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); font-size: .75rem; line-height: 1.4; color: var(--ink2); }
-.footbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, var(--fb-gold) 22%, var(--fb-gold) 78%, transparent 100%); opacity: .75; }
-.fb-t { font: italic 400 .9375rem/1.3 var(--f-d); color: var(--ink); letter-spacing: 0; }
-.fb-c { flex-basis: 100%; color: var(--ink3); font-size: .6875rem; letter-spacing: .015em; } .fb-c b { color: var(--ink2); font-weight: 600; }
-.fb-link { display: inline-flex; align-items: center; min-height: 30px; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--fb-gold); border-radius: 0; color: var(--ink2); font: inherit; font-weight: 500; font-size: .75rem; cursor: pointer; line-height: 1.2; }
-.fb-link:hover { color: var(--ink); }
-body[data-tab="welcome"] .footbar { background: color-mix(in srgb, var(--wl-bg) 94%, transparent); color: #C4CADB; }
-body[data-tab="welcome"] .fb-t { color: var(--wl-cream); } body[data-tab="welcome"] .fb-c { color: #AAB3CC; } body[data-tab="welcome"] .fb-c b { color: var(--wl-cream); } body[data-tab="welcome"] .fb-link { color: var(--wl-cream); } body[data-tab="welcome"] .footbar::before { --fb-gold: #E0C078; }
-@media (max-width: 979px) { body:not([data-tab="welcome"]):not([data-tab="onb"]) .footbar { bottom: var(--tabsh); padding-bottom: 7px; } }
-@media (min-width: 560px) { .fb-c { flex-basis: auto; } }
-@media (max-width: 420px) { .footbar { gap: 0 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } .fb-t { font-size: .8125rem; } .fb-link { font-size: .6875rem; } .drawer { bottom: calc(var(--tabsh) + 62px); } }
-#app { padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
-#toast { bottom: calc(var(--tabsh) + 62px); }
-html { scroll-padding-bottom: 150px; }
-
-/* panel del aviso desde el pie: anclado, sin velo ni ventana emergente */
-.drawer { position: fixed; z-index: 37; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(var(--tabsh) + 60px); max-width: 720px; margin-inline: auto; max-height: min(56vh, 520px); overflow: auto; overscroll-behavior: contain; background: var(--surf); border: 1px solid var(--line2); border-left: 4px solid var(--wl-goldbtn); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 18px 6px; opacity: 0; transform: translateY(18px); transition: opacity .3s ease, transform .5s cubic-bezier(.2, .9, .3, 1); }
-.drawer.open { opacity: 1; transform: none; }
-.dr-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; } .dr-h h2 { font: 400 1.3rem/1.25 var(--f-d); letter-spacing: -.01em; }
-.drawer .x { width: 44px; height: 44px; }
-.drawer .aviso-sheet p { color: var(--ink2); }
-body[data-tab="welcome"] .drawer, body[data-tab="onb"] .drawer { bottom: 70px; }
-.onb-in { padding-bottom: 110px; }
-@media (min-width: 560px) { .drawer { bottom: calc(var(--tabsh) + 50px); } body[data-tab="welcome"] .drawer, body[data-tab="onb"] .drawer { bottom: 54px; } }
+.endnote { margin: 52px auto 0; padding: 0 0 6px; text-align: center; color: var(--ink2); }
+.endnote::before { content: ""; display: block; width: min(220px, 60%); height: 1px; margin: 0 auto 18px; background: linear-gradient(90deg, transparent, var(--fb-gold), transparent); }
+.en-t { font: italic 400 1.0625rem/1.4 var(--f-d); color: var(--ink); }
+.en-c { margin-top: 4px; font-size: .75rem; letter-spacing: .015em; color: var(--ink3); } .en-c b { color: var(--ink2); font-weight: 600; }
+.wl-panel .endnote { margin-top: 40px; } .wl-panel .en-t { color: var(--wl-panel-ink); } .wl-panel .en-c, .wl-panel .en-c b { color: var(--wl-panel-ink2); } .wl-panel .en-c b { font-weight: 600; }
+.onb-in .endnote { grid-column: 1 / -1; margin-top: 36px; }
+/* la barra inferior de navegación es el único elemento fijo en celulares */
+#app { padding-bottom: calc(var(--tabsh) + 20px); }
+#app.welcome-root, #app.onb-root { padding-bottom: env(safe-area-inset-bottom, 0px); }
+#toast { bottom: calc(var(--tabsh) + 14px); }
+html { scroll-padding-bottom: 96px; }
+.onb-in { padding-bottom: 40px; }
 
 /* celulares de poca altura: portada más compacta para que el descargo asome */
 @media (max-width: 899px) and (max-height: 790px) { .wl-scene { height: 96px; } .wl-in { padding-bottom: 34px; } .wl-h1 { font-size: clamp(2.1rem, 8.6vw, 2.6rem); } .wl-rule { margin: 12px 0 10px; } .wl-4 { margin-top: 12px; } .wl-inc { margin-top: 12px; font-size: 1rem; } .wl-cue { margin-top: 16px; min-height: 52px; } }
@@ -529,16 +517,14 @@ body[data-tab="welcome"] .drawer, body[data-tab="onb"] .drawer { bottom: 70px; }
   .wl-in > * { max-width: 700px; }
   .wl-in > .wl-rule { max-width: 56px; } .wl-in > .wl-cue { max-width: none; }
   .wl-panel { margin-top: 0; padding-top: 18px; } .wl-wave { top: -79px; height: 80px; }
-  .onb-in { padding-block: 48px 110px; }
+  .onb-in { padding-block: 48px 40px; }
 }
 @media (min-width: 980px) {
-  body:not([data-tab="welcome"]):not([data-tab="onb"]) .footbar { left: 300px; }
-  body:not([data-tab="welcome"]):not([data-tab="onb"]) .drawer { left: 312px; bottom: 64px; }
-  #app.shell { padding-bottom: 0; } #app.shell .view { padding-bottom: 96px; }
-  #toast { bottom: 76px; }
+  #app.shell { padding-bottom: 0; } #app.shell .view { padding-bottom: 40px; }
+  #toast { bottom: 28px; }
 }
 @media (min-width: 1440px) { .view { max-width: 720px; } }
-@media (min-width: 1800px) { .view { max-width: 780px; } .rail { padding-inline: 32px; } #app.shell { grid-template-columns: 340px minmax(0, 1fr); } body:not([data-tab="welcome"]):not([data-tab="onb"]) .footbar { left: 340px; } body:not([data-tab="welcome"]):not([data-tab="onb"]) .drawer { left: 352px; } }
+@media (min-width: 1800px) { .view { max-width: 780px; } .rail { padding-inline: 32px; } #app.shell { grid-template-columns: 340px minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
   .aviso-full { transition: none; } .ly { transform: none !important; }
 }
@@ -631,7 +617,6 @@ body[data-tab="welcome"] .drawer, body[data-tab="onb"] .drawer { bottom: 70px; }
 <div id="sheet-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="print" aria-hidden="true"></div>
-<footer class="footbar" id="footbar"><span class="fb-t" translate="no">Ulandino de corazón, ulandino siempre.</span><button class="fb-link" type="button" data-act="aviso" aria-expanded="false" aria-controls="aviso-drawer">Descargo de responsabilidad</button><span class="fb-c" translate="no">Realizado por <b>Zarevich1492</b> · Powered by <b>Claude</b></span></footer>
 <script>
 /* =====================================================================
    DATOS DEL PROCEDIMIENTO — Mi ruta hacia el grado · Marzo 2027
@@ -1415,6 +1400,7 @@ function renderWelcome() {
     <label class="ck wl-ck" for="wl-ok"><input type="checkbox" id="wl-ok"><span>He leído y comprendido el aviso de responsabilidad</span></label>
     <button class="btn wl-go" id="wl-go" data-act="accept" disabled aria-describedby="wl-hint">Estoy de acuerdo y deseo continuar</button>
     <p class="wl-hint" id="wl-hint">Sin tu aceptación no es posible continuar.</p>
+    ${endNote()}
   </div></section>
   </main>`;
   document.body.dataset.tab = 'welcome';
@@ -1460,22 +1446,18 @@ function acceptNotice() {
   if (wl && !reducedMotion()) { wl.classList.add('leaving'); setTimeout(go, 380); } else go();
 }
 
-/* descargo desde el pie de cada pestaña: panel anclado, sin velo ni ventana emergente */
-function toggleDrawer(force) {
-  let d = $('#aviso-drawer'); const open = typeof force === 'boolean' ? force : !(d && d.classList.contains('open'));
-  const link = $('.fb-link'); if (link) link.setAttribute('aria-expanded', String(open));
-  if (open) {
-    if (d && d.classList.contains('open')) return;
-    if (!d) { d = document.createElement('section'); d.id = 'aviso-drawer'; d.className = 'drawer'; d.setAttribute('role', 'region'); d.setAttribute('aria-labelledby', 'dr-h'); document.body.appendChild(d); }
-    const c = DB.consent;
-    d.innerHTML = `<div class="dr-h"><h2 id="dr-h">Descargo de responsabilidad</h2><button class="x" data-act="aviso-close" aria-label="Cerrar el descargo de responsabilidad">${ic('close', 22)}</button></div><div class="aviso-sheet">${avisoParas()}</div>${c && c.accepted ? `<p class="small muted">Aceptado el ${esc(fmtLong(c.at))} · versión ${esc(c.v)}. El registro queda solo en este dispositivo.</p>` : ''}`;
-    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('open')));
-  } else if (d) { d.classList.remove('open'); setTimeout(() => { if (d && !d.classList.contains('open')) d.remove(); }, 340); }
+/* un solo acceso interior al descargo completo: el menú principal */
+function sheetAviso() {
+  const c = DB.consent;
+  return { title: 'Descargo de responsabilidad', sub: 'Versión ' + AVISO.version,
+    body: `<div class="aviso-sheet">${avisoParas()}</div>${c && c.accepted ? `<p class="note ok small">Aceptado el ${esc(fmtLong(c.at))} · versión ${esc(c.v)}. El registro queda solo en este dispositivo.</p>` : ''}` };
 }
-function showAvisoInWelcome() {
-  toggleAviso(true);
+function scrollToAviso() {
   const p = $('#wl-panel'); if (p) p.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   const b = $('#av-toggle'); if (b) b.focus({ preventScroll: true });
+}
+function endNote() {
+  return '<footer class="endnote" translate="no"><p class="en-t">Ulandino de corazón, ulandino siempre.</p><p class="en-c">Realizado por <b>Zarevich1492</b> · Powered by <b>Claude</b></p></footer>';
 }
 
 /* =====================================================================
@@ -1918,6 +1900,7 @@ function sheetMenu() {
   return { title: 'Menú', sub: esc(fullName(P)), body: `<ul class="plain mrows">
     ${row('confirms', 'flag', 'Por confirmar', 'Diferencias entre documentos y datos que faltan', c.openConf.length)}
     ${row('comunidad', 'heart', 'Construyendo comunidad', 'Que el conocimiento siga circulando', 0)}
+    ${row('aviso', 'docs', 'Descargo de responsabilidad', 'Texto completo y registro de tu aceptación', 0)}
     ${row('metodo', 'info', 'Cómo se calcula tu avance', `${c.done} de ${c.total} requisitos`, 0)}
     ${row('perfil', 'user', 'Mi perfil', esc(fullName(P)), 0)}
     ${row('profiles', 'user', 'Graduandos en este dispositivo', Object.keys(DB.profiles).length + ' perfil' + (Object.keys(DB.profiles).length === 1 ? '' : 'es'), 0)}
@@ -1935,6 +1918,7 @@ function sheetContent() {
     case 'visit': return sheetVisit(s.id); case 'office': return sheetOffice(s.id); case 'cluster': return sheetCluster(s.id);
     case 'confirms': return sheetConfirms(); case 'metodo': return sheetMetodo(); case 'perfil': return sheetPerfil(); case 'profiles': return sheetProfiles();
     case 'backup': return sheetBackup(); case 'about': return sheetAbout(); case 'share': return sheetCompartir(); case 'tema': return sheetTema(); case 'menu': return sheetMenu();
+    case 'aviso': return sheetAviso();
     case 'comunidad': return { title: 'Construyendo comunidad', sub: 'Aporte voluntario', body: comunidadHTML({ inSheet: true }) };
   }
   return null;
@@ -1969,7 +1953,7 @@ function render(opts) {
   C = calc(P); const sc = window.scrollY;
   root.className = 'shell';
   root.innerHTML = chromeHTML(C);
-  $('#view').innerHTML = ({ ahora: viewAhora, recorrido: viewRecorrido, docs: viewDocs, lugares: viewLugares }[ui.tab] || viewAhora)(C) + (ui.tab === 'ahora' ? '' : comunidadMini());
+  $('#view').innerHTML = ({ ahora: viewAhora, recorrido: viewRecorrido, docs: viewDocs, lugares: viewLugares }[ui.tab] || viewAhora)(C) + (ui.tab === 'ahora' ? '' : comunidadMini()) + endNote();
   animateRings(); if (ui.tab === 'ahora') initComunidad(); ui.prevPct = C.pct; ui.enter = false;
   if (opts.keepScroll) window.scrollTo(0, sc);
   document.body.dataset.tab = ui.tab;
@@ -1996,7 +1980,7 @@ function renderOnboarding() {
       <p class="onb-l">Te digo qué hacer ahora, adónde ir y qué llevar, un paso a la vez.</p>
       <p class="muted small onb-note">Sin registro. Tus datos se guardan solo en este dispositivo. Guía independiente, sin aval de la Universidad de Los Andes.</p>
     </div>
-    <div class="onb-card"><h2 class="sec">Crea tu ruta</h2>${profileForm(p, 'new')}${hasOthers ? '<button class="btn" data-act="back-profiles">Volver a un perfil existente</button>' : ''}</div></div></main>`;
+    <div class="onb-card"><h2 class="sec">Crea tu ruta</h2>${profileForm(p, 'new')}${hasOthers ? '<button class="btn" data-act="back-profiles">Volver a un perfil existente</button>' : ''}</div>${endNote()}</div></main>`;
   document.body.dataset.tab = 'onb';
 }
 
@@ -2215,20 +2199,18 @@ function submitProfile(form) {
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
-  if (!consentOK() && ['accept', 'aviso-toggle', 'wl-down', 'aviso'].indexOf(act) < 0) return;
+  if (!consentOK() && ['accept', 'aviso-toggle', 'wl-down'].indexOf(act) < 0) return;
   if (el.tagName === 'INPUT' && (el.type === 'file' || el.type === 'checkbox')) return;
   switch (act) {
-    case 'tab': toggleDrawer(false); ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
+    case 'tab': ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'accept': acceptNotice(); break;
     case 'copy-pm': await copyPM(id, el); break;
     case 'cm-toggle': toggleUses(); break;
-    case 'open-comunidad': toggleDrawer(false); openSheet('comunidad', null); break;
+    case 'open-comunidad': openSheet('comunidad', null); break;
     case 'aviso-toggle': toggleAviso(); break;
-    case 'wl-down': showAvisoInWelcome(); break;
-    case 'aviso': if (consentOK()) toggleDrawer(); else showAvisoInWelcome(); break;
-    case 'aviso-close': toggleDrawer(false); { const l = $('.fb-link'); if (l) l.focus(); } break;
+    case 'wl-down': scrollToAviso(); break;
     case 'close': closeSheet(); break;
-    case 'home': toggleDrawer(false); ui.sheet = null; ui.tab = 'ahora'; ui.enter = true; try { history.replaceState(null, '', '#ahora'); } catch (e) { } render(); window.scrollTo(0, 0); break;
+    case 'home': ui.sheet = null; ui.tab = 'ahora'; ui.enter = true; try { history.replaceState(null, '', '#ahora'); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'open-visit': ui.mode = null; if (ui.sheet && ui.sheet.k === 'visit') { ui.sheet = { k: 'visit', id }; renderSheet(false); } else openSheet('visit', id); break;
     case 'open-office': openSheet('office', id); break;
     case 'open-cluster': openSheet('cluster', id); break;
@@ -2280,7 +2262,7 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('submit', e => { if (e.target.id === 'pform') { e.preventDefault(); submitProfile(e.target); } });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('#aviso-drawer.open')) { toggleDrawer(false); const l = $('.fb-link'); if (l) l.focus(); return; } if (ui.sheet) { closeSheet(); return; } }
+  if (e.key === 'Escape') { if (ui.sheet) { closeSheet(); return; } }
   if (e.key === 'Tab' && ui.sheet) {
     const sh = $('.sheet'); if (!sh) return; const f = $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', sh).filter(x => x.offsetParent !== null);
     if (!f.length) return; const first = f[0], last = f[f.length - 1];
