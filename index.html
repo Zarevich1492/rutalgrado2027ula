@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X+WezdaHNlIFasoYpBctefLW8LAd5luwS7+PVpjN+ko='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
 <meta name="description" content="Guía personal para cerrar el expediente de grado de especialista, marzo 2027. Funciona sin conexión.">
-<meta name="theme-color" content="#F1F3F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090F22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F2E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08112B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -713,6 +715,29 @@ html { scroll-padding-bottom: 96px; }
 .sc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .sc-btns .btn { min-height: 44px; flex: 1 1 8rem; }
 @media (prefers-reduced-motion: reduce) { #stage-card { animation: none; } .sc-ring circle, .sc-ring path { animation: none; stroke-dashoffset: 0; } }
 .sheet .homebtn, .sheet .homebtn span { color: var(--onbtn); }
+
+/* ───────── Antes de comenzar tu ruta ───────── */
+.prep-hero .prep-prog { margin: 14px 0 0; display: grid; gap: 8px; font-size: .9375rem; color: var(--onfield2, var(--ink2)); } .prep-hero .prep-prog b { font-variant-numeric: tabular-nums; }
+.prep-bar { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .22); overflow: hidden; } .prep-bar i { display: block; height: 100%; background: var(--signal); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.prep-card { display: grid; gap: 4px; }
+.psec { border-top: 1px solid var(--line); } .psec:first-of-type { border-top: 0; }
+.psec > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; cursor: pointer; list-style: none; } .psec > summary::-webkit-details-marker { display: none; }
+.psec-t { font-weight: 700; font-size: 1.0625rem; } .psec-s { color: var(--ink3); font-size: .8125rem; font-variant-numeric: tabular-nums; margin-left: auto; }
+.psec > summary::after { content: '+'; font-size: 1.375rem; color: var(--ink3); margin-left: 8px; } .psec[open] > summary::after { content: '\2212'; }
+.prows, .prowl, .pchips { list-style: none; margin: 0; padding: 0; }
+.prow { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); } .prows > .prow:first-child { border-top: 0; }
+.prow-b { min-width: 0; } .prow-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } .prow-h b { font-size: .9375rem; line-height: 1.3; }
+.qty { font: 700 1.375rem/1 var(--f); color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.4ch; }
+.prow-d { color: var(--ink2); font-size: .875rem; line-height: 1.45; margin: 4px 0 0; } .prow-u { color: var(--ink3); font-size: .75rem; letter-spacing: .02em; margin: 4px 0 8px; }
+.prow .btn.sm { min-height: 44px; }
+.pchip { font-size: .6875rem; font-weight: 700; letter-spacing: .03em; padding: 2px 9px; border-radius: 99px; } .pchip.ok { background: var(--sealsoft); color: var(--seal); } .pchip.del { background: var(--surf2); color: var(--ink2); }
+.prow.q { grid-template-columns: 1fr; } .prow.q .tgseg { margin: 10px 0 6px; }
+.pnote { display: flex; gap: 8px; align-items: flex-start; color: var(--ink2); font-size: .8125rem; line-height: 1.45; margin: 8px 0 0; } .pnote.tip { padding: 10px 12px; border-radius: 12px; background: var(--warnsoft); color: var(--ink); display: block; }
+.pchips { display: grid; gap: 8px; margin-top: 4px; } .pchipx { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 14px; font-size: .9375rem; } .pchipx small { display: inline-flex; gap: 4px; align-items: center; color: var(--ok); font-weight: 600; font-size: .75rem; } .pchipx.got { background: var(--surf2); }
+.prep-go { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 18px 0 4px; } .prep-go .btn { width: min(100%, 22rem); }
+@media (prefers-reduced-motion: reduce) { .prep-bar i { transition: none; } }
+
+.btn.danger { border-color: var(--warn); color: var(--warn); margin-top: 4px; } .btn.danger:hover { background: var(--warnsoft); }
 
 </style></head><body>
 <div id="app"></div>
@@ -1439,10 +1464,10 @@ function mapUrls(q) {
 function mapButtons(q) {
   if (!q) return '<p class="muted small">Falta la dirección para abrir el mapa. Anótala en la ficha.</p>';
   const u = mapUrls(q);
-  return `<div class="maprow"><a class="btn pri" href="${u.dir}" target="_blank" rel="noopener">${ic('nav', 18)} Cómo llegar</a>
-  <a class="btn" href="${u.waze}" target="_blank" rel="noopener">Waze</a>
-  <a class="btn" href="${u.see}" target="_blank" rel="noopener">${ic('map', 18)} Ver en mapa</a>
-  <a class="btn" href="${u.osm}" target="_blank" rel="noopener">OpenStreetMap</a></div>`;
+  return `<div class="maprow"><a class="btn pri" href="${u.dir}" target="_blank" rel="noopener noreferrer">${ic('nav', 18)} Cómo llegar</a>
+  <a class="btn" href="${u.waze}" target="_blank" rel="noopener noreferrer">Waze</a>
+  <a class="btn" href="${u.see}" target="_blank" rel="noopener noreferrer">${ic('map', 18)} Ver en mapa</a>
+  <a class="btn" href="${u.osm}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></div>`;
 }
 const srcTag = s => ({ doc: ['Documentado', 'tg-doc'], proy: ['Referencia del proyecto · por confirmar', 'tg-proy'], inv: ['Investigación complementaria · no oficial', 'tg-inv'], pend: ['Pendiente de confirmación', 'tg-pend'], usr: ['Anotado por ti', 'tg-usr'] }[s] || ['', '']);
 const tagHTML = s => { const t = srcTag(s); return `<span class="tag ${t[1]}">${esc(t[0])}</span>`; };
@@ -1555,6 +1580,75 @@ function tegControl() {
 }
 
 /* =====================================================================
+   SEGURIDAD Y PRIVACIDAD · validación de datos, borrado seguro
+   Todo se procesa y guarda solo en este dispositivo. Nada de lo que escribe
+   el graduando se envía a ningún servidor. Cualquier dato que entre desde
+   fuera (respaldo importado o almacenamiento alterado) se reconstruye con
+   una lista cerrada de campos, tipos y longitudes antes de usarse.
+   ===================================================================== */
+const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F￾￿‎‏‪-‮⁦-⁩]/g;
+const cleanStr = (s, max) => typeof s === 'string' ? s.replace(CTRL_RE, '').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+const cleanText = (s, max) => typeof s === 'string' ? s.replace(CTRL_RE, '').slice(0, max) : '';
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const okDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?$/.test(s) && !isNaN(Date.parse(s));
+const KNOWN_ITEM = id => own(ITEM, id);
+const KNOWN_PACK = (() => { const s = {}; Object.keys(ITEM).forEach(k => { s[k] = 1; }); Object.keys(EXTRAS).forEach(v => EXTRAS[v].forEach(x => { s[x.id] = 1; })); return s; })();
+
+function sanitizeProfile(raw) {
+  if (!isObj(raw)) return null;
+  const q = blankProfile();
+  q.created = okDate(raw.created) ? raw.created : q.created;
+  q.title = ['', 'Dr.', 'Dra.'].indexOf(raw.title) >= 0 ? raw.title : '';
+  q.first = cleanStr(raw.first, 60); q.last = cleanStr(raw.last, 60); q.specialty = cleanStr(raw.specialty, 120);
+  q.nat = raw.nat === 'ext' ? 'ext' : 'ven'; q.migra = raw.migra === 'no' ? 'no' : 'si'; q.country = cleanStr(raw.country, 60);
+  q.hosp = typeof raw.hosp === 'string' && own(HOSP, raw.hosp) ? raw.hosp : 'otra';
+  q.hospOther = cleanStr(raw.hospOther, 120); q.estadoOtro = cleanStr(raw.estadoOtro, 60);
+  q.tegExtra = raw.tegExtra === true || raw.tegExtra === 'si' ? 'si' : raw.tegExtra === 'no' ? 'no' : 'pend';
+  q.prepSeen = raw.prepSeen === true;
+  ['v3', 'v4', 'v5'].forEach(f => { q[f] = raw[f] === true; });
+  const keys = o => isObj(o) ? Object.keys(o) : [];
+  q.done = {}; keys(raw.done).forEach(k => { if (KNOWN_ITEM(k)) { const t = isObj(raw.done[k]) && okDate(raw.done[k].t) ? raw.done[k].t : ''; q.done[k] = { t }; } });
+  q.packed = {}; keys(raw.packed).forEach(k => { if (own(KNOWN_PACK, k) && raw.packed[k]) q.packed[k] = true; });
+  q.notes = {}; keys(raw.notes).forEach(k => { if (KNOWN_ITEM(k)) { const v = cleanText(raw.notes[k], 2000); if (v) q.notes[k] = v; } });
+  q.conf = {}; keys(raw.conf).forEach(k => { if (own(CONF, k) && isObj(raw.conf[k])) q.conf[k] = { done: raw.conf[k].done === true, note: cleanText(raw.conf[k].note, 2000) }; });
+  q.custom = (Array.isArray(raw.custom) ? raw.custom : []).slice(0, 50).filter(isObj).map(x => ({ name: cleanStr(x.name, 160), where: cleanStr(x.where, 160), who: cleanStr(x.who, 160), signed: x.signed === true, stamped: x.stamped === true, status: ['pendiente', 'en_tramite', 'obtenida'].indexOf(x.status) >= 0 ? x.status : 'pendiente' }));
+  q.office = {}; keys(raw.office).forEach(k => { if (own(OFFICES, k) && isObj(raw.office[k])) { const o = {}; Object.keys(raw.office[k]).slice(0, 12).forEach(f => { if (/^[A-Za-z]{1,12}$/.test(f)) { const v = cleanText(raw.office[k][f], 400); if (v) o[f] = v; } }); q.office[k] = o; } });
+  q.casa = { name: cleanStr(isObj(raw.casa) ? raw.casa.name : '', 160), contact: cleanStr(isObj(raw.casa) ? raw.casa.contact : '', 160) };
+  q.dates = {}; keys(raw.dates).forEach(k => { if (/^[a-z0-9_]{1,24}$/.test(k) && typeof raw.dates[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.dates[k])) q.dates[k] = raw.dates[k]; });
+  const flags = (src, allowed, fn) => { const o = {}; keys(src).forEach(k => { if (allowed.indexOf(k) >= 0) { const v = fn(src[k]); if (v) o[k] = v; } }); return o; };
+  const stamp = v => isObj(v) ? { t: okDate(v.t) ? v.t : '' } : (v === true ? { t: '' } : null);
+  q.actas = flags(raw.actas, ACTAS.map(x => x.k), stamp); q.tegc = flags(raw.tegc, TEGC.map(x => x.k), stamp);
+  q.plan = flags(raw.plan, ['e1', 'e2'], stamp); q.planp = flags(raw.planp, ['e1', 'e2'], stamp);
+  q.nt = flags(raw.nt, NOTAS.map(x => x.k), v => v === 'ent' ? 'ent' : v === 'res' ? 'res' : null);
+  q.res = flags(raw.res, ['s1_solv_asist', 's1_constancia'], v => v === true ? true : null);
+  q.vchk = flags(raw.vchk, VCHK.map(x => x.k), v => v === true ? true : null);
+  q.pl = {}; PL_FIELDS.forEach(f => { if (isObj(raw.pl) && own(raw.pl, f.k) && typeof raw.pl[f.k] === 'string') q.pl[f.k] = cleanStr(raw.pl[f.k], f.max); });
+  return q;
+}
+/* el almacenamiento local se revalida al abrir: un dato alterado no puede dejar la aplicación inutilizable */
+function sanitizeDBInPlace() {
+  const src = isObj(DB.profiles) ? DB.profiles : {}; const out = {}; let active = DB.active;
+  Object.keys(src).slice(0, 20).forEach(k => { const q = sanitizeProfile(src[k]); if (!q) return; const id = /^[A-Za-z0-9]{4,24}$/.test(k) ? k : uid(); q.id = id; out[id] = q; if (active === k) active = id; });
+  DB.profiles = out; DB.active = typeof active === 'string' && own(out, active) ? active : (Object.keys(out)[0] || null);
+  DB.theme = ['auto', 'light', 'dark'].indexOf(DB.theme) >= 0 ? DB.theme : 'auto';
+  const c = DB.consent; DB.consent = isObj(c) && c.accepted === true && okDate(c.at) ? { accepted: true, at: c.at, v: cleanStr(String(c.v == null ? '' : c.v), 10) } : null;
+}
+/* borrado seguro: perfiles, planillas, fotos y aceptación; no queda nada de la persona en este dispositivo */
+async function wipeAll() {
+  try { if (idb.db) { idb.db.close(); idb.db = null; } } catch (e) { }
+  try { localStorage.removeItem(KEY); } catch (e) { }
+  try { await new Promise(res => { const r = indexedDB.deleteDatabase('migrado-2027-fotos'); r.onsuccess = r.onerror = r.onblocked = () => res(); setTimeout(res, 2000); }); } catch (e) { }
+  DB.profiles = {}; DB.active = null; DB.consent = null; DB.theme = 'auto'; P = null;
+  Object.assign(ui, { sheet: null, welcome: false, prep: false, stop: false, back: null, tab: 'ahora', enter: true });
+  const o = $('#stage-card'); if (o) o.remove(); themeApply(); render(); window.scrollTo(0, 0);
+}
+async function clearPhotos(prefix) {
+  const db = await idb.open(); if (!db) return;
+  return new Promise(res => { try { const tx = db.transaction('f', 'readwrite'); const rq = tx.objectStore('f').openCursor(); rq.onsuccess = () => { const c = rq.result; if (!c) return; if (String(c.key).indexOf(prefix) === 0) c.delete(); c.continue(); }; tx.oncomplete = () => res(); tx.onerror = tx.onabort = () => res(); } catch (e) { res(); } });
+}
+
+/* =====================================================================
    PLANILLAS DE AUTORIZACIÓN DE DIVULGACIÓN · generación personalizada
    Usa la plantilla institucional Word tal como fue proporcionada: solo se
    reemplazan los textos entre corchetes. No se toca formato, logotipos,
@@ -1609,7 +1703,7 @@ function planBlob(vals) {
   let x = PLANTILLA.find(e => e.n === 'word/document.xml').x;
   PL_FIELDS.forEach(f => {
     if (x.indexOf(f.ph) < 0) throw new Error('La plantilla no contiene ' + f.ph);
-    const v = String(vals[f.k] == null ? '' : vals[f.k]).replace(/\s+/g, ' ').trim().slice(0, f.max);
+    const v = String(vals[f.k] == null ? '' : vals[f.k]).replace(CTRL_RE, '').replace(/\s+/g, ' ').trim().slice(0, f.max);
     /* en un título de varias líneas se omite el salto en blanco que la plantilla deja debajo, para que no empuje el pie a otra hoja */
     const tail = f.k === 'tit' && v.length > 110 ? '</w:t><w:br/>' : null;
     if (tail) x = x.split(f.ph + tail).join(f.ph + '</w:t>');
@@ -1736,6 +1830,82 @@ function recvGroup(id) {
   const checks = id === 's1_solv_asist' && got ? `<ul class="its vchk">${VCHK.map(c => { const on = !!(P.vchk && P.vchk[c.k]); return `<li class="it ${on ? 'done' : ''}"><button class="chk ${on ? 'on' : ''}" data-act="vchk" data-id="${c.k}" aria-pressed="${on}" aria-label="${on ? 'Corregir: desmarcar' : 'Comprobar'}: ${esc(c.l)}"><span class="chk-in">${ic('check', 18)}</span></button><div class="it-b"><div class="it-t">${esc(c.l)}</div></div></li>`; }).join('')}</ul>` : '';
   const res = got ? `<button class="acbtn resbtn ${r ? 'on reserva' : ''}" data-act="vres" data-id="${id}" aria-pressed="${r}"><span class="acbtn-c">${r ? ic('check', 16) : ''}</span><span class="acbtn-t">${r ? 'Reservada para Control de Estudios' : 'Reservar para Control de Estudios'}</span><small>${r ? 'Lista para la Etapa 2' : 'Se entrega en la Etapa 2'}</small></button>` : '';
   return `<div class="rgrp"><ul class="its">${itemRow(it, 'reg')}</ul>${checks}${res}</div>`;
+}
+
+/* =====================================================================
+   ANTES DE COMENZAR TU RUTA · preparación anticipada (no es una etapa)
+   Cada casilla es un único requisito real y se enlaza con la etapa donde se
+   usa: lo preparado aparece como «ya en tu carpeta» cuando toque. No suma
+   al porcentaje por sí mismo y no es obligatorio para iniciar.
+   ===================================================================== */
+const itemsOn = ids => ids.map(id => ITEM[id]).filter(it => it && status(it, P) === 'on');
+const packedAll = ids => { const its = itemsOn(ids); return its.length > 0 && its.every(it => !!(P.packed[it.id] || P.done[it.id])); };
+function packSet(ids, v) { itemsOn(ids).forEach(it => { if (v) P.packed[it.id] = true; else delete P.packed[it.id]; }); }
+const TEG_PREP = ['tesis', 'empaste', 'letras'];
+const PREP = [
+  { k: 'teg', g: 'mine', q: '1', t: 'Tesis definitiva empastada', d: 'Empaste duro azul marino, letras doradas y el acta veredicto original incorporada.', use: 'Etapa 3 · Biblioteca Central', item: 'b3_teg',
+    on: () => TEG_PREP.every(k => subOn(P, 't', k)), set: v => { TEG_PREP.forEach(k => setSub(P, 't', k, v)); syncDerived(P); } },
+  { k: 'cd', g: 'mine', q: '1', t: 'Disco compacto grabado e identificado', d: 'Tesis digital definitiva y foto o escaneo nítido del acta, con firmas de los jurados y sello del postgrado.', use: 'Etapa 3 · Biblioteca Central', item: 'b3_cd',
+    on: () => packedAll(['b3_cd']), set: v => packSet(['b3_cd'], v) },
+  { k: 'plan', g: 'mine', q: '2', t: 'Planillas de autorización de divulgación', d: 'Completadas, impresas y firmadas por ti.', use: 'Etapa 3 · Biblioteca Central', item: 'b3_aut', gen: true,
+    on: () => !!(P.planp && P.planp.e1 && P.planp.e2), set: v => { P.planp = P.planp || {}; ['e1', 'e2'].forEach(k => { if (v) { if (!P.planp[k]) P.planp[k] = { t: new Date().toISOString() }; } else { delete P.planp[k]; if (P.plan && P.plan[k]) { delete P.plan[k]; } } }); syncDerived(P); } },
+  { k: 'hojas', g: 'mine', q: '30', t: 'Hojas blancas tamaño carta', d: 'Se consignan junto con el expediente.', use: 'Etapa 4 · Coordinación General', item: 'c_hojas',
+    on: () => packedAll(['c_hojas']), set: v => packSet(['c_hojas'], v) },
+  { k: 'ced', g: 'mine', q: '3', t: 'Fotocopias de la cédula de identidad', d: 'Centradas en hoja tamaño carta.', use: 'Coordinación General: 2 · Retiro del pergamino: 1', item: 'c_ced', nat: true,
+    on: () => packedAll(['c_ced']), set: v => packSet(['c_ced'], v) },
+  { k: 'xctl', g: 'ext', q: '1 + 1 + 1', t: 'Control de Estudios', d: 'Cédula de extranjero, pasaporte y visa estudiantil vigentes (una copia de cada uno).', use: 'Etapa 2 · Control de Estudios', ids: ['s2_ext_ced', 's2_ext_pas', 's2_ext_visa'],
+    on: () => packedAll(['s2_ext_ced', 's2_ext_pas', 's2_ext_visa']), set: v => packSet(['s2_ext_ced', 's2_ext_pas', 's2_ext_visa'], v) },
+  { k: 'xcg', g: 'ext', q: '2 + 2 + 2', t: 'Coordinación General', d: 'Dos copias de la cédula, dos del pasaporte y dos de la visa estudiantil vigente.', use: 'Etapa 4 · Coordinación General', ids: ['c_ced', 'c_ext_pas', 'c_ext_visa'],
+    on: () => packedAll(['c_ced', 'c_ext_pas', 'c_ext_visa']), set: v => packSet(['c_ced', 'c_ext_pas', 'c_ext_visa'], v) },
+  { k: 'xapo', g: 'ext', q: '1', t: 'Documentos de pregrado apostillados', d: 'Solo si todavía no reposan en el expediente institucional.', use: 'Etapa 4 · Coordinación General', ids: ['c_ext_apost'],
+    on: () => packedAll(['c_ext_apost']), set: v => packSet(['c_ext_apost'], v) }
+];
+const SEC_DOCS = [
+  { id: 's1_actas', q: '10', t: 'Actas veredicto originales' }, { id: 's1_notas', q: '6', t: 'Ejemplares de notas definitivas originales' },
+  { id: 's1_solv_asist', q: '1', t: 'Solvencia asistencial original' }, { id: 's1_constancia', q: '1', t: 'Constancia de culminación de estudios' }
+];
+function prepVisible(x) { if (x.g === 'ext') return P.nat === 'ext' && (!x.ids || itemsOn(x.ids).length > 0); if (x.nat) return P.nat !== 'ext'; return true; }
+function togglePrep(k) { const x = PREP.find(z => z.k === k); if (!x) return; const before = sealedSet(calc(P)); x.set(!x.on()); stampFrom(before); saveDB(); }
+function prepRow(x) {
+  const on = x.on(); const it = x.item ? ITEM[x.item] : null; const delivered = it && P.done[it.id];
+  const chip = delivered ? '<span class="pchip del">Entregado</span>' : on ? '<span class="pchip ok">Preparado</span>' : '';
+  return `<li class="prow ${on ? 'done' : ''}"><button class="chk ${on ? 'on' : ''}" data-act="prep" data-id="${x.k}" aria-pressed="${on}" aria-label="${on ? 'Corregir: desmarcar' : 'Marcar como preparado'}: ${esc(x.t)}"><span class="chk-in">${ic('check', 18)}</span></button>
+    <div class="prow-b"><div class="prow-h"><span class="qty" aria-label="Cantidad: ${esc(x.q)}">${esc(x.q)}</span><b>${esc(x.t)}</b>${chip}</div><p class="prow-d">${esc(x.d)}</p><p class="prow-u">${esc(x.use)}</p>
+      ${x.gen ? `<button class="btn sm" data-act="open-visit" data-id="bib_cen">${ic('doc', 16)} Completar y descargar mis planillas</button>` : ''}</div></li>`;
+}
+function prepExtraQ() {
+  const v = P.tegExtra || 'pend'; const q = { si: 'Sí', no: 'No', pend: 'Pendiente de confirmar' };
+  const ex = ITEM.s1_teg_extra; const exOn = !!P.done.s1_teg_extra;
+  return `<li class="prow q"><div class="prow-b"><p class="tgq-l" id="pq-l">¿Tu postgrado exige un ejemplar empastado adicional?</p>
+    <div class="seg tgseg" role="radiogroup" aria-labelledby="pq-l">${['si', 'no', 'pend'].map(o => `<button role="radio" aria-checked="${v === o}" class="${v === o ? 'on' : ''}" data-act="teg-extra" data-id="${o}">${q[o]}</button>`).join('')}</div>
+    ${v === 'si' ? `<ul class="prowl"><li class="prow ${exOn ? 'done' : ''}"><button class="chk ${exOn ? 'on' : ''}" data-act="toggle" data-id="s1_teg_extra" aria-pressed="${exOn}" aria-label="${exOn ? 'Corregir: desmarcar' : 'Marcar como listo'}: ejemplar empastado adicional"><span class="chk-in">${ic('check', 18)}</span></button><div class="prow-b"><div class="prow-h"><span class="qty">1</span><b>Ejemplar empastado adicional</b>${exOn ? '<span class="pchip ok">Preparado</span>' : ''}</div></div></li></ul>` : ''}
+    ${v === 'pend' ? `<p class="tgnote">No suma a tu avance mientras no lo confirmes. ${flagBtn(['teg-extra'])}</p>` : ''}</div></li>`;
+}
+function prepSection(id, title, sub, body, open) {
+  return `<details class="psec" data-psec="${id}" ${(ui.psec[id] != null ? ui.psec[id] : open) ? 'open' : ''}><summary><span class="psec-t">${esc(title)}</span><span class="psec-s">${sub}</span></summary><div class="psec-b">${body}</div></details>`;
+}
+function renderPrep() {
+  const root = $('#app'); root.className = 'onb-root'; const sr = $('#sheet-root');
+  const mine = PREP.filter(x => x.g === 'mine' && prepVisible(x)); const ext = PREP.filter(x => x.g === 'ext' && prepVisible(x));
+  const all = mine.concat(ext); const n = all.filter(x => x.on()).length;
+  const first = ui.prep === 'first';
+  const extBody = ext.length ? `<ul class="prows">${ext.map(prepRow).join('')}</ul>
+    <p class="pnote">${ic('flag', 14)} El formato menciona además 3 copias de la cédula de extranjero o de la visa vigente, y no aclara si son adicionales a las anteriores. ${flagBtn(['copias-extranjeros'])}</p>
+    <p class="pnote">Para retirar el pergamino se pide otra copia de la cédula.</p>
+    <p class="pnote tip"><b>Recomendación (no es una cantidad oficial):</b> lleva 6 copias de cada documento de identidad que tengas, para no regresar a sacar más.</p>` : '';
+  const secBody = `<ul class="pchips">${SEC_DOCS.map(d => { const got = !!P.done[d.id]; return `<li class="pchipx ${got ? 'got' : ''}"><span class="qty">${d.q}</span><span>${esc(d.t)}</span>${got ? `<small>${ic('check', 12)} Recibido</small>` : ''}</li>`; }).join('')}</ul>
+    <p class="pnote">Los recibes en la Secretaría de tu postgrado, en la Etapa 1. No hace falta tenerlos para empezar.</p>`;
+  root.innerHTML = `<main class="onb prep"><div class="onb-in"><div class="onb-hero prep-hero">
+      <p class="onb-k">${first ? 'Un paso antes de empezar' : 'Preparación'}</p><h1 class="onb-t">Antes de comenzar tu ruta</h1>
+      <p class="onb-l">Qué conviene tener listo antes de salir, para no hacer viajes de más. Nada de esto es obligatorio para empezar.</p>
+      <p class="prep-prog" role="status" aria-live="polite"><b>${n}</b> de ${all.length} preparados<span class="prep-bar" aria-hidden="true"><i style="width:${all.length ? Math.round(100 * n / all.length) : 0}%"></i></span></p></div>
+    <div class="onb-card prep-card">
+      ${prepSection('mine', 'Lo que preparas tú', `${mine.filter(x => x.on()).length} de ${mine.length}`, `<ul class="prows">${mine.map(prepRow).join('')}${prepExtraQ()}</ul>`, true)}
+      ${ext.length ? prepSection('ext', 'Si eres extranjero', `${ext.filter(x => x.on()).length} de ${ext.length}`, extBody, true) : ''}
+      ${prepSection('sec', 'Lo que recibirás en Secretaría', '4 documentos', secBody, false)}
+      <div class="prep-go"><button class="btn pri big" data-act="prep-go">${first ? 'Iniciar mi ruta' : 'Volver a mi ruta'} ${ic('arrow', 18)}</button><p class="muted small">Puedes volver a esta lista desde el menú cuando quieras.</p></div>
+    </div>${endNote()}</div></main>`;
+  document.body.dataset.tab = 'onb'; if (sr && !ui.sheet) sr.innerHTML = ''; renderSheet(true); tuneInputs();
 }
 
 /* =====================================================================
@@ -1999,7 +2169,7 @@ async function copyPM(k, btn) {
    ===================================================================== */
 
 /* ───────── estado de interfaz ───────── */
-const ui = { tab: 'ahora', sheet: null, mode: null, just: null, enter: true, prevPct: 0, openStage: null, openLed: {}, grpOpen: {}, nextId: null, welcome: false, stop: false, back: null, stamp: null, _ret: null };
+const ui = { tab: 'ahora', sheet: null, mode: null, just: null, enter: true, prevPct: 0, openStage: null, openLed: {}, grpOpen: {}, nextId: null, welcome: false, stop: false, back: null, prep: false, psec: {}, stamp: null, _ret: null };
 function themeApply() {
   const r = document.documentElement;
   if (DB.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', DB.theme);
@@ -2041,8 +2211,8 @@ const srcLine = it => `<p class="srcline">Fuente: ${(it.r || []).map(k => esc(SR
 function mapBar(q) {
   if (!q) return '<p class="muted small">Falta la dirección para abrir el mapa. Anótala en la ficha.</p>';
   const u = mapUrls(q);
-  return `<div class="mapbar"><a class="btn pri" href="${u.dir}" target="_blank" rel="noopener">${ic('nav', 18)} Cómo llegar</a>
-  <span class="mapalt"><a href="${u.waze}" target="_blank" rel="noopener">Waze</a><a href="${u.see}" target="_blank" rel="noopener">Mapa</a><a href="${u.osm}" target="_blank" rel="noopener">OpenStreetMap</a></span></div>`;
+  return `<div class="mapbar"><a class="btn pri" href="${u.dir}" target="_blank" rel="noopener noreferrer">${ic('nav', 18)} Cómo llegar</a>
+  <span class="mapalt"><a href="${u.waze}" target="_blank" rel="noopener noreferrer">Waze</a><a href="${u.see}" target="_blank" rel="noopener noreferrer">Mapa</a><a href="${u.osm}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></div>`;
 }
 function placeOf(v) {
   if (v.off) { const cl = clusterInfo(officeCluster(v.off, P), P); return { name: cl.n, q: cl.q, cl: officeCluster(v.off, P), tag: cl.tag }; }
@@ -2082,7 +2252,7 @@ function itemRow(it, mode) {
     ctl = `<button class="chk ${done ? 'on' : ''} ${ui.just === it.id ? 'just' : ''}" data-act="toggle" data-id="${it.id}" aria-pressed="${done}" ${locked ? 'disabled' : ''} aria-label="${lbl}: ${esc(it.t)}"><span class="chk-in">${ic('check', 18)}</span></button>`;
   }
   const hasForm = /original|copia/i.test(it.q);
-  const bits = [it.q, !hasForm && it.f === 'o' ? 'original' : !hasForm && it.f === 'c' ? 'copia' : '', st === 'maybe' ? 'no suma al avance' : '', done && P.done[it.id].t ? fmtDate(P.done[it.id].t) : '', DERIVED[it.id] && !done ? subsOn(it.id, P) + ' de ' + DERIVED[it.id].keys.length + ' ' + (DERIVED[it.id].lbl || 'verificadas') : '', !done && RES_TO[it.id] && P.res && P.res[RES_TO[it.id]] ? 'reservada desde la Etapa 1' : '', !done && it.id === 'p_dec_ent' ? (P.actas && P.actas.dec ? 'acta reservada: lista' : 'falta reservar el acta en la Etapa 1') : ''].filter(Boolean).join(' · ');
+  const bits = [it.q, !hasForm && it.f === 'o' ? 'original' : !hasForm && it.f === 'c' ? 'copia' : '', st === 'maybe' ? 'no suma al avance' : '', done && P.done[it.id].t ? fmtDate(P.done[it.id].t) : '', DERIVED[it.id] && !done ? subsOn(it.id, P) + ' de ' + DERIVED[it.id].keys.length + ' ' + (DERIVED[it.id].lbl || 'verificadas') : '', !done && RES_TO[it.id] && P.res && P.res[RES_TO[it.id]] ? 'reservada desde la Etapa 1' : '', !done && P.packed[it.id] && it.k !== 'recibir' ? 'ya en tu carpeta' : '', !done && it.id === 'p_dec_ent' ? (P.actas && P.actas.dec ? 'acta reservada: lista' : 'falta reservar el acta en la Etapa 1') : ''].filter(Boolean).join(' · ');
   const lockMsg = locked ? `<p class="lockmsg">${ic('lock', 14)} Primero: ${bl.slice(0, 2).map(id => `<button class="linklike" data-act="open-visit" data-id="${ITEM[id].v}">${esc(ITEM[id].t)}</button>`).join(', ')}</p>` : '';
   const w = !done && it.w && it.w[0] ? `<p class="warnline">${ic('warn', 14)} ${esc(it.w[0])}</p>` : '';
   const isNext = !done && it.id === ui.nextId;
@@ -2122,7 +2292,7 @@ function nextField(c) {
     <p class="fld-line">${ic('pin', 16)}<span>${esc(pl.name)}</span></p>
     ${who ? `<p class="fld-line">${ic('user', 16)}<span>Con ${esc(who)}</span></p>` : ''}
     ${hrs ? `<p class="fld-warn">${ic('clock', 15)} ${esc(hrs)}</p>` : ''}
-    <div class="fld-act"><button class="btn signal" data-act="open-visit" data-id="${it.v}">Preparar visita</button>${pl.q ? `<a class="fld-link" href="${mapUrls(pl.q).dir}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}</div>
+    <div class="fld-act"><button class="btn signal" data-act="open-visit" data-id="${it.v}">Preparar visita</button>${pl.q ? `<a class="fld-link" href="${mapUrls(pl.q).dir}" target="_blank" rel="noopener noreferrer">Cómo llegar</a>` : ''}</div>
     ${carry.length ? `<h3 class="fld-h3">Lleva</h3><ul class="fld-l">${li(carry)}</ul>` : ''}
     ${recv.length ? `<p class="fld-p"><b>Recibes:</b> ${short(recv, 2)}</p>` : ''}
     ${todo.length ? `<p class="fld-p"><b>Haces:</b> ${short(todo, 2)}</p>` : ''}
@@ -2361,6 +2531,7 @@ function sheetMenu() {
   const row = (id, i, t, s, badge) => `<li><button class="mrow" data-act="open-sheet" data-id="${id}">${ic(i, 20)}<span class="mrow-t"><b>${t}</b><small>${s}</small></span>${badge ? `<span class="badge">${badge}</span>` : ''}${ic('chev', 16)}</button></li>`;
   return { title: 'Menú', sub: esc(fullName(P)), body: `<ul class="plain mrows">
     ${row('confirms', 'flag', 'Por confirmar', 'Diferencias entre documentos y datos que faltan', c.openConf.length)}
+    ${row('prep', 'docs', 'Antes de comenzar tu ruta', 'Qué preparar antes de salir', 0)}
     ${row('comunidad', 'heart', 'Construyendo comunidad', 'Que el conocimiento siga circulando', 0)}
     ${row('aviso', 'docs', 'Descargo de responsabilidad', 'Texto completo y registro de tu aceptación', 0)}
     ${row('metodo', 'info', 'Cómo se calcula tu avance', `${c.done} de ${c.total} requisitos`, 0)}
@@ -2412,6 +2583,7 @@ function render(opts) {
   opts = opts || {}; const root = $('#app');
   if (!consentOK()) { ui.sheet = null; const sr = $('#sheet-root'); if (sr) sr.innerHTML = ''; renderWelcome(); return; }
   if (!P) { renderOnboarding(); return; }
+  if (ui.prep) { C = calc(P); renderPrep(); return; }
   if (ui.welcome) { C = calc(P); const sr = $('#sheet-root'); if (sr) sr.innerHTML = ''; renderWelcome(true); return; }
   C = calc(P); const sc = window.scrollY;
   root.className = 'shell';
@@ -2500,7 +2672,10 @@ function sheetBackup() {
     <label class="btn" for="imp-f">${ic('up', 18)} Elegir archivo de respaldo</label><input class="sr" type="file" id="imp-f" accept=".json,application/json" data-act="import-file">
     <label class="lbl" for="imp-t">O pega el código aquí</label><textarea class="inp" id="imp-t" rows="3" placeholder="Pega el código de respaldo"></textarea>
     <button class="btn" data-act="import-text">Recuperar desde el código</button>
-    <p class="muted small" id="imp-msg" role="status"></p>` };
+    <p class="muted small" id="imp-msg" role="status"></p>
+    <h3 class="mini">Privacidad y borrado</h3>
+    <p class="small">Todo lo que escribes se guarda solo en este dispositivo y no se envía a ningún servidor. Las planillas se generan aquí mismo, sin conexión.</p>
+    <button class="btn danger" data-act="wipe-all">Eliminar todos mis datos de este dispositivo</button>` };
 }
 function sheetAbout() {
   return { title: 'Acerca de esta aplicación',
@@ -2584,7 +2759,7 @@ function closeSheet() {
 }
 async function hydratePhotos() {
   const box = $('[data-photo]'); if (!box) return;
-  const oid = box.dataset.photo; const v = await idb.get(P.id + ':' + oid);
+  const oid = box.dataset.photo; let v = await idb.get(P.id + ':' + oid); if (typeof v !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)) v = null;
   const holder = $('.photo-i', box); if (!holder) return;
   holder.innerHTML = v ? `<img loading="lazy" decoding="async" width="900" height="600" src="${v}" alt="Foto tomada por ti de ${esc(OFFICES[oid].n)}"><p class="muted small">Foto tomada por ti · <button class="linklike" data-act="photo-del" data-id="${oid}">Quitar</button></p>` : '';
 }
@@ -2630,9 +2805,10 @@ function importData(txt) {
   const msg = $('#imp-msg');
   try {
     const d = JSON.parse(txt);
+    if (String(txt).length > 1500000) throw new Error('tamaño');
     if (!d || d.app !== 'mi-ruta-hacia-el-grado' || !d.profile || typeof d.profile !== 'object') throw new Error('formato');
-    const p = Object.assign(blankProfile(), d.profile); p.id = uid();
-    migrateProfile(p); p.casa = p.casa || { name: '', contact: '' };
+    const p = sanitizeProfile(d.profile); if (!p || !p.first || !p.last) throw new Error('formato'); p.id = uid();
+    migrateProfile(p);
     DB.profiles[p.id] = p; setActive(p.id); ui.tab = 'ahora'; ui.enter = true; ui.sheet = null; render(); toast('Avance recuperado: ' + fullName(p));
   } catch (e) { if (msg) msg.textContent = 'No se pudo leer el respaldo. Revisa que sea el archivo o el código completo.'; }
 }
@@ -2655,7 +2831,7 @@ function submitProfile(form) {
   if (miss.length) { err.hidden = false; err.textContent = 'Falta ' + miss.join(', ') + '.'; const first = !v.first ? '#pf-first' : !v.last ? '#pf-last' : !v.specialty ? '#pf-spec' : (v.nat === 'ext' && !v.country) ? '#pf-country' : !v.hosp ? '#pf-hosp' : '#pf-ho'; const fe = $(first); if (fe) fe.focus(); return; }
   if (v.nat !== 'ext') { v.country = ''; v.migra = 'si'; }
   if (form.dataset.mode === 'edit') { Object.assign(P, v); saveDB(); closeSheet(); render({ keepScroll: true }); toast('Perfil actualizado'); }
-  else { const p = blankProfile(v); DB.profiles[p.id] = p; setActive(p.id); ui.tab = 'ahora'; ui.enter = true; ui.prevPct = 0; render(); window.scrollTo(0, 0); }
+  else { const p = blankProfile(v); DB.profiles[p.id] = p; setActive(p.id); ui.tab = 'ahora'; ui.enter = true; ui.prevPct = 0; ui.prep = 'first'; render(); window.scrollTo(0, 0); }
 }
 
 document.addEventListener('click', async e => {
@@ -2689,7 +2865,9 @@ document.addEventListener('click', async e => {
     case 'open-office': openSheet('office', id); break;
     case 'open-cluster': openSheet('cluster', id); break;
     case 'open-conf': openSheet('confirms', null, { focus: id }); break;
-    case 'open-sheet': if (id === 'print') { window.print(); } else if (id === 'comunidad') { ui.sheet = null; ui.stop = true; ui.tab = 'recorrido'; ui.enter = true; render(); window.scrollTo(0, 0); } else openSheet(id, null); break;
+    case 'prep': togglePrep(id); render({ keepScroll: true }); break;
+    case 'prep-go': ui.prep = false; P.prepSeen = true; saveDB(); ui.tab = ui.prep === false && ui.tab ? ui.tab : 'ahora'; ui.enter = true; render(); window.scrollTo(0, 0); break;
+    case 'open-sheet': if (id === 'prep') { ui.sheet = null; ui.prep = 'again'; render(); window.scrollTo(0, 0); } else if (id === 'print') { window.print(); } else if (id === 'comunidad') { ui.sheet = null; ui.stop = true; ui.tab = 'recorrido'; ui.enter = true; render(); window.scrollTo(0, 0); } else openSheet(id, null); break;
     case 'toggle': toggleItem(id); render({ keepScroll: true }); nextIntoView(); break;
     case 'nota-res': toggleNotaRes(id); render({ keepScroll: true }); break;
     case 'nota-ent': toggleNotaEnt(id); render({ keepScroll: true }); nextIntoView(); break;
@@ -2712,9 +2890,10 @@ document.addEventListener('click', async e => {
     case 'back-profiles': { const ids = Object.keys(DB.profiles); setActive(DB.active && DB.profiles[DB.active] ? DB.active : ids[0]); ui.enter = true; render(); break; }
     case 'del-profile': {
       if (el.dataset.arm !== '1') { el.dataset.arm = '1'; el.textContent = '¿Seguro? Pulsa otra vez'; setTimeout(() => { el.dataset.arm = ''; }, 3500); break; }
-      delete DB.profiles[id]; const rest = Object.keys(DB.profiles);
+      delete DB.profiles[id]; clearPhotos(id + ':'); const rest = Object.keys(DB.profiles);
       if (id === P.id) { if (rest.length) setActive(rest[0]); else { DB.active = null; P = null; saveDB(); ui.sheet = null; render(); break; } }
       saveDB(); render({ keepScroll: true }); break; }
+    case 'wipe-all': { if (el.dataset.arm !== '1') { el.dataset.arm = '1'; el.textContent = '¿Seguro? Se borra todo y no se puede deshacer. Pulsa otra vez'; setTimeout(() => { el.dataset.arm = ''; el.textContent = 'Eliminar todos mis datos de este dispositivo'; }, 5000); break; } await wipeAll(); toast('Todos tus datos se eliminaron de este dispositivo'); break; }
     case 'theme': DB.theme = id; saveDB(); themeApply(); renderSheet(true); break;
     case 'export': { const blob = new Blob([exportData()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mi-ruta-' + (P.first + '-' + P.last).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json'; document.body.appendChild(a); a.click(); a.remove(); toast('Respaldo generado. Si no se descargó, usa «Copiar código».'); break; }
     case 'export-copy': toast(await copyText(exportData()) ? 'Código copiado' : 'No se pudo copiar'); break;
@@ -2740,7 +2919,7 @@ document.addEventListener('change', async e => {
   if (el.dataset.bind) bindChange(e);
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.pl || !P || !consentOK()) return; P.pl = P.pl || {}; P.pl[el.dataset.pl] = el.value; saveDB(); });
-document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.keep === 'plan') ui.openLed.plan = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
+document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.keep === 'plan') ui.openLed.plan = el.open; if (el.dataset.psec) ui.psec[el.dataset.psec] = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
 document.addEventListener('submit', e => { if (e.target.id === 'pform') { e.preventDefault(); submitProfile(e.target); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (ui.sheet) { closeSheet(); return; } }
@@ -2756,7 +2935,7 @@ const HASH = { ahora: 'ahora', recorrido: 'recorrido', docs: 'documentos', lugar
 const UNHASH = { ahora: 'ahora', recorrido: 'recorrido', documentos: 'docs', lugares: 'lugares' };
 window.addEventListener('hashchange', () => { const t = UNHASH[location.hash.slice(1)]; if (t && P && t !== ui.tab) { ui.tab = t; ui.enter = true; ui.sheet = null; render(); } });
 function boot() {
-  loadDB(); themeApply();
+  loadDB(); sanitizeDBInPlace(); themeApply();
   Object.keys(DB.profiles).forEach(id => migrateProfile(DB.profiles[id])); saveDB();
   if (DB.active && DB.profiles[DB.active]) P = DB.profiles[DB.active]; else { const ids = Object.keys(DB.profiles); if (ids.length) { setActive(ids[0]); } }
   if (P) { P.done = P.done || {}; P.packed = P.packed || {}; P.notes = P.notes || {}; P.conf = P.conf || {}; P.custom = P.custom || []; P.office = P.office || {}; P.casa = P.casa || {}; P.dates = P.dates || {}; }

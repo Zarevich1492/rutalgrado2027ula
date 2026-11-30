@@ -5,8 +5,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F1F3F8",
-  "theme_color": "#0E2A6B",
+  "background_color": "#F6F2E9",
+  "theme_color": "#0A1A3F",
   "description": "Guía personal para cerrar el expediente de grado de especialista, marzo 2027.",
   "icons": [
     {
