@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fw90QogxRw0zeqoNz25Ntfzt954hcbAuaQOiHPQqPKk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A4fSq2UvL4ZWdUGrWL8w+61w0/DGi3yK4XCNbCcxQ7M='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -880,6 +880,12 @@ html { scroll-padding-bottom: 96px; }
 .it.nextup { box-shadow: none; padding-left: 0; animation: none; background: transparent; } .stopc-t b { font-size: 1.1875rem; }
 .stopc .it { padding-inline: 0; }
 
+/* ───────── Recorrido: un solo porcentaje, el de la etapa actual ───────── */
+.stamps { display: none; } .gate:not(.cur) .gate-p { display: none; } .gate-p { font-weight: 600; color: var(--ink2); }
+.gate-note { background: none; padding: 0; color: var(--ink3); font-size: .8125rem; margin: 0 0 8px; }
+.pre { border: 0; background: transparent; box-shadow: none; padding: 8px 2px; }
+.gate-body .textbtn { min-height: 44px; margin-top: 4px; }
+
 </style></head><body>
 <div id="app"></div>
 <div id="sheet-root"></div>
@@ -1164,7 +1170,7 @@ const OFFICES = {
     ['Responsable', null, 'pend'], ['Piso y oficina', null, 'pend'], ['Horario', null, 'pend'], ['Contacto', null, 'pend']
   ] },
   control: { n: 'Control de Estudios de la División de Estudios de Postgrado', cl: 'hosp', f: [
-    ['Dirección', 'Edificio Administrativo del Instituto Autónomo Hospital Universitario de Los Andes, segundo piso, avenida 16 de Septiembre, sector Campo de Oro', 'proy'],
+    ['Dirección', 'En la sede universitaria de postgrados, próxima al Instituto Autónomo Hospital Universitario de Los Andes. La dirección exacta está por confirmar.', 'pend'],
     ['Observación', 'Esta ubicación aparece en instructivos públicos de ingreso al postgrado. Falta confirmar que sigue vigente para el cierre de expedientes.', 'pend'],
     ['Horario', null, 'pend'], ['Contacto', null, 'pend']
   ] },
@@ -2518,6 +2524,7 @@ function mapBar(q) {
   return mapAction(q);
 }
 function placeOf(v) {
+  if (v.id === 'control') { const cl = clusterInfo('hosp', P); return { name: 'Sede universitaria de postgrados, próxima al Instituto Autónomo Hospital Universitario de Los Andes (dirección por confirmar)', q: cl.q, cl: 'hosp', tag: 'pend' }; }
   if (v.off) { const cl = clusterInfo(officeCluster(v.off, P), P); return { name: cl.n, q: cl.q, cl: officeCluster(v.off, P), tag: cl.tag }; }
   return { name: v.free || '', q: '', cl: null };
 }
@@ -2649,7 +2656,7 @@ function viewRecorrido(c) {
     if (ready.length > 1) notes.push('Puedes hacer estas paradas en cualquier orden.');
     return `<li class="gate ${s.sealed ? 'sealed' : ''} ${cur ? 'cur' : ''}"><button class="gate-b" data-act="toggle-stage" data-id="${n}" aria-expanded="${isOpen}" aria-controls="g${n}">
       <span class="gnum">${s.sealed ? ic('check', 18) : n}</span><span class="gate-m"><span class="gate-t">${esc(STAGES[n].name)}</span><span class="gate-s">${stagePhrase(c, n)}</span></span><span class="gate-p">${s.pct} %</span><span class="gate-c ${isOpen ? 'open' : ''}">${ic('chev', 18)}</span></button>
-      <div class="gate-body" id="g${n}" ${isOpen ? '' : 'hidden'}><p class="gate-sub">${esc(STAGES[n].sub)}</p>${notes.map(t => `<p class="gate-note">${t}</p>`).join('')}<ul class="stops">${stops}</ul></div></li>${n === 3 ? paradaCard() : ''}`;
+      <div class="gate-body" id="g${n}" ${isOpen ? '' : 'hidden'}><p class="gate-sub">${esc(STAGES[n].sub)}</p>${notes.map(t => `<p class="gate-note">${t}</p>`).join('')}<ul class="stops">${stops}</ul>${n !== c.curStage ? `<button class="textbtn" data-act="sc-review" data-id="${n}">Abrir esta etapa en Mi ruta</button>` : ''}</div></li>${n === 3 ? paradaCard() : ''}`;
   }).join('');
   const floats = VISITS.filter(v => v.float).map(v => visitInfo(v.id, P, c)).filter(x => !x.hidden);
   return `<h1 class="pg">Recorrido</h1><p class="lead">Seis etapas, en este orden. Toca una para ver sus paradas.</p>
@@ -2657,6 +2664,7 @@ function viewRecorrido(c) {
   <button class="pre" data-act="open-visit" data-id="interna"><span>Previo, por confirmar</span><small>Solvencias internas del hospital${P.custom.length ? ' · ' + P.custom.filter(x => x.status === 'obtenida').length + ' de ' + P.custom.length : ''}</small>${ic('chev', 16)}</button>
   <ol class="gates">${gates}</ol>
   ${floats.length ? `<div class="floaters"><h2>Entregas sin fecha fijada</h2><p class="muted small">No suman al avance.</p><ul class="plain">${floats.map(vi => `<li><button class="linklike" data-act="open-visit" data-id="${vi.v.id}">${esc(vi.v.t)}</button></li>`).join('')}</ul></div>` : ''}
+  <div class="linksrow"><button class="textbtn" data-act="open-sheet" data-id="metodo">Cómo se calcula tu avance</button></div>
   <details class="hitos"><summary>Hitos alcanzados: ${got} de ${h.length}</summary><ul class="hl">${h.map(x => `<li class="${x.ok ? 'ok' : ''}"><span class="hl-s">${x.ok ? ic('check', 13) : ''}</span>${esc(x.t)}</li>`).join('')}</ul></details>`;
 }
 
