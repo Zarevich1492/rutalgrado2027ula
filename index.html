@@ -79,9 +79,14 @@ ul, ol { margin: 0; padding: 0; } .plain { list-style: none; }
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--bg); }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; display: flex; align-items: center; gap: 12px; padding-block: 10px; background: var(--bg); }
+.homebtn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 12px; border: 2px solid var(--btn); border-radius: 999px; background: var(--btn); color: var(--onbtn); font-weight: 700; font-size: .9375rem; flex: none; }
+.homebtn:hover { filter: brightness(1.12); }
+.sheet-t { flex: 1; min-width: 0; } .sheet-btns { display: flex; gap: 8px; align-items: center; flex: none; }
+.homebtn.mini { min-height: 44px; padding: 0 14px 0 10px; font-size: .875rem; gap: 6px; }
+.homebtn.here { background: transparent; color: var(--ink); }
 .av { width: 40px; height: 40px; border-radius: 50%; background: var(--field); color: var(--onfield); display: grid; place-items: center; font-weight: 700; font-size: .875rem; flex: none; }
 .top-n { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
-.top-n b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-n b { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; }
 .top-n small { color: var(--ink3); font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pctbtn { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px; min-height: 44px; border-radius: 22px; }
 .pring { display: grid; } .pnum { font-weight: 700; font-variant-numeric: tabular-nums; font-size: .9375rem; }
@@ -1091,6 +1096,7 @@ Object.assign(IC, {
   scroll: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3"/><path d="M9 9h7M9 13h7"/>',
   scale: '<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
   chev: '<path d="M9 6l6 6-6 6"/>',
   hourglass: '<path d="M7 4h10M7 20h10M8 4c0 4 3 5 4 8-1 3-4 4-4 8M16 4c0 4-3 5-4 8 1 3 4 4 4 8"/>'
 });
@@ -1433,7 +1439,7 @@ function sheetContent() {
 }
 
 /* ───────── marco y render ───────── */
-const TABS = [['ahora', 'route', 'Ahora'], ['recorrido', 'map', 'Recorrido'], ['docs', 'docs', 'Documentos'], ['lugares', 'pin', 'Lugares']];
+const TABS = [['ahora', 'home', 'Inicio'], ['recorrido', 'map', 'Recorrido'], ['docs', 'docs', 'Documentos'], ['lugares', 'pin', 'Lugares']];
 function ringHTML(pct, size) {
   const R = 15, L = 2 * Math.PI * R; const from = L * (1 - ui.prevPct / 100), to = L * (1 - pct / 100);
   return `<svg viewBox="0 0 36 36" width="${size}" height="${size}" aria-hidden="true"><circle cx="18" cy="18" r="${R}" class="rg-t"/><circle cx="18" cy="18" r="${R}" class="rg-a" transform="rotate(-90 18 18)" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${from.toFixed(2)}" data-to="${to.toFixed(2)}"/></svg>`;
@@ -1444,7 +1450,7 @@ function chromeHTML(c) {
   return `<aside class="rail"><div class="rail-b"><p class="brand">Mi ruta hacia el grado</p><p class="rail-n">${esc(fullName(P))}</p><p class="rail-s">${esc(P.specialty)}</p></div>
     <button class="pctbtn big" data-act="open-sheet" data-id="metodo" aria-label="Avance total ${c.pct} por ciento. Ver cómo se calcula"><span class="pring">${ringHTML(c.pct, 56)}</span><span class="pnum">${c.pct} %</span><small>de tu ruta</small></button>
     <nav class="rail-nav" aria-label="Secciones">${nav}<button class="tab" data-act="open-sheet" data-id="menu">${ic('menu', 22)}<span>Menú</span></button></nav></aside>
-  <header class="top"><span class="av" aria-hidden="true">${esc(initials)}</span><div class="top-n"><b>${esc(fullName(P))}</b><small>${esc(P.specialty)}</small></div>
+  <header class="top"><button class="homebtn ${ui.tab === 'ahora' && !ui.sheet ? 'here' : ''}" data-act="home" aria-label="Ir al inicio">${ic('home', 20)}<span>Inicio</span></button><div class="top-n"><b>${esc(fullName(P))}</b><small>${esc(P.specialty)}</small></div>
     <button class="pctbtn" data-act="open-sheet" data-id="metodo" aria-label="Avance total ${c.pct} por ciento. Ver cómo se calcula"><span class="pring">${ringHTML(c.pct, 40)}</span><span class="pnum">${c.pct}%</span></button>
     <button class="iconbtn" data-act="open-sheet" data-id="menu" aria-label="Menú">${ic('menu', 22)}</button></header>
   <div class="warnbar" id="storage-warn" ${storageOK ? 'hidden' : ''}>No se puede guardar en este navegador (modo privado o almacenamiento bloqueado). Tu avance se perderá al cerrar. Usa «Respaldo» en el menú.</div>
@@ -1602,7 +1608,7 @@ function renderSheet(keepScroll) {
   const prev = $('#sheet-body'); const top = keepScroll && prev ? prev.scrollTop : 0;
   const opening = !root.firstChild;
   root.innerHTML = `<div class="scrim" data-act="close"></div><section class="sheet ${opening ? 'open' : 'still'}" role="dialog" aria-modal="true" aria-labelledby="sheet-h">
-    <div class="sheet-h"><div><p class="sheet-sub">${s.sub || ''}</p><h2 id="sheet-h">${esc(s.title)}</h2></div><button class="x" data-act="close" aria-label="Cerrar">${ic('close', 22)}</button></div>
+    <div class="sheet-h"><div class="sheet-t"><p class="sheet-sub">${s.sub || ''}</p><h2 id="sheet-h">${esc(s.title)}</h2></div><div class="sheet-btns"><button class="homebtn mini" data-act="home" aria-label="Ir al inicio">${ic('home', 18)}<span>Inicio</span></button><button class="x" data-act="close" aria-label="Cerrar">${ic('close', 22)}</button></div></div>
     <div class="sheet-b" id="sheet-body">${s.body}</div></section>`;
   document.body.classList.add('has-sheet');
   const b = $('#sheet-body'); if (b) b.scrollTop = top;
@@ -1705,6 +1711,7 @@ document.addEventListener('click', async e => {
   switch (act) {
     case 'tab': ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'close': closeSheet(); break;
+    case 'home': ui.sheet = null; ui.tab = 'ahora'; ui.enter = true; try { history.replaceState(null, '', '#ahora'); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'open-visit': ui.mode = null; if (ui.sheet && ui.sheet.k === 'visit') { ui.sheet = { k: 'visit', id }; renderSheet(false); } else openSheet('visit', id); break;
     case 'open-office': openSheet('office', id); break;
     case 'open-cluster': openSheet('cluster', id); break;
