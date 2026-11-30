@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A4fSq2UvL4ZWdUGrWL8w+61w0/DGi3yK4XCNbCcxQ7M='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IcwQLa71hv8rWwClioF8/Y7lA1pT4wHQCMH5SeDOF04='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
 <meta name="description" content="Guía personal para cerrar el expediente de grado de especialista, marzo 2027. Funciona sin conexión.">
 <meta name="theme-color" content="#F3F0E7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1B1B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#171815" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -35,24 +35,24 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0D1B1B; --surf: #142625; --surf2: #1B312F;
-    --ink: #EDEFE6; --ink2: #BBC7C2; --ink3: #94A6A1;
-    --line: rgba(237, 239, 230, .13); --line2: rgba(237, 239, 230, .3);
-    --field: #0F4A50; --onfield: #FFFFFF; --onfield2: #CFE3E1;
-    --link: #6FD0D0; --ok: #72D8A8; --seal: #5CC5C5; --sealsoft: rgba(92, 197, 197, .16); --warn: #E6CC93; --warnsoft: rgba(194, 170, 130, .16);
-    --paper: #E6EBE6; --paperline: #8A9B96;
-    --btn: #5CC5C5; --onbtn: #062222;
+    --bg: #171815; --surf: #20221E; --surf2: #2A2D28;
+    --ink: #ECEBE3; --ink2: #BFC1B7; --ink3: #9A9D92;
+    --line: rgba(236, 235, 227, .12); --line2: rgba(236, 235, 227, .28);
+    --field: #1B4A4E; --onfield: #FFFFFF; --onfield2: #CFE3E1;
+    --link: #6BC3C2; --ok: #72D8A8; --seal: #5DBDBD; --sealsoft: rgba(93, 189, 189, .16); --warn: #E4CF9C; --warnsoft: rgba(205, 184, 143, .16);
+    --paper: #E6E6DD; --paperline: #8D9088;
+    --btn: #1E7A80; --onbtn: #FFFFFF;
     --shadow: 0 20px 60px rgba(0, 0, 0, .55); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0D1B1B; --surf: #142625; --surf2: #1B312F;
-  --ink: #EDEFE6; --ink2: #BBC7C2; --ink3: #94A6A1;
-  --line: rgba(237, 239, 230, .13); --line2: rgba(237, 239, 230, .3);
-  --field: #0F4A50; --onfield: #FFFFFF; --onfield2: #CFE3E1;
-  --link: #6FD0D0; --ok: #72D8A8; --seal: #5CC5C5; --sealsoft: rgba(92, 197, 197, .16); --warn: #E6CC93; --warnsoft: rgba(194, 170, 130, .16);
-  --paper: #E6EBE6; --paperline: #8A9B96;
-  --btn: #5CC5C5; --onbtn: #062222;
+  --bg: #171815; --surf: #20221E; --surf2: #2A2D28;
+  --ink: #ECEBE3; --ink2: #BFC1B7; --ink3: #9A9D92;
+  --line: rgba(236, 235, 227, .12); --line2: rgba(236, 235, 227, .28);
+  --field: #1B4A4E; --onfield: #FFFFFF; --onfield2: #CFE3E1;
+  --link: #6BC3C2; --ok: #72D8A8; --seal: #5DBDBD; --sealsoft: rgba(93, 189, 189, .16); --warn: #E4CF9C; --warnsoft: rgba(205, 184, 143, .16);
+  --paper: #E6E6DD; --paperline: #8D9088;
+  --btn: #1E7A80; --onbtn: #FFFFFF;
   --shadow: 0 20px 60px rgba(0, 0, 0, .55); color-scheme: dark;
 }
 
@@ -780,12 +780,12 @@ html { scroll-padding-bottom: 96px; }
   --sh-card: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 14px 28px -16px rgba(0, 0, 0, .7);
   --sh-raise: 5px 5px 12px -3px rgba(0, 0, 0, .5), -3px -3px 9px rgba(255, 255, 255, .04);
   --sh-press: inset 2px 2px 5px rgba(0, 0, 0, .45), inset -2px -2px 5px rgba(255, 255, 255, .04);
-  --sh-btn: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 8px 16px -8px rgba(0, 0, 0, .6); --field-bg: #102120; } }
+  --sh-btn: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 8px 16px -8px rgba(0, 0, 0, .6); --field-bg: #1A1C19; } }
 :root[data-theme="dark"] {
   --sh-card: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 14px 28px -16px rgba(0, 0, 0, .7);
   --sh-raise: 5px 5px 12px -3px rgba(0, 0, 0, .5), -3px -3px 9px rgba(255, 255, 255, .04);
   --sh-press: inset 2px 2px 5px rgba(0, 0, 0, .45), inset -2px -2px 5px rgba(255, 255, 255, .04);
-  --sh-btn: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 8px 16px -8px rgba(0, 0, 0, .6); --field-bg: #102120; }
+  --sh-btn: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 8px 16px -8px rgba(0, 0, 0, .6); --field-bg: #1A1C19; }
 
 /* ───────── titulares con carácter editorial ───────── */
 .pg { font: 400 2.25rem/1.08 var(--f-d); letter-spacing: -.012em; }
@@ -804,7 +804,7 @@ html { scroll-padding-bottom: 96px; }
 .btn.pri, .btn.big.pri { background: var(--btn); color: var(--onbtn); border-color: transparent; box-shadow: var(--sh-btn); }
 .btn.signal { background: var(--signal); color: var(--onsignal); border-color: transparent; box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 8px 16px -8px rgba(0, 0, 0, .5); }
 .homebtn { background: var(--btn); color: var(--onbtn); border-color: transparent; box-shadow: var(--sh-btn); }
-.sheet .homebtn, .sheet .homebtn span { color: var(--onbtn); }
+
 
 /* ───────── campos con profundidad interior ───────── */
 .inp, .field input, select.inp, textarea.inp { background: var(--field-bg); border: 1px solid var(--line); box-shadow: var(--sh-press); border-radius: var(--r-ctl); color: var(--ink); }
@@ -885,6 +885,64 @@ html { scroll-padding-bottom: 96px; }
 .gate-note { background: none; padding: 0; color: var(--ink3); font-size: .8125rem; margin: 0 0 8px; }
 .pre { border: 0; background: transparent; box-shadow: none; padding: 8px 2px; }
 .gate-body .textbtn { min-height: 44px; margin-top: 4px; }
+
+/* =====================================================================
+   LENGUAJE VISUAL · superficies cálidas y quietas, color solo donde se actúa
+   Modo claro: marfil (fondo), piedra (secundario), tarjetas apenas elevadas.
+   Petróleo: acciones principales y elementos activos. Champaña: filos y acentos.
+   Modo oscuro: grafito cálido y neutro; el petróleo se aclara solo para acentos.
+   Sin campos de color saturado, sin degradados decorativos, sin ceremonial.
+   ===================================================================== */
+:root {
+  --cham: #76643E;
+  --wl-bg: var(--bg); --wl-cream: var(--ink); --wl-cream2: var(--ink2); --wl-gold: var(--cham); --wl-goldbtn: var(--btn); --wl-yellow: var(--cham);
+  --wl-panel: var(--bg); --wl-panel-ink: var(--ink); --wl-panel-ink2: var(--ink2); --wl-panel-line: var(--line2); --wl-panel-link: var(--link);
+  --cm-bg: var(--surf); --cm-fg: var(--ink); --cm-fg2: var(--ink2); --cm-gold: var(--cham); --cm-card: var(--surf2); --cm-ink: var(--ink); --cm-ink2: var(--ink2); --cm-line: var(--line); --cm-cardline: var(--line);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --cham: #CDB88F;
+  --wl-bg: var(--bg); --wl-cream: var(--ink); --wl-cream2: var(--ink2); --wl-gold: var(--cham); --wl-goldbtn: var(--btn); --wl-yellow: var(--cham);
+  --wl-panel: var(--bg); --wl-panel-ink: var(--ink); --wl-panel-ink2: var(--ink2); --wl-panel-line: var(--line2); --wl-panel-link: var(--link);
+  --cm-bg: var(--surf); --cm-fg: var(--ink); --cm-fg2: var(--ink2); --cm-gold: var(--cham); --cm-card: var(--surf2); --cm-ink: var(--ink); --cm-ink2: var(--ink2); --cm-line: var(--line); --cm-cardline: var(--line); } }
+:root[data-theme="dark"] {
+  --cham: #CDB88F;
+  --wl-bg: var(--bg); --wl-cream: var(--ink); --wl-cream2: var(--ink2); --wl-gold: var(--cham); --wl-goldbtn: var(--btn); --wl-yellow: var(--cham);
+  --wl-panel: var(--bg); --wl-panel-ink: var(--ink); --wl-panel-ink2: var(--ink2); --wl-panel-line: var(--line2); --wl-panel-link: var(--link);
+  --cm-bg: var(--surf); --cm-fg: var(--ink); --cm-fg2: var(--ink2); --cm-gold: var(--cham); --cm-card: var(--surf2); --cm-ink: var(--ink); --cm-ink2: var(--ink2); --cm-line: var(--line); --cm-cardline: var(--line); }
+
+/* ───────── bienvenida: tipografía editorial sobre marfil, una línea que dibuja las seis etapas ───────── */
+body[data-tab="welcome"] { background: var(--bg); }
+.wl-hero { background: none; color: var(--ink); overflow: visible; } .wl-hero::after { display: none; }
+.wl-scene { height: auto; -webkit-mask-image: none; mask-image: none; z-index: 0; max-width: 680px; margin: 0 auto; padding: 30px max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.wl-in { margin: 0 auto; padding-top: 6px; } .wl-panel { background: transparent; } .wl-wave { display: none; }
+.route6 { display: block; width: min(100%, 22rem); height: 36px; overflow: visible; }
+.route6 .r6-base { fill: none; stroke: var(--line2); stroke-width: 1.5; stroke-linecap: round; }
+.route6 .r6-draw { fill: none; stroke: var(--cham); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: r6draw 2.8s .5s var(--ease, ease) forwards; }
+.route6 .r6-dot { fill: var(--bg); stroke: var(--line2); stroke-width: 1.5; animation: r6dot .5s var(--d, 1s) var(--ease, ease) both; }
+@keyframes r6draw { to { stroke-dashoffset: 0; } } @keyframes r6dot { from { stroke: var(--line2); fill: var(--bg); } to { stroke: var(--cham); fill: var(--cham); } }
+.wl-k, .wl-k::before { color: var(--ink3); } .wl-k::before { background: var(--cham); }
+.wl-h1 { color: var(--ink); } .wl-h1 em { color: var(--cham); }
+.wl-cue { background: var(--surf); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--sh-raise); }
+.wl-cue-i { background: var(--btn); color: var(--onbtn); } .wl-cue:hover { background: var(--surf); color: var(--ink); } .wl-cue:hover .wl-cue-i { background: var(--btn); color: var(--onbtn); }
+.wl-go { background: var(--btn); color: var(--onbtn); border-radius: var(--r-pill); box-shadow: var(--sh-btn); } .wl-go:hover:not([disabled]) { background: var(--btn); filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) { .route6 .r6-draw { animation: none; stroke-dashoffset: 0; } .route6 .r6-dot { animation: none; stroke: var(--cham); fill: var(--cham); } }
+
+/* ───────── aporte voluntario: una superficie de piedra, sin campo oscuro ───────── */
+.cm { background: var(--surf); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--sh-card); }
+.cm-pay { background: var(--surf2); color: var(--ink); box-shadow: var(--sh-press); }
+.cm-all { background: var(--btn); color: var(--onbtn); } .cm-all:hover { filter: brightness(1.08); }
+.cm-copy { color: var(--ink); border-color: var(--line2); } .cm-copy:hover { background: var(--surf); }
+.cm-ul, .cm-k { color: var(--cham); }
+
+/* ───────── controles: neutros y táctiles; el petróleo solo en lo activo ───────── */
+.homebtn { background: var(--surf); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--sh-raise); }
+.homebtn svg, .homebtn .ic { color: var(--link); }
+.sheet .homebtn, .sheet .homebtn span { color: var(--ink); }
+.seg button.on, .seg button[aria-checked="true"], .seg button[aria-selected="true"] { background: var(--surf); color: var(--link); box-shadow: var(--sh-raise); font-weight: 600; }
+.tabs .tab.on { color: var(--link); }
+.stopc, .card, .led, .gate, .onb-card, .psec { border-color: var(--line); }
+.field { background: var(--surf); color: var(--ink); box-shadow: var(--sh-card); }
+.rad input:checked + span, .seg .rad input:checked + span { background: var(--surf); color: var(--link); box-shadow: var(--sh-raise); font-weight: 600; }
 
 </style></head><body>
 <div id="app"></div>
@@ -1414,7 +1472,7 @@ const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0
 
 /* ───────── almacenamiento ───────── */
 let storageOK = true;
-let DB = { v: 1, active: null, theme: 'auto', profiles: {}, consent: null };
+let DB = { v: 1, active: null, theme: 'light', profiles: {}, consent: null };
 function loadDB() {
   try {
     const raw = localStorage.getItem(KEY);
@@ -2252,27 +2310,8 @@ function contourPath(cx, cy, rx, ry, k) {
 }
 const ARC_D = 'M-40,640 C190,610 330,640 520,560 S800,470 900,372 S1010,272 1060,226';
 function sceneSVG(still) {
-  const move = !still;
-  const rings = Array.from({ length: 13 }, (_, k) => `<path d="${contourPath(930, 300, 50 + k * 42, (50 + k * 42) * 0.56, k)}" class="contour" pathLength="1" style="--cd:${(0.2 + k * 0.14).toFixed(2)}s"/>`).join('');
-  return `<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" focusable="false">
-  <defs>
-    <radialGradient id="wl-glow" cx="1060" cy="226" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EADBBE" stop-opacity=".5"/><stop offset=".28" stop-color="#D8C6A1" stop-opacity=".2"/><stop offset=".7" stop-color="#2F8A8F" stop-opacity=".1"/><stop offset="1" stop-color="#063B41" stop-opacity="0"/></radialGradient>
-    <radialGradient id="wl-rg" cx="930" cy="300" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <mask id="wl-m"><rect x="-300" y="-200" width="1900" height="1100" fill="url(#wl-rg)"/></mask>
-    <linearGradient id="wl-h1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC2C0" stop-opacity="0"/><stop offset=".5" stop-color="#8FC2C0" stop-opacity=".22"/><stop offset="1" stop-color="#8FC2C0" stop-opacity="0"/></linearGradient>
-  </defs>
-  <g class="ly ly-glow"><circle cx="1060" cy="226" r="520" fill="url(#wl-glow)" class="glow"/></g>
-  <g class="ly ly-contour" mask="url(#wl-m)">${rings}</g>
-  <g class="ly ly-haze1"><g class="drift d1"><rect x="-300" y="360" width="1900" height="120" fill="url(#wl-h1g)"/></g></g>
-  <g class="ly ly-haze2"><g class="drift d2"><rect x="-300" y="470" width="1900" height="140" fill="url(#wl-h1g)"/></g></g>
-  <g class="ly ly-haze3"><g class="drift d3"><rect x="-300" y="580" width="1900" height="160" fill="url(#wl-h1g)"/></g></g>
-  <g class="ly ly-route">
-    <path d="${ARC_D}" class="route-base"/>
-    <path id="wl-route" d="${ARC_D}" pathLength="1" class="route-draw"/>
-    <g class="summit" transform="translate(1060 226)"><circle r="14" class="summit-halo"/><circle r="6" class="summit-pulse"/><circle r="3.2" class="summit-dot"/></g>
-    <circle r="2.6" class="walker" ${move ? '' : 'transform="translate(1060 226)"'}>${move ? '<animateMotion dur="4s" begin="1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1"><mpath href="#wl-route"/></animateMotion>' : ''}</circle>
-  </g>
-</svg>`;
+  const dots = [0, 1, 2, 3, 4, 5].map(k => `<circle class="r6-dot" cx="${(8 + k * 60.8).toFixed(1)}" cy="18" r="5" style="--d:${(0.7 + k * 0.45).toFixed(2)}s"/>`).join('');
+  return `<svg class="scene route6" viewBox="0 0 320 36" role="presentation" aria-hidden="true" focusable="false"><path class="r6-base" d="M8 18H312"/><path class="r6-draw" pathLength="1" d="M8 18H312"/>${dots}</svg>`;
 }
 
 /* ───────── pantalla ───────── */
