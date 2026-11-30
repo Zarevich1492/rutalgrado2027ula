@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-theme="light"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZXBURhTR8D+CwhRn2+0PF2qFrkTwyoPgmKPuJPCXKmU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m1zbX5VrPIShqXG3M7zFx8vqauZE5ArBbWp3c76Qh5Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -1034,6 +1034,17 @@ h3.mini, .mini { font: 500 .6875rem/1.3 var(--f-m); letter-spacing: .1em; text-t
 .themebtn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surf); color: var(--ink2); box-shadow: var(--ebtn); cursor: pointer; flex: none; }
 .themebtn:active { box-shadow: var(--ein); }
 @media (prefers-reduced-motion: no-preference) { html.theming, html.theming *, html.theming *::before, html.theming *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, fill .35s ease, stroke .35s ease !important; } }
+
+/* isotipo de la firma: huella geométrica monocroma, hereda el color de la firma */
+.en-n { display: inline-flex; align-items: center; gap: 8px; } .en-paw { flex: none; display: block; }
+
+/* distribución: cada destinatario es una casilla propia (misma apariencia, objetivo táctil de 44 px) */
+.dist li { padding: 0; }
+.dist .distrow { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; align-items: center; padding: 6px 0; font: inherit; font-size: .875rem; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dist .distrow small { grid-column: 2; margin-top: -2px; color: var(--ink3); font-size: .75rem; }
+.dist .distrow:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 8px; }
+.dist li.lock .distrow { cursor: default; } .dist li.lock .distrow span { color: var(--ink2); }
+.dist li { display: block; }
 
 </style></head><body>
 <div id="app"></div>
@@ -2220,27 +2231,60 @@ function simpleCheck(id, title, sub, extra) {
   return `<li class="it ${done ? 'done' : ''} ${locked ? 'locked' : ''}" data-item="${id}"><button class="chk ${done ? 'on' : ''} ${ui.just === id ? 'just' : ''}" data-act="toggle" data-id="${id}" aria-pressed="${done}" ${locked ? 'disabled' : ''} aria-label="${done ? 'Corregir: desmarcar' : 'Marcar'}: ${esc(title)}"><span class="chk-in">${ic('check', 18)}</span></button>
     <div class="it-b"><div class="it-t">${esc(title)}</div>${sub ? `<p class="it-q">${esc(sub)}</p>` : ''}${extra || ''}</div></li>`;
 }
+/* Distribución: una casilla propia por destinatario. Ninguna se marca sola; cada una se activa o se corrige por acción expresa.
+   Los destinatarios de actas y notas se guardan en P.actas y P.nt (los mismos datos que usa «Mi ruta», por lo que ambas vistas
+   y el porcentaje siempre coinciden y ningún documento se cuenta dos veces). */
 function distList(rows) {
-  return `<ul class="dist">${rows.map(r => `<li class="${r[2] ? 'on' : ''}"><i aria-hidden="true">${r[2] ? ic('check', 12) : ''}</i><span>${esc(r[0])}</span><small>${esc(r[1])}</small></li>`).join('')}</ul>`;
+  return `<ul class="dist">${rows.map(r => `<li class="${r.on ? 'on' : ''} ${r.lock ? 'lock' : ''}"><button type="button" class="distrow" data-act="dist" data-kind="${r.kind}" data-id="${r.k}" aria-pressed="${!!r.on}" ${r.lock ? 'aria-disabled="true"' : ''} aria-label="${esc(r.l)}: ${r.on ? 'marcado. Pulsa para corregir' : 'marcar'}${r.lock ? '. ' + esc(r.s) : ''}"><i aria-hidden="true">${r.on ? ic('check', 12) : ''}</i><span>${esc(r.l)}</span><small>${esc(r.s)}</small></button></li>`).join('')}</ul>`;
 }
 function distDetails(label, rows, key) { return `<details class="more distd" ${key ? `data-keep="d_${key}" ${ui.openLed['d_' + key] ? 'open' : ''}` : ''}><summary>${label}</summary>${distList(rows)}</details>`; }
-const actasRows = () => [
-  ['3 para los jurados principales', P.done.s1_act_jur ? 'Entregadas' : 'Una a cada jurado', !!P.done.s1_act_jur],
-  ['1 para la Secretaría del postgrado', P.done.s1_act_arch ? 'Entregada' : 'Se queda en su archivo', !!P.done.s1_act_arch],
-  ['1 para Control de Estudios', P.done.s2_acta ? 'Entregada' : 'Etapa 2', !!P.done.s2_acta],
-  ['1 para la Coordinación General', P.done.c_acta ? 'Entregada' : 'Etapa 4', !!P.done.c_acta],
-  ['1 dentro de tu tesis empastada', P.actas && P.actas.teg ? 'Incorporada' : 'Al empastar', !!(P.actas && P.actas.teg)],
-  ['1 para el Decanato de Medicina', P.done.p_dec_ent ? 'Entregada' : 'Reservada para el pergamino', !!P.done.p_dec_ent],
-  ['2 para tu archivo personal', 'Son tuyas', !!P.done.s1_actas]
-];
-const notasRows = () => [
-  ['1 para Control de Estudios', P.done.s2_notas ? 'Entregado' : 'Etapa 2', !!P.done.s2_notas],
-  ['1 para la Coordinación General', P.done.c_notas ? 'Entregado' : 'Etapa 4', !!P.done.c_notas],
-  ['1 para el archivo del postgrado', P.done.s1_not_arch ? 'Entregado' : 'Tras la validación', !!P.done.s1_not_arch],
-  ['1 para el hospital donde cursaste', P.done.n_hosp ? 'Entregado' : 'Fecha por confirmar', !!P.done.n_hosp],
-  ['1 para el Colegio de Médicos', P.done.n_col ? 'Entregado' : 'Fecha por confirmar', !!P.done.n_col],
-  ['1 para ti', 'Es tuyo', !!P.done.s1_notas]
-];
+const actasRows = () => {
+  const got = !!P.done.s1_actas, A = P.actas || {};
+  const row = (k, l, on, sOn, sOff) => ({ kind: 'a', k, l, on, s: on ? sOn : (got ? sOff : 'Primero marca la recepción de las actas'), lock: !on && !got });
+  return [
+    ['j1', '1 para el jurado principal 1'], ['j2', '1 para el jurado principal 2'], ['j3', '1 para el jurado principal 3']
+  ].map(x => row(x[0], x[1], !!A[x[0]], 'Entregada', 'Una a cada jurado')).concat([
+    row('sec', '1 para la Secretaría del postgrado', !!A.sec, 'Entregada', 'Se queda en su archivo'),
+    row('div', '1 para Control de Estudios', !!A.div, 'Entregada', 'Etapa 2'),
+    row('cgep', '1 para la Coordinación General', !!A.cgep, 'Entregada', 'Etapa 4'),
+    row('teg', '1 dentro de tu tesis empastada', !!A.teg, 'Incorporada', 'Al empastar'),
+    row('dec', '1 para el Decanato de Medicina', !!A.dec || !!P.done.p_dec_ent, P.done.p_dec_ent ? 'Entregada' : 'Reservada', 'Se reserva para el pergamino'),
+    row('p1', '1 para tu archivo personal', !!A.p1, 'Conservada', 'Para ti'),
+    row('p2', '1 más para tu archivo personal', !!A.p2, 'Conservada', 'Para ti')
+  ]);
+};
+const notasRows = () => {
+  const got = !!P.done.s1_notas, post = !!P.done.r2_notas;
+  const row = (x, l, sOn, sOff) => {
+    const on = !!nstate(P, x.k); const can = x.keep ? got : notaCanDeliver(P, x);
+    return { kind: 'n', k: x.k, l, on, s: on ? sOn : (can ? sOff : (!got ? 'Primero marca la recepción de los seis ejemplares' : 'Se habilita cuando Control de Estudios valide los juegos (Etapa 2)')), lock: !on && !can };
+  };
+  const N = k => NOTAS.find(n => n.k === k);
+  return [
+    row(N('ctl'), '1 para Control de Estudios', 'Entregado', 'Etapa 2'),
+    row(N('cgep'), '1 para la Coordinación General', 'Entregado', 'Etapa 4'),
+    row(N('sec'), '1 para el archivo del postgrado', 'Entregado', 'Tras la validación'),
+    row(N('hosp'), '1 para el hospital donde cursaste', 'Entregado', 'Fecha por confirmar'),
+    row(N('col'), '1 para el Colegio de Médicos', 'Entregado', 'Fecha por confirmar'),
+    row(N('per'), '1 para ti', 'Conservado', 'Para ti')
+  ];
+};
+/* alterna un destinatario de forma independiente; solo se exige lo que el trámite exige de verdad */
+function toggleDist(kind, k) {
+  const before = sealedSet(calc(P));
+  if (kind === 'a') {
+    const has = !!(P.actas && P.actas[k]);
+    if (k === 'dec' && P.done.p_dec_ent) { toast('Esta acta ya se entregó en el Decanato (Etapa 5). Para corregirlo, desmarca esa entrega.'); return; }
+    if (!has && !P.done.s1_actas) { toast('Primero marca que ya recibiste las diez actas.'); return; }
+    setSub(P, 'a', k, !has);
+  } else {
+    const x = NOTAS.find(n => n.k === k); if (!x) return; const has = !!nstate(P, k); P.nt = P.nt || {};
+    if (!has && !P.done.s1_notas) { toast('Primero marca que ya recibiste los seis ejemplares.'); return; }
+    if (!has && !x.keep && !notaCanDeliver(P, x)) { toast('Primero Control de Estudios debe revisar y validar los juegos (Etapa 2).'); return; }
+    if (has) delete P.nt[k]; else P.nt[k] = x.keep ? 'res' : 'ent';
+  }
+  syncDerived(P); if (sealedSet(calc(P)).some(n => before.indexOf(n) < 0)) stampFrom(before); saveDB();
+}
 
 /* ───────── Secretaría: cuatro verificaciones y, al recibir las actas, sus dos entregas propias ───────── */
 function secGroups(inline) {
@@ -2506,7 +2550,7 @@ function scrollToAviso() {
   const b = $('#av-toggle'); if (b) b.focus({ preventScroll: true });
 }
 function endNote() {
-  return '<footer class="endnote" translate="no"><p class="en-t">Ulandino de corazón, ulandino siempre.</p><div class="en-sig" role="group" aria-label="Firma de autoría"><b class="en-n">ZAREVICH1492</b><span class="en-r">Digital Product Design · UX/UI · Creative Development</span><span class="en-m">Designed on Mac · 2026</span></div></footer>';
+  return '<footer class="endnote" translate="no"><p class="en-t">Ulandino de corazón, ulandino siempre.</p><div class="en-sig" role="group" aria-label="Firma de autoría"><b class="en-n"><svg class="en-paw" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><ellipse cx="4.8" cy="11.2" rx="1.9" ry="2.5" transform="rotate(-18 4.8 11.2)"/><ellipse cx="9.1" cy="6.6" rx="2" ry="2.7"/><ellipse cx="14.9" cy="6.6" rx="2" ry="2.7"/><ellipse cx="19.2" cy="11.2" rx="1.9" ry="2.5" transform="rotate(18 19.2 11.2)"/><path d="M12 12.4c-3.2 0-6 2.9-6 5.3 0 1.8 1.4 2.6 3 2.6 1 0 2-.5 3-.5s2 .5 3 .5c1.6 0 3-.8 3-2.6 0-2.4-2.8-5.3-6-5.3z"/></svg>ZAREVICH1492</b><span class="en-r">Digital Product Design · UX/UI · Creative Development</span><span class="en-m">Designed on Mac · 2026</span></div></footer>';
 }
 
 /* =====================================================================
@@ -3306,6 +3350,7 @@ document.addEventListener('click', async e => {
     case 'prep-go': ui.prep = false; P.prepSeen = true; saveDB(); ui.tab = ui.prep === false && ui.tab ? ui.tab : 'ahora'; ui.enter = true; render(); window.scrollTo(0, 0); break;
     case 'open-sheet': if (id === 'prep') { ui.sheet = null; ui.prep = 'again'; render(); window.scrollTo(0, 0); } else if (id === 'print') { window.print(); } else if (id === 'comunidad') { ui.sheet = null; ui.stop = true; ui.tab = 'recorrido'; ui.enter = true; render(); window.scrollTo(0, 0); } else openSheet(id, null); break;
     case 'toggle': toggleItem(id); render({ keepScroll: true }); nextIntoView(); break;
+    case 'dist': toggleDist(el.dataset.kind, id); render({ keepScroll: true }); break;
     case 'nota-res': toggleNotaRes(id); render({ keepScroll: true }); break;
     case 'nota-ent': toggleNotaEnt(id); render({ keepScroll: true }); nextIntoView(); break;
     case 'vchk': toggleVchk(id); render({ keepScroll: true }); break;
