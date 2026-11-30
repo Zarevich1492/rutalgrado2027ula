@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fdDnd4B19hh0yx7DJj8/LKh+yQOUKamEr1B5ZEE5woc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eSiv91aBnB/WpFzuJhlka758yLV3v4XmAEZLvXxXgWE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -835,6 +835,17 @@ html { scroll-padding-bottom: 96px; }
 .wl-panel .aviso .linkbtn { font-size: .8125rem; min-height: 40px; }
 .wl-panel .wl-ck { margin-top: 6px; font-size: .875rem; color: var(--wl-panel-ink2); }
 .wl-panel .pform .btn.big { margin-top: 10px; }
+
+/* ───────── Antes de salir: pantalla completa, aire y una sola acción ───────── */
+.onb-root:has(.prep) { min-height: 100dvh; }
+.prep-hero { background: transparent; color: var(--ink); box-shadow: none; border: 0; padding: 20px 0 6px; }
+.prep-hero .onb-t { font: 400 2.5rem/1.05 var(--f-d); color: var(--ink); letter-spacing: -.014em; } .prep-hero .onb-l { color: var(--ink2); max-width: 28ch; } .prep-hero .onb-k { color: var(--link); }
+.prep-card { background: transparent; border: 0; box-shadow: none; padding: 0; gap: 12px; }
+.prep .psec { padding: 4px 18px; margin-bottom: 12px; } .prep .psec > summary { min-height: 56px; }
+.pchipx.pay { grid-template-columns: 1fr auto; align-items: start; } .pchipx.pay b { font-weight: 600; display: block; } .pchipx.pay small { display: block; color: var(--ink3); font-size: .8125rem; margin-top: 2px; }
+.prep-go { position: sticky; bottom: 0; z-index: 5; padding: 18px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, transparent, var(--bg) 38%); }
+.pchip.pend { background: var(--warnsoft); color: var(--warn); }
+.prep-hero .prep-prog { display: block; margin: 16px 0 0; } .prep-hero .prep-prog .prep-bar { margin-top: 10px; }
 
 </style></head><body>
 <div id="app"></div>
@@ -1979,27 +1990,40 @@ function prepExtraQ() {
 function prepSection(id, title, sub, body, open) {
   return `<details class="psec" data-psec="${id}" ${(ui.psec[id] != null ? ui.psec[id] : open) ? 'open' : ''}><summary><span class="psec-t">${esc(title)}</span><span class="psec-s">${sub}</span></summary><div class="psec-b">${body}</div></details>`;
 }
+const PAGOS = [
+  ['Arancel de cierre de expediente', 'Lo solicita la Coordinación General · Etapa 4', 'Por confirmar'],
+  ['Derecho a grado y costo del pergamino', 'Según los aranceles que informe la universidad · Etapa 5', 'Por confirmar'],
+  ['Aranceles de taquilla', 'Depósito bancario · Etapa 6', 'Por confirmar'],
+  ['Posible pago en la biblioteca', 'Se ha mencionado un pago de 5.000 bolívares. No consta en los documentos: no lo des por hecho.', 'Por verificar']
+];
+const MAS_ADELANTE = [
+  ['Retiro del pergamino · Etapa 5', 'Autorización de la Coordinación General (original y copia), copia de la cédula y comprobante de pago (original y copia).'],
+  ['Entrega final · Etapa 6', 'Pergamino firmado y sellado, planilla de opción a título, cinta, medalla, constancia final, solvencia médico-asistencial y depósito de taquilla.']
+];
 function renderPrep() {
   const root = $('#app'); root.className = 'onb-root'; const sr = $('#sheet-root');
   const mine = PREP.filter(x => x.g === 'mine' && prepVisible(x)); const ext = PREP.filter(x => x.g === 'ext' && prepVisible(x));
   const all = mine.concat(ext); const n = all.filter(x => x.on()).length;
-  const first = ui.prep === 'first';
+  const first = ui.prep === 'first'; const chip = t => `<span class="pchip pend">${t}</span>`;
   const extBody = ext.length ? `<ul class="prows">${ext.map(prepRow).join('')}</ul>
-    <p class="pnote">${ic('flag', 14)} El formato menciona además 3 copias de la cédula de extranjero o de la visa vigente, y no aclara si son adicionales a las anteriores. ${flagBtn(['copias-extranjeros'])}</p>
+    <p class="pnote">${chip('Por confirmar')} El formato menciona además 3 copias de la cédula de extranjero o de la visa vigente y no aclara si se suman a las anteriores. ${flagBtn(['copias-extranjeros'])}</p>
     <p class="pnote">Para retirar el pergamino se pide otra copia de la cédula.</p>
     <p class="pnote tip"><b>Recomendación (no es una cantidad oficial):</b> lleva 6 copias de cada documento de identidad que tengas, para no regresar a sacar más.</p>` : '';
   const secBody = `<ul class="pchips">${SEC_DOCS.map(d => { const got = !!P.done[d.id]; return `<li class="pchipx ${got ? 'got' : ''}"><span class="qty">${d.q}</span><span>${esc(d.t)}</span>${got ? `<small>${ic('check', 12)} Recibido</small>` : ''}</li>`; }).join('')}</ul>
-    <p class="pnote">Los recibes en la Secretaría de tu postgrado, en la Etapa 1. No hace falta tenerlos para empezar.</p>`;
+    <p class="pnote">Los recibes en la Secretaría de tu postgrado, en la Etapa 1. No hace falta tenerlos para empezar. La tesis empastada y el disco se terminan de preparar cuando recibas el acta veredicto.</p>`;
+  const payBody = `<ul class="pchips">${PAGOS.map(x => `<li class="pchipx pay"><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span>${chip(x[2])}</li>`).join('')}</ul><p class="pnote">Los montos no están fijados en los documentos: se anotan aquí cuando te los confirmen.</p>`;
+  const lateBody = `<ul class="pchips">${MAS_ADELANTE.map(x => `<li class="pchipx pay"><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></li>`).join('')}</ul>`;
   root.innerHTML = `<main class="onb prep"><div class="onb-in"><div class="onb-hero prep-hero">
-      <p class="onb-k">${first ? 'Un paso antes de empezar' : 'Preparación'}</p><h1 class="onb-t">Antes de comenzar tu ruta</h1>
-      <p class="onb-l">Qué conviene tener listo antes de salir, para no hacer viajes de más. Nada de esto es obligatorio para empezar.</p>
+      <p class="onb-k">${first ? 'Un paso antes de empezar' : 'Preparación'}</p><h1 class="onb-t">Antes de salir</h1>
+      <p class="onb-l">Lo que conviene tener listo para no hacer viajes de más. Nada de esto es obligatorio para empezar.</p>
       <p class="prep-prog" role="status" aria-live="polite"><b>${n}</b> de ${all.length} preparados<span class="prep-bar" aria-hidden="true"><i style="width:${all.length ? Math.round(100 * n / all.length) : 0}%"></i></span></p></div>
     <div class="onb-card prep-card">
-      ${prepSection('mine', 'Lo que preparas tú', `${mine.filter(x => x.on()).length} de ${mine.length}`, `<ul class="prows">${mine.map(prepRow).join('')}${prepExtraQ()}</ul>`, true)}
-      ${ext.length ? prepSection('ext', 'Si eres extranjero', `${ext.filter(x => x.on()).length} de ${ext.length}`, extBody, true) : ''}
-      ${prepSection('sec', 'Lo que recibirás en Secretaría', '4 documentos', secBody, false)}
-      <div class="prep-go"><button class="btn pri big" data-act="prep-go">${first ? 'Iniciar mi ruta' : 'Volver a mi ruta'} ${ic('arrow', 18)}</button><p class="muted small">Puedes volver a esta lista desde el menú cuando quieras.</p></div>
-    </div>${endNote()}</div></main>`;
+      ${prepSection('mine', 'Para llevar', '', `<ul class="prows">${mine.map(prepRow).join('')}${prepExtraQ()}</ul>`, true)}
+      ${ext.length ? prepSection('ext', 'Si eres extranjero', '', extBody, true) : ''}
+      ${prepSection('pay', 'Previsión de pagos', 'por confirmar', payBody, false)}
+      ${prepSection('sec', 'Lo recibirás en Secretaría', '4 documentos', secBody, false)}
+      ${prepSection('late', 'Más adelante', 'Etapas 5 y 6', lateBody, false)}
+    </div><div class="prep-go"><button class="btn pri big" data-act="prep-go">${first ? 'Iniciar mi ruta' : 'Volver a mi ruta'} ${ic('arrow', 18)}</button></div>${endNote()}</div></main>`;
   document.body.dataset.tab = 'onb'; if (sr && !ui.sheet) sr.innerHTML = ''; renderSheet(true); tuneInputs();
 }
 
@@ -2634,7 +2658,7 @@ function sheetMenu() {
   const row = (id, i, t, s, badge) => `<li><button class="mrow" data-act="open-sheet" data-id="${id}">${ic(i, 20)}<span class="mrow-t"><b>${t}</b><small>${s}</small></span>${badge ? `<span class="badge">${badge}</span>` : ''}${ic('chev', 16)}</button></li>`;
   return { title: 'Menú', sub: esc(fullName(P)), body: `<ul class="plain mrows">
     ${row('confirms', 'flag', 'Por confirmar', 'Diferencias entre documentos y datos que faltan', c.openConf.length)}
-    ${row('prep', 'docs', 'Antes de comenzar tu ruta', 'Qué preparar antes de salir', 0)}
+    ${row('prep', 'docs', 'Antes de salir', 'Qué preparar antes de empezar', 0)}
     ${row('comunidad', 'heart', 'Construyendo comunidad', 'Que el conocimiento siga circulando', 0)}
     ${row('aviso', 'docs', 'Descargo de responsabilidad', 'Texto completo y registro de tu aceptación', 0)}
     ${row('metodo', 'info', 'Cómo se calcula tu avance', `${c.done} de ${c.total} requisitos`, 0)}
