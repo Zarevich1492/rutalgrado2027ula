@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ju+l2D6HdpXk12SMAEdLyRjKXO21s3MIxAweETxkj40='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fw90QogxRw0zeqoNz25Ntfzt954hcbAuaQOiHPQqPKk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi ruta hacia el grado</title>
@@ -862,6 +862,23 @@ html { scroll-padding-bottom: 96px; }
 
 .cdoc { display: block; } .cdoc-r { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; } .cdoc .distd { padding: 0 0 4px 56px; }
 .dist li { grid-template-columns: 22px 1fr; row-gap: 0; } .dist li small { grid-column: 2; margin-top: -2px; } .cdoc .distd { padding-left: 52px; }
+
+/* ───────── Mi ruta: la etapa actual, una parada abierta ───────── */
+.rutah { margin-bottom: 14px; } .rutah .kick { font: 600 .75rem/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--link); margin: 6px 0 6px; } .rutah .lead { margin: 6px 0 0; }
+.stops-c { display: grid; gap: 12px; }
+.stopc { background: var(--surf); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--sh-card); overflow: hidden; }
+.stopc-h { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; width: 100%; min-height: 62px; padding: 14px 18px; background: none; border: 0; text-align: left; color: var(--ink); cursor: pointer; }
+.stopc-t b { font: 400 1.25rem/1.2 var(--f-d); display: block; } .stopc-t small { color: var(--ink3); font-size: .8125rem; }
+.stopc-i { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; color: var(--ink3); } .stopc.done .stopc-i { background: var(--seal); border-color: var(--seal); color: var(--bg); } .stopc.open .stopc-i { border-color: var(--seal); box-shadow: 0 0 0 4px var(--sealsoft); }
+.stopc.wait { opacity: .85; } .stopc.done .stopc-t b { color: var(--ink2); }
+.stop-b { padding: 0 18px 18px; display: grid; gap: 12px; animation: rise .35s var(--ease, ease); }
+.flowsec { border-top: 1px solid var(--line); } .flowsec > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; } .flowsec > summary::-webkit-details-marker { display: none; }
+.fq { font-weight: 600; font-size: .9375rem; } .fq-ok { color: var(--seal); display: inline-flex; } .flowsec > summary::after { content: '+'; color: var(--ink3); font-size: 1.25rem; margin-left: auto; } .flowsec[open] > summary::after { content: '\2212'; } .flowsec.done .fq { color: var(--ink3); }
+.lockmsg { display: none; } .okline { display: flex; gap: 6px; align-items: center; color: var(--ok); font-weight: 600; font-size: .875rem; }
+.donecard { text-align: center; padding: 22px 18px; display: grid; gap: 10px; justify-items: center; } .donecard h2, .donecard h3 { font: 400 1.5rem/1.15 var(--f-d); margin: 0; } .donecard p { margin: 0; color: var(--ink2); }
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; } .mapalt > span { display: flex; gap: 14px; flex-wrap: wrap; padding: 4px 0 8px; } .mapalt > summary { min-height: 40px; }
+.it.nextup { box-shadow: none; padding-left: 0; animation: none; background: transparent; } .stopc-t b { font-size: 1.1875rem; }
+.stopc .it { padding-inline: 0; }
 
 </style></head><body>
 <div id="app"></div>
@@ -2067,7 +2084,7 @@ const notasRows = () => [
 ];
 
 /* ───────── Secretaría: cuatro verificaciones y, al recibir las actas, sus dos entregas propias ───────── */
-function secGroups() {
+function secGroups(inline) {
   const got = !!P.done.s1_actas;
   const recv = [
     simpleCheck('s1_actas', 'Recibí las 10 actas veredicto originales', '', distDetails('Ver distribución', actasRows(), 'actas')),
@@ -2077,7 +2094,7 @@ function secGroups() {
   ].join('');
   const entregas = got ? `<div class="next open"><h3 class="mini">Y en esta misma etapa</h3><ul class="its">${simpleCheck('s1_act_jur', 'Entregué un acta a cada jurado', '')}${simpleCheck('s1_act_arch', 'Dejé un acta en el archivo del postgrado', '')}</ul></div>` : '';
   return `<ul class="its sec4">${recv}</ul>${entregas}
-    <button class="stepcard" data-act="open-visit" data-id="empaste"><span><b>Preparar mi tesis empastada</b><small>${tegDone() ? 'Lista' : 'Por tu cuenta'}</small></span>${ic('chev', 16)}</button>`;
+    ${inline ? '' : `<button class="stepcard" data-act="open-visit" data-id="empaste"><span><b>Preparar mi tesis empastada</b><small>${tegDone() ? 'Lista' : 'Por tu cuenta'}</small></span>${ic('chev', 16)}</button>`}`;
 }
 
 /* ───────── tesis: una sola verificación; las características se ven, no se marcan ───────── */
@@ -2130,6 +2147,63 @@ function carpetaHTML() {
     </ul></div>
     <div class="stack"><button class="btn" data-act="open-sheet" data-id="prep">${ic('docs', 18)} Antes de salir</button></div>`;
 }
+
+
+/* ───────── parada: un solo flujo, tres preguntas en orden ───────── */
+const FLOW_Q = [['Qué debo llevar', ['llevar', 'entregar']], ['Qué debo hacer', ['hacer', 'obtener']], ['Qué voy a recibir', ['recibir']]];
+function mapAction(q) {
+  if (!q) return '';
+  const u = mapUrls(q);
+  return `<div class="mapbar"><a class="btn pri" href="${u.dir}" target="_blank" rel="noopener noreferrer">${ic('nav', 18)} Cómo llegar</a>
+    <details class="more distd mapalt"><summary>Otras apps</summary><span><a href="${u.waze}" target="_blank" rel="noopener noreferrer">Waze</a><a href="${u.see}" target="_blank" rel="noopener noreferrer">Mapa</a><a href="${u.osm}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></details></div>`;
+}
+function visitHead(vid) {
+  const v = VIS[vid]; const pl = placeOf(v); const hrs = hoursOf(v); const sec = vid === 'secretaria'; const today = cgepToday(v);
+  return `${pl.name && !sec ? `<p class="vline">${ic('pin', 16)}<span>${esc(pl.name)}</span></p>` : ''}${hrs && !sec ? `<p class="vline">${ic('clock', 16)}<span>${esc(hrs)}${today ? ' · ' + esc(today) : ''}</span></p>` : ''}${pl.q && !sec ? mapAction(pl.q) : ''}`;
+}
+function flowSections(vid, vi) {
+  let prevOK = true; let shown = 0;
+  const html = FLOW_Q.map(q => {
+    const its = vi.on.filter(i => q[1].indexOf(i.k) >= 0 && !(vid === 'bib_cen' && i.id === 'b3_aut'));
+    if (!its.length) return '';
+    const dn = its.filter(i => P.done[i.id]).length; const complete = dn === its.length;
+    if (shown > 0 && !prevOK) return '';
+    shown++; prevOK = complete;
+    const key = 'fl_' + vid + '_' + q[0]; const open = ui.openLed[key] != null ? ui.openLed[key] : !complete;
+    return `<details class="flowsec ${complete ? 'done' : ''}" data-keep="${key}" ${open ? 'open' : ''}><summary><span class="fq">${q[0]}</span>${complete ? `<span class="fq-ok">${ic('check', 14)}</span>` : ''}</summary><ul class="its">${its.map(i => itemRow(i, 'reg')).join('')}</ul></details>`;
+  }).join('');
+  const maybe = vi.maybe.length && vid !== 'empaste' && vid !== 'secretaria' ? `<details class="more distd" data-keep="mb_${vid}" ${ui.openLed['mb_' + vid] ? 'open' : ''}><summary>Por confirmar (no suma al avance)</summary><ul class="its">${vi.maybe.map(i => itemRow(i, 'reg')).join('')}</ul></details>` : '';
+  return html + maybe;
+}
+function visitFlow(vid) {
+  const vi = visitInfo(vid, P, C);
+  ui.nextId = ((vi.on.find(i => !P.done[i.id] && !blockers(i, P).length)) || {}).id || null;
+  if (vid === 'secretaria') return secGroups(ui.inlineFlow);
+  if (vid === 'empaste') return thesisFlow();
+  return `${vid === 'bib_cen' ? planillasBlock() : ''}${flowSections(vid, vi)}${vi.state === 'done' ? '<p class="okline">' + ic('check', 14) + ' Parada completa</p>' : ''}`;
+}
+
+/* ───────── Mi ruta: la etapa actual, una parada abierta a la vez ───────── */
+function viewRuta(c) {
+  const cur = c.curStage; const n = ui.viewStage || cur;
+  if (!n) return `<h1 class="pg">Mi ruta</h1>${closureBanner(c)}<section class="card donecard"><h2>Recorrido completo</h2><p>${c.pct === 100 ? 'No te queda ninguna acción documentada.' : 'No hay acciones disponibles por ahora.'}</p></section>`;
+  const st = c.stages[n]; const stops = VORDER.filter(v => v.s === n).map(v => ({ v, vi: visitInfo(v.id, P, c) })).filter(x => !x.vi.hidden);
+  const active = ui.openVisit && stops.some(x => x.v.id === ui.openVisit) ? ui.openVisit : ((stops.find(x => x.vi.state !== 'done' && x.vi.unlocked.length) || {}).v || {}).id;
+  const cards = stops.map(({ v, vi }) => {
+    const open = v.id === active; const done = vi.state === 'done'; const wait = vi.state === 'wait'; const w = wait ? waitingOn(vi, P) : null;
+    ui.inlineFlow = true; const body = open ? `<div class="stop-b">${visitHead(v.id)}${visitFlow(v.id)}<details class="more distd" data-keep="vd_${v.id}" ${ui.openLed['vd_' + v.id] || P.dates[v.id] ? 'open' : ''}><summary>${P.dates[v.id] ? 'Fecha de mi visita' : 'Añadir fecha de mi visita (opcional)'}</summary><input class="inp" id="vd-${v.id}" type="date" aria-label="Fecha de mi visita" data-bind="vdate:${v.id}" value="${esc(P.dates[v.id] || '')}"></details></div>` : '';
+    const head = open && v.t.trim() === STAGES[n].name.trim() ? '' : `<button class="stopc-h" data-act="visit-open" data-id="${v.id}" aria-expanded="${open}"><span class="stopc-i" aria-hidden="true">${done ? ic('check', 16) : wait ? ic('lock', 14) : ''}</span><span class="stopc-t"><b>${esc(v.t)}</b>${!open && wait && w ? `<small>Primero: ${esc(w.visit.short)}</small>` : ''}</span>${open ? '' : ic('chev', 16)}</button>`;
+    return `<section class="stopc ${open ? 'open' : ''} ${done ? 'done' : ''} ${wait ? 'wait' : ''}">${head}${body}</section>`;
+  }).join(''); ui.inlineFlow = false;
+  const sealed = st.sealed; const nextN = n < 6 ? n + 1 : 0;
+  const back = ui.viewStage && ui.viewStage !== cur ? `<button class="textbtn" data-act="to-current">Volver a mi etapa actual</button>` : '';
+  const unconf = c.openConf.length;
+  return `<h1 class="sr">Mi ruta</h1><header class="rutah"><p class="kick">Etapa ${n} de 6</p><h2 class="pg" style="margin-top:0">${esc(STAGES[n].name)}</h2><p class="lead">${esc(STAGES[n].sub)}</p>${back}</header>${closureBanner(c)}
+    <div class="stops-c">${cards}</div>
+    ${sealed ? `<section class="card donecard" role="status"><h3>Etapa ${n} completa</h3><p>${nextN ? '¿Estás listo para continuar con la siguiente etapa?' : 'Completaste las seis etapas.'}</p>${nextN ? `<button class="btn pri big" data-act="sc-go" data-id="${n}">Continuar ${ic('arrow', 18)}</button>` : ''}</section>` : ''}
+    <div class="linksrow"><button class="textbtn" data-act="tab" data-id="recorrido">Ver las seis etapas</button>${unconf ? `<button class="textbtn" data-act="open-sheet" data-id="confirms">Por confirmar${c.openBlk.length ? ': ' + c.openBlk.length + ' afectan qué llevar o pagar' : ' (' + unconf + ')'}</button>` : ''}</div>`;
+}
+function nextIntoView() { const n = document.querySelector('.sheet .it.nextup, .stopc.open .it.nextup'); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
 /* =====================================================================
    PORTADA DE BIENVENIDA · lenguaje editorial sobrio
@@ -2400,7 +2474,7 @@ async function copyPM(k, btn) {
    ===================================================================== */
 
 /* ───────── estado de interfaz ───────── */
-const ui = { tab: 'ahora', sheet: null, mode: null, just: null, enter: true, prevPct: 0, openStage: null, openLed: {}, grpOpen: {}, nextId: null, welcome: false, stop: false, back: null, prep: false, psec: {}, stamp: null, _ret: null };
+const ui = { tab: 'ahora', sheet: null, mode: null, just: null, enter: true, prevPct: 0, openStage: null, openLed: {}, grpOpen: {}, nextId: null, welcome: false, stop: false, back: null, prep: false, psec: {}, viewStage: null, openVisit: null, stamp: null, _ret: null };
 function themeApply() {
   const r = document.documentElement;
   if (DB.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', DB.theme);
@@ -2441,9 +2515,7 @@ function flagBtn(ids) {
 const srcLine = it => `<p class="srcline">Fuente: ${(it.r || []).map(k => esc(SRC[k] || k)).join(' · ')}</p>`;
 function mapBar(q) {
   if (!q) return '<p class="muted small">Falta la dirección para abrir el mapa. Anótala en la ficha.</p>';
-  const u = mapUrls(q);
-  return `<div class="mapbar"><a class="btn pri" href="${u.dir}" target="_blank" rel="noopener noreferrer">${ic('nav', 18)} Cómo llegar</a>
-  <span class="mapalt"><a href="${u.waze}" target="_blank" rel="noopener noreferrer">Waze</a><a href="${u.see}" target="_blank" rel="noopener noreferrer">Mapa</a><a href="${u.osm}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></div>`;
+  return mapAction(q);
 }
 function placeOf(v) {
   if (v.off) { const cl = clusterInfo(officeCluster(v.off, P), P); return { name: cl.n, q: cl.q, cl: officeCluster(v.off, P), tag: cl.tag }; }
@@ -2542,10 +2614,7 @@ function afterHTML(c) {
   <div class="linksrow"><button class="textbtn" data-act="tab" data-id="recorrido">Ver recorrido completo</button>${unconf ? `<button class="textbtn" data-act="open-sheet" data-id="confirms">Por confirmar${c.openBlk.length ? ': ' + c.openBlk.length + ' afectan qué llevar o pagar' : ' (' + unconf + ')'}</button>` : ''}</div>`;
 }
 function viewAhora(c) {
-  if (!c.next) {
-    return `${stripHTML(c)}${closureBanner(c)}<section class="field"><div class="fld-top"><span class="picto">${ic('medal', 30)}</span><span class="fld-lab">Ahora</span></div><h2 class="fld-t">${c.pct === 100 ? 'No te queda ninguna acción documentada.' : 'No hay acciones disponibles.'}</h2><p class="fld-p">${c.pct === 100 ? 'Revisa los puntos por confirmar.' : 'Faltan requisitos que dependen de otros trámites.'}</p></section>${afterHTML(c)}`;
-  }
-  return `<h1 class="sr">Mi ruta hacia el grado: lo que sigue</h1>${stripHTML(c)}${closureBanner(c)}${nextField(c)}${afterHTML(c)}`;
+  return viewRuta(c);
 }
 
 /* ───────── RECORRIDO ───────── */
@@ -2707,38 +2776,14 @@ function sheetCluster(k) {
 
 /* ───────── hoja de parada ───────── */
 function sheetVisit(vid) {
-  const v = VIS[vid]; const vi = visitInfo(vid, P, C);
-  if (vid === 'interna') return sheetInterna();
-  const pl = placeOf(v); const who = whoOf(v), hrs = hoursOf(v);
-  const carryIts = vi.on.filter(i => i.k === 'llevar' || i.k === 'entregar');
-  const need = carryIts.filter(i => !P.done[i.id] && !blockers(i, P).length); const packedN = need.filter(i => P.packed[i.id]).length;
-  const sec = vid === 'secretaria'; /* el residente ya conoce esta dependencia: sin preparar visita ni cómo llegar */
-  const mode = sec ? 'reg' : (ui.mode || (need.some(i => !P.packed[i.id]) ? 'prep' : 'reg'));
-  const ex = EXTRAS[vid] || [];
-  ui.nextId = ((vi.on.find(i => !P.done[i.id] && !blockers(i, P).length)) || {}).id || null;
-  const rows = vid === 'empaste' || sec ? '' : ['hacer', 'obtener', 'llevar', 'entregar', 'recibir'].map(k => {
-    const its = vi.on.filter(i => i.k === k && !(vid === 'bib_cen' && i.id === 'b3_aut')); if (!its.length) return '';
-    const dn = its.filter(i => P.done[i.id]).length; const key = vid + ':' + k; const ov = ui.grpOpen[key]; const open = ov && ov.d === dn ? ov.o : dn < its.length;
-    return `<details class="grp" data-grp="${key}" data-dn="${dn}" ${open ? 'open' : ''}><summary><span class="mini">${KIND_H[k]}</span><span class="grp-n ${dn === its.length ? 'ok' : ''}">${dn === its.length ? ic('check', 14) + ' ' : ''}${dn} de ${its.length}</span></summary><ul class="its">${its.map(i => itemRow(i, mode)).join('')}</ul></details>`;
-  }).join('');
-  const maybeRows = vi.maybe.length && vid !== 'empaste' && !sec ? `<h3 class="mini">Por confirmar · no suma al avance</h3><ul class="its">${vi.maybe.map(i => itemRow(i, 'reg')).join('')}</ul>` : '';
-  const exRows = mode === 'prep' && ex.length ? `<h3 class="mini">Para este trámite lleva también</h3><ul class="its">${ex.map(x => `<li class="it ${P.packed[x.id] ? 'done' : ''}"><button class="chk pack ${P.packed[x.id] ? 'on' : ''}" data-act="pack" data-id="${x.id}" aria-pressed="${!!P.packed[x.id]}" aria-label="En mi carpeta: ${esc(x.t)}">${ic('bag', 18)}</button><div class="it-b"><div class="it-t">${esc(x.t)}</div><p class="it-q">${esc(x.q)} · ${x.f === 'o' ? 'original' : 'copia'}</p>${srcLine(x)}</div></li>`).join('')}</ul>` : '';
+  const v = VIS[vid]; if (vid === 'interna') return sheetInterna();
   const warn = [];
-  const today = cgepToday(v); if (v.off === 'cgep') warn.push('Recepción de lunes a jueves, de 8:00 a. m. a 12:30 p. m.' + (today ? ' ' + today : ''));
-  if (v.s === 3 && vid !== 'bib_sub') warn.push('Las solvencias de bibliotecas se piden en orden estricto: hospital, Facultad de Medicina y Biblioteca Central.');
+  if (v.s === 3 && vid !== 'bib_sub') warn.push('Las solvencias de bibliotecas se piden en orden: hospital, Facultad de Medicina y Biblioteca Central.');
   if (vid === 'secretaria' && P.custom.some(x => x.status !== 'obtenida')) warn.push('Anotaste solvencias internas del hospital sin completar. Podrían hacer falta antes de la solvencia asistencial (no confirmado).');
   return { title: v.t, sub: 'Etapa ' + v.s + ' · ' + STAGES[v.s].name,
-    body: `${pl.name && !sec ? `<p class="vline">${ic('pin', 16)}<span>${esc(pl.name)}</span></p>` : ''}${pl.q && !sec ? mapBar(pl.q) : ''}
-    ${who ? `<p class="vline">${ic('user', 16)}<span>Con ${esc(who)}</span></p>` : ''}${hrs ? `<p class="vline">${ic('clock', 16)}<span>${esc(hrs)}</span></p>` : ''}
-    ${v.off && !sec ? `<button class="textbtn" data-act="open-office" data-id="${v.off}">Ficha de la oficina</button>` : ''}
-    ${vid === 'casa' ? `<p class="small">Anota tu casa de grado en <button class="linklike" data-act="open-office" data-id="casa">su ficha</button>${P.casa.name ? ': <b>' + esc(P.casa.name) + '</b>' : ''}.</p>` : ''}
-    ${warn.map(w => `<p class="warnline">${ic('warn', 14)} ${esc(w)}</p>`).join('')}
-    ${carryIts.length && !sec ? `<div class="seg" role="tablist" aria-label="Modo"><button role="tab" aria-selected="${mode === 'prep'}" class="${mode === 'prep' ? 'on' : ''}" data-act="mode" data-id="prep">Preparar visita</button><button role="tab" aria-selected="${mode === 'reg'}" class="${mode === 'reg' ? 'on' : ''}" data-act="mode" data-id="reg">Registrar resultado</button></div>` : ''}
-    ${mode === 'prep' && need.length ? `<div class="ready" role="status"><div class="ready-bar"><i style="width:${Math.round(100 * packedN / need.length)}%"></i></div><p><b>${packedN} de ${need.length}</b> documentos en tu carpeta${packedN === need.length ? '. Puedes salir.' : '.'}</p></div>` : ''}
-    ${vid === 'empaste' ? thesisFlow() : ''}${vid === 'bib_cen' ? planillasBlock() : ''}${sec ? secGroups() : ''}${rows}${exRows}${maybeRows}${vi.state === 'done' ? '<div class="note ok small">Parada completa.</div>' : ''}
+    body: `${visitHead(vid)}${warn.map(w => `<p class="warnline">${ic('warn', 14)} ${esc(w)}</p>`).join('')}${visitFlow(vid)}
     <details class="more distd" data-keep="vd_${vid}" ${ui.openLed['vd_' + vid] || P.dates[vid] ? 'open' : ''}><summary>${P.dates[vid] ? 'Fecha de mi visita' : 'Añadir fecha de mi visita (opcional)'}</summary><label class="lbl" for="vd-${vid}">Fecha de mi visita</label><input class="inp" id="vd-${vid}" type="date" data-bind="vdate:${vid}" value="${esc(P.dates[vid] || '')}"></details>` };
 }
-function nextIntoView() { const n = document.querySelector('.sheet .it.nextup'); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 function sheetInterna() {
   const cu = P.custom; const sug = INTERNAS_SUGERIDAS.filter(s => !cu.some(x => x.name === s));
   return { title: 'Solvencias internas del hospital', sub: 'Previo · sin confirmar',
@@ -2785,7 +2830,7 @@ function sheetContent() {
 }
 
 /* ───────── marco y render ───────── */
-const TABS = [['ahora', 'home', 'Ahora'], ['recorrido', 'map', 'Recorrido'], ['docs', 'docs', 'Documentos'], ['lugares', 'pin', 'Lugares']];
+const TABS = [['ahora', 'map', 'Mi ruta'], ['docs', 'docs', 'Mi carpeta'], ['lugares', 'pin', 'Lugares']];
 function ringHTML(pct, size) {
   const R = 15, L = 2 * Math.PI * R; const from = L * (1 - ui.prevPct / 100), to = L * (1 - pct / 100);
   return `<svg viewBox="0 0 36 36" width="${size}" height="${size}" aria-hidden="true"><circle cx="18" cy="18" r="${R}" class="rg-t"/><circle cx="18" cy="18" r="${R}" class="rg-a" transform="rotate(-90 18 18)" stroke-dasharray="${L.toFixed(2)}" stroke-dashoffset="${from.toFixed(2)}" data-to="${to.toFixed(2)}"/></svg>`;
@@ -2794,10 +2839,10 @@ function chromeHTML(c) {
   const nav = TABS.map(t => `<button class="tab ${ui.tab === t[0] ? 'on' : ''}" data-act="tab" data-id="${t[0]}" aria-current="${ui.tab === t[0] ? 'page' : 'false'}">${ic(t[1], 22)}<span>${t[2]}</span></button>`).join('');
   const initials = ((P.first[0] || '') + (P.last[0] || '')).toUpperCase();
   return `<aside class="rail"><div class="rail-b"><p class="brand">Mi ruta hacia el grado</p><p class="rail-n">${esc(fullName(P))}</p><p class="rail-s">${esc(P.specialty)}</p></div>
-    <button class="pctbtn big" data-act="open-sheet" data-id="metodo" aria-label="Avance total ${c.pct} por ciento. Ver cómo se calcula"><span class="pring">${ringHTML(c.pct, 56)}</span><span class="pnum">${c.pct} %</span><small>de tu ruta</small></button>
+    <button class="pctbtn big" data-act="tab" data-id="recorrido" aria-label="Avance total ${c.pct} por ciento. Ver las seis etapas"><span class="pring">${ringHTML(c.pct, 56)}</span><span class="pnum">${c.pct} %</span><small>de tu ruta</small></button>
     <nav class="rail-nav" aria-label="Secciones"><button class="tab" data-act="home">${ic('home', 22)}<span>Inicio</span></button>${nav}<button class="tab" data-act="open-sheet" data-id="menu">${ic('menu', 22)}<span>Menú</span></button></nav></aside>
   <header class="top"><button class="homebtn" data-act="home" aria-label="Ir al inicio">${ic('home', 20)}<span>Inicio</span></button><div class="top-n"><b>${esc(fullName(P))}</b><small>${esc(P.specialty)}</small></div>
-    <button class="pctbtn" data-act="open-sheet" data-id="metodo" aria-label="Avance total ${c.pct} por ciento. Ver cómo se calcula"><span class="pring">${ringHTML(c.pct, 40)}</span><span class="pnum">${c.pct}%</span></button>
+    <button class="pctbtn" data-act="tab" data-id="recorrido" aria-label="Avance total ${c.pct} por ciento. Ver las seis etapas"><span class="pring">${ringHTML(c.pct, 40)}</span><span class="pnum">${c.pct}%</span></button>
     <button class="iconbtn" data-act="open-sheet" data-id="menu" aria-label="Menú">${ic('menu', 22)}</button></header>
   <div class="warnbar" id="storage-warn" ${storageOK ? 'hidden' : ''}>No se puede guardar en este navegador (modo privado o almacenamiento bloqueado). Tu avance se perderá al cerrar. Usa «Respaldo» en el menú.</div>
   <main id="view" class="view ${ui.enter ? 'enter' : ''}" tabindex="-1"></main>
@@ -3079,12 +3124,15 @@ function submitProfile(form) {
 }
 
 document.addEventListener('click', async e => {
+  { const sm = e.target.closest && e.target.closest('summary'); const dt = sm && sm.parentElement; if (dt && dt.dataset && dt.dataset.keep) { setTimeout(() => { ui.openLed[dt.dataset.keep] = dt.open; }, 0); } }
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
   if (PULSE_ACTS.indexOf(act) >= 0) ui.pulse = act + '|' + id;
   if (!consentOK() && ['accept', 'aviso-toggle', 'wl-down'].indexOf(act) < 0) return;
   if (el.tagName === 'INPUT' && (el.type === 'file' || el.type === 'checkbox')) return;
   switch (act) {
+    case 'visit-open': ui.openVisit = ui.openVisit === id ? '__none' : id; render({ keepScroll: true }); break;
+    case 'to-current': ui.viewStage = null; ui.openVisit = null; render(); window.scrollTo(0, 0); break;
     case 'tab': ui.stop = false; ui.tab = id; ui.enter = true; if (ui.sheet) { ui.sheet = null; } try { history.replaceState(null, '', '#' + HASH[id]); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'accept': acceptNotice(); break;
     case 'plan-dl': planDownload(id); break;
@@ -3104,9 +3152,9 @@ document.addEventListener('click', async e => {
     case 'home': ui.back = { tab: ui.tab, sheet: ui.sheet, stop: ui.stop, y: window.scrollY }; ui.sheet = null; ui.welcome = true; render(); window.scrollTo(0, 0); { const h = $('#wl-h'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } break;
     case 'resume': { const bk = ui.back; ui.welcome = false; ui.enter = true; if (wlCleanup) { wlCleanup(); wlCleanup = null; } if (bk) { ui.tab = bk.tab; ui.stop = !!bk.stop; ui.sheet = bk.sheet; } ui.back = null; render(); window.scrollTo({ top: bk ? bk.y : 0, behavior: 'instant' }); break; }
     case 'wl-profiles': ui.welcome = false; ui.back = null; render(); openSheet('profiles', null); break;
-    case 'sc-go': { const o = $('#stage-card'); if (o) o.remove(); const n = +id; ui.sheet = null; ui.enter = true; if (n === 3) { ui.stop = true; ui.tab = 'recorrido'; } else { ui.stop = false; ui.tab = 'recorrido'; ui.openStage = n + 1; } try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break; }
-    case 'sc-review': { const o = $('#stage-card'); if (o) o.remove(); ui.sheet = null; ui.stop = false; ui.tab = 'recorrido'; ui.openStage = +id; ui.enter = true; try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break; }
-    case 'com-next': ui.stop = false; ui.tab = 'recorrido'; ui.openStage = C.stages[3] && C.stages[3].sealed ? (C.curStage || 4) : null; ui.enter = true; try { history.replaceState(null, '', '#recorrido'); } catch (e) { } render(); window.scrollTo(0, 0); break;
+    case 'sc-go': { const o = $('#stage-card'); if (o) o.remove(); const n = +id; ui.sheet = null; ui.enter = true; ui.viewStage = null; ui.openVisit = null; if (n === 3) { ui.stop = true; ui.tab = 'recorrido'; } else { ui.stop = false; ui.tab = 'ahora'; } try { history.replaceState(null, '', '#' + HASH[ui.tab]); } catch (e) { } render(); window.scrollTo(0, 0); break; }
+    case 'sc-review': { const o = $('#stage-card'); if (o) o.remove(); ui.sheet = null; ui.stop = false; ui.tab = 'ahora'; ui.viewStage = +id; ui.openVisit = null; ui.enter = true; try { history.replaceState(null, '', '#' + HASH.ahora); } catch (e) { } render(); window.scrollTo(0, 0); break; }
+    case 'com-next': ui.stop = false; ui.tab = 'ahora'; ui.viewStage = null; ui.openVisit = null; ui.enter = true; try { history.replaceState(null, '', '#' + HASH.ahora); } catch (e) { } render(); window.scrollTo(0, 0); break;
     case 'open-visit': ui.mode = null; if (ui.sheet && ui.sheet.k === 'visit') { ui.sheet = { k: 'visit', id }; renderSheet(false); } else openSheet('visit', id); break;
     case 'open-office': openSheet('office', id); break;
     case 'open-cluster': openSheet('cluster', id); break;
@@ -3165,7 +3213,7 @@ document.addEventListener('change', async e => {
   if (el.dataset.bind) bindChange(e);
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.pl || !P || !consentOK()) return; P.pl = P.pl || {}; P.pl[el.dataset.pl] = el.value; saveDB(); });
-document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.keep) ui.openLed[el.dataset.keep] = el.open; if (el.dataset.psec) ui.psec[el.dataset.psec] = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
+document.addEventListener('toggle', e => { const el = e.target; if (!el || !el.dataset) return; if (el.dataset.psec) ui.psec[el.dataset.psec] = el.open; if (el.dataset.grp) ui.grpOpen[el.dataset.grp] = { o: el.open, d: +el.dataset.dn }; }, true);
 document.addEventListener('submit', e => { if (e.target.id === 'pform') { e.preventDefault(); submitProfile(e.target); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (ui.sheet) { closeSheet(); return; } }
